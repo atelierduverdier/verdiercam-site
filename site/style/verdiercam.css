@@ -393,7 +393,7 @@ pre.code code { background: none; border: 0; padding: 0; white-space: pre; font-
           mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .defile ul { display: flex; gap: 8px; width: max-content; margin: 0; padding: 8px; list-style: none;
   animation: defiler 26s linear infinite; }
-.defile:hover ul { animation-play-state: paused; }
+.defile:hover ul, .defile:active ul { animation-play-state: paused; }  /* au doigt aussi : tant qu'on appuie */
 @keyframes defiler { to { transform: translateX(-50%); } }
 .defile li, .machines li { font: 400 .92rem var(--mono); background: var(--carte); border: 1px solid var(--cadre);
   padding: 7px 14px; color: var(--encre); white-space: nowrap; }
