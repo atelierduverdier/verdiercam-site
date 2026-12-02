@@ -46,6 +46,16 @@
   </div>
 </header>
 
+<!-- LE BANDEAU DES AUTRES LANGUES (02/12/2026, Christophe : « les Allemands qui ne connaissent pas le français […] vont
+     tomber sur ma page française, ils ne vont rien capter »). Caché d'office ; le script (verdiercam.js) montre la
+     phrase de la PREMIÈRE langue du navigateur, anglais ou allemand. Un visiteur français ne voit rien de plus. -->
+<div class="autre-langue" hidden>
+  <p lang="en" hidden><b>VerdierCAM is also in English.</b> This website is in French, but the software itself runs in
+    English, German or French.<!--vente--> <a href="{{RACINE}}installer.html#telecharger">Download&nbsp;→</a><!--/vente--></p>
+  <p lang="de" hidden><b>VerdierCAM gibt es auch auf Deutsch.</b> Diese Website ist auf Französisch, die Software selbst
+    läuft aber auf Deutsch, Englisch oder Französisch.<!--vente--> <a href="{{RACINE}}installer.html#telecharger">Herunterladen&nbsp;→</a><!--/vente--></p>
+</div>
+
 <main id="contenu">
 {{CORPS}}
 </main>

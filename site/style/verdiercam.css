@@ -185,11 +185,13 @@ b, strong { font-weight: 600; }
 .heros-accueil .accroche { margin: 24px 0 14px; }
 .heros-accueil .accroche + .accroche { margin-top: 0; font-size: 1rem; color: var(--encre-3); }
 .heros-accueil .actions { margin-top: 14px; }
-.langues-heros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 22px; }
-.langues-heros span { flex-basis: 100%; font: 500 .72rem/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase;
-  color: var(--encre-2); }
-.langues-heros bdi { font: 600 1rem var(--titre); color: var(--encre); background: var(--carte);
-  border: 1px solid var(--cadre); border-left: 3px solid var(--orange); padding: 5px 14px; }
+.autre-langue { background: var(--encre); color: var(--fond); }
+.autre-langue p { margin: 0 auto; width: min(1320px, 100% - 2 * var(--gouttiere)); padding: 10px 0; font-size: .95rem; line-height: 1.45; }
+.autre-langue b { font-weight: 600; }
+.autre-langue a { color: var(--orange-2); font-weight: 600; white-space: nowrap; }
+.langues-heros { margin: 0 0 22px; font-size: 1.06rem; color: var(--encre-2); }
+.langues-heros b { color: var(--encre); font-weight: 600; }
+.langues-heros bdi { white-space: nowrap; }
 .essai-heros { margin: 18px 0 0; font-size: .93rem; color: var(--encre-2); }
 .essai-heros b { color: var(--encre); }
 /* La légende du dessin, en bas de la colonne de texte : ce que veut dire chaque trait. */

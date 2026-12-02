@@ -12,6 +12,16 @@
   function filet() { if (barre) barre.classList.toggle('defile', window.scrollY > 8); }
   window.addEventListener('scroll', filet, { passive: true }); filet();
 
+  // --- Le bandeau des autres langues --------------------------------------
+  // La PREMIÈRE langue du navigateur décide : anglais ou allemand, la phrase écrite dans cette langue se montre
+  // sous la barre. En français, ou dans une langue que le logiciel ne parle pas, rien.
+  var bandeau = document.querySelector('.autre-langue');
+  if (bandeau) {
+    var langue = String((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    var phrase = /^[a-z]{2}$/.test(langue) && langue !== 'fr' ? bandeau.querySelector('p[lang="' + langue + '"]') : null;
+    if (phrase) { phrase.hidden = false; bandeau.hidden = false; }
+  }
+
   // --- Le bouton « Menu », sous 900 px -------------------------------------
   // Il déroule les sections sous la barre. Un lien choisi, un clic ailleurs ou
   // Échap le referment ; Échap rend aussi la main au bouton.
