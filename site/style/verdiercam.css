@@ -99,18 +99,18 @@ b, strong { font-weight: 600; }
   font: 600 1.28rem var(--titre); letter-spacing: 0; }
 .marque b { color: var(--orange-encre); font-weight: 600; }
 .menu { display: flex; gap: 0; margin-left: auto; }
-.menu a { color: var(--encre-2); text-decoration: none; font-size: .9rem; padding: 8px 9px; white-space: nowrap; }
+.menu a { color: var(--encre-2); text-decoration: none; font-size: .95rem; padding: 8px 12px; white-space: nowrap; }
 .menu a:hover { color: var(--encre); text-decoration: underline; }
-/* Onze entrées (26/10/2026) : la barre prend le cadre large, et se replie avant de pousser le bouton hors de
-   l'écran. Une entrée de plus : remesurer, et replier plus tôt. */
-@media (max-width: 1359px) { .menu { display: none; } .barre .bouton { margin-left: auto; } }
+/* Cinq entrées (02/12/2026, onze avant) : la barre se replie avant de pousser le bouton hors de l'écran.
+   Une entrée de plus : remesurer, et replier plus tôt. */
+@media (max-width: 899px) { .menu { display: none; } .barre .bouton { margin-left: auto; } }
 
-/* Le bouton « Menu », sous 1360 px : il déroule les sections sous la barre (posé par le script, `.js`). */
+/* Le bouton « Menu », sous 900 px : il déroule les sections sous la barre (posé par le script, `.js`). */
 .menu-bouton { display: none; align-items: center; gap: 8px; font: 600 .92rem var(--texte); color: var(--encre);
   background: var(--carte); border: 1px solid var(--cadre); padding: 8px 14px; cursor: pointer; }
 .menu-bouton:hover { background: var(--fond-2); }
 .menu-bouton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: square; }
-@media (max-width: 1359px) {
+@media (max-width: 899px) {
   .js .menu-bouton { display: inline-flex; margin-left: auto; }
   .js .barre .bouton { margin-left: 0; }
   .js .menu { display: flex; flex-direction: column; gap: 0; margin: 0;

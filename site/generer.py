@@ -181,23 +181,23 @@ PAGES = [
 # racine du site, donc elle seule porte les sections #parcours, #usinage…
 # Toutes les autres pages (« Premiers pas », la 404, qui peut être servie à
 # n'importe quelle profondeur) y renvoient par un chemin ABSOLU.
+# 02/12/2026 (Christophe : « la barre du haut est beaucoup trop chargée ») : cinq entrées et le bouton. Les sections
+# de l'accueil (Le parcours, Opérations, Modes) se voient en descendant la page ; « Installer » est la page du bouton
+# « Télécharger » ; « Premiers pas », « Installer » et « Questions » sont dans le pied de page (LIENS_PIED).
 NAV = [
-    ('#parcours', 'Le parcours'),
-    ('#usinage', 'Opérations'),
-    ('#modes', 'Modes'),
-    ('premiers-pas.html', 'Premiers pas'),
     ('mode-emploi/', 'Mode d’emploi'),
-    ('installer.html', 'Installer'),
     ('pieces.html', 'Pièces'),
     ('configurateur/', 'Configurateur'),
     ('nouveautes.html', 'Nouveautés'),
     ('#sortie', 'Sortie'),
-    ('#questions', 'Questions'),
 ]
 
 LIENS_PIED = [
     ('mailto:contact@verdiercam.fr', 'contact@verdiercam.fr'),
     ('https://www.youtube.com/@VerdierCAM', 'YouTube'),
+    ('{{RACINE}}premiers-pas.html', 'Premiers pas'),
+    ('{{RACINE}}installer.html', 'Installer'),
+    ('{{RACINE}}#questions', 'Questions'),
     ('{{RACINE}}nouveautes.html', 'Nouveautés'),
     ('{{RACINE}}parcours.html', 'D’où vient VerdierCAM'),
     ('https://atelierduverdier.fr', 'Atelier du Verdier'),
