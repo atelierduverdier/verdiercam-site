@@ -884,6 +884,29 @@ def surcouche(nom: str, polices: dict) -> str:
     return servir(css.encode('utf-8'), PUBLIC / 'style', nom, 'css')
 
 
+def bandeau_autre_langue() -> str:
+    """LE BANDEAU DES AUTRES LANGUES, HORS GABARIT (02/12/2026, Christophe : « Oui, ajoute-le ») : le mode d'emploi et
+    le configurateur ne passent pas par gabarits/page.html et ne chargent ni la feuille ni le script du site. Les deux
+    phrases se LISENT dans le gabarit (une seule écriture), et partent avec leur style et leur script, posés sur place.
+    Même règle que verdiercam.js : la première langue du navigateur décide ; en français, rien."""
+    gabarit = (GABARITS / 'page.html').read_text(encoding='utf-8')
+    m = re.search(r'<div class="autre-langue" hidden>.*?</div>', gabarit, re.S)
+    if not m:
+        sys.exit("generer : le bandeau « autre-langue » n'est plus dans gabarits/page.html")
+    bloc = blocs_de_vente(m.group(0), bool(lire_editeur().get('vente_ouverte'))).replace('{{RACINE}}', '/')
+    if '{{' in bloc:
+        sys.exit("generer : le bandeau « autre-langue » porte une marque que les pages hors gabarit ne remplissent pas")
+    return ('<style>.autre-langue{background:#111111;color:#ffffff}'
+            '.autre-langue p{margin:0;padding:10px 20px;font-size:.95rem;line-height:1.45}'
+            '.autre-langue b{font-weight:600}'
+            '.autre-langue a{color:#ff8a2b;font-weight:600;white-space:nowrap}</style>\n'
+            + bloc + '\n'
+            "<script>(function(){var b=document.querySelector('.autre-langue');if(!b)return;"
+            "var l=String((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();"
+            "var p=/^[a-z]{2}$/.test(l)&&l!=='fr'?b.querySelector('p[lang=\"'+l+'\"]'):null;"
+            "if(p){p.hidden=false;b.hidden=false;}})();</script>")
+
+
 def publier_mode_emploi(favicon: str, plan: str) -> None:
     """LE MODE D'EMPLOI (21/10/2026) : la version web du manuel (chemins.MODE_EMPLOI), recopiée sous /mode-emploi/. Sa
     page garde son propre habit ; on y ajoute seulement le chemin du retour vers le site, l'adresse canonique,
@@ -914,6 +937,9 @@ def publier_mode_emploi(favicon: str, plan: str) -> None:
                      f'\n<link rel="icon" href="/{favicon}" type="image/svg+xml">' + partage),
         # Le style « plan » du site (20/11/2026), posé après la feuille du manuel.
         ('</head>', f'<link rel="stylesheet" href="/{plan}">\n</head>'),
+        # Le bandeau des autres langues, sous la barre du manuel (qui reste collée en haut quand on descend).
+        ('</header>\n<div class="voile" id="voile"></div>',
+         '</header>\n' + bandeau_autre_langue() + '\n<div class="voile" id="voile"></div>'),
         ('</body>', "<script>window.goatcounter = { path: function (p) { return '" + PREFIXE_COMPTEUR + "' + p } };</script>\n"
                     '<script data-goatcounter="https://atelierduverdier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
                     '</body>'),
@@ -948,6 +974,10 @@ def empreinte_configurateur(dossier: Path, plan: str) -> None:
     if marque.count('</head>') != 1:
         sys.exit("generer : configurateur/index.html — « </head> » introuvable ou multiple")
     marque = marque.replace('</head>', f'<link rel="stylesheet" href="/{plan}">\n</head>')
+    # Le bandeau des autres langues, sous l'en-tête.
+    if marque.count('</header>') != 1:
+        sys.exit("generer : configurateur/index.html — « </header> » introuvable ou multiple")
+    marque = marque.replace('</header>', '</header>\n' + bandeau_autre_langue())
     page.write_text(marque, encoding='utf-8')
 
 
