@@ -476,6 +476,18 @@ pre.code code { background: none; border: 0; padding: 0; white-space: pre; font-
 .pied-liens { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: flex-start; }
 .pied-liens a { color: var(--encre-2); text-decoration: none; }
 .pied-liens a:hover { color: var(--encre); text-decoration: underline; }
+/* La lettre d'information, en tête du pied de chaque page : un cadre au trait, le repère en mono, le bouton plein. */
+.lettre { border: 1px solid var(--cadre); background: var(--fond); padding: 22px 24px; margin-bottom: 36px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.lettre-texte { flex: 1 1 26rem; min-width: 0; }
+.lettre-repere { display: inline-block; border: 1px solid var(--cadre); padding: 2px 8px; color: var(--encre);
+  font: 500 .72rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.lettre .lettre-titre { margin: 12px 0 0; color: var(--encre); font: 600 1.25rem/1.25 var(--titre); }
+.lettre-texte p:last-child { margin-top: 8px; max-width: 38rem; }
+.lettre-action { flex: 0 1 17rem; min-width: 0; }
+.lettre-action p { margin-top: 10px; font-size: .84rem; }
+.lettre-action p a { color: var(--orange-encre); }
+@media (max-width: 480px) { .lettre { padding: 18px 16px; } .lettre-action .bouton { width: 100%; justify-content: center; } }
 
 /* --- La visionneuse --------------------------------------------------- */
 /* `hidden` reste l'état ; il ne vaut plus `display: none` (un navigateur n'anime jamais `display`) :
