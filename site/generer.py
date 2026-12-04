@@ -205,6 +205,20 @@ LIENS_PIED = [
     ('{{RACINE}}confidentialite.html', 'Confidentialité'),
     ('{{RACINE}}conditions-utilisation.html', 'Conditions d’utilisation'),
 ]
+# LES RÉSEAUX, EN HAUT (04/12/2026, Christophe : « il manque les petites icônes pour les réseaux sociaux, comme Instagram
+# et Facebook […] en haut, bien en évidence ») : des icônes dans la barre de chaque page, à côté du bouton. Une adresse
+# vide n'affiche pas son icône (la génération le dit). Les dessins sont au trait, comme le reste de la page.
+RESEAUX = [
+    ('https://www.instagram.com/atelierduverdier/', 'Instagram',
+     '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/>'
+     '<circle cx="17.2" cy="6.8" r=".9" class="plein"/>'),
+    ('https://www.facebook.com/verdiercam', 'Facebook',
+     '<path d="M13.5 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.2'
+     'H7.9v3h2.6V21"/>'),
+    ('https://www.youtube.com/@VerdierCAM', 'YouTube',
+     '<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" class="plein"/>'),
+]
+
 # Seulement quand le Monteur est publié (editeur.json, « monteur_publie »).
 LIENS_PIED_MONTEUR = [
     ('{{RACINE}}monteur.html', 'Le Monteur, gratuit'),
@@ -1093,6 +1107,13 @@ def main() -> None:
     # « Sortie » du menu, qui mène à la même section devenue celle de l'achat, « Acheter ».
     gabarit = blocs_de_vente(gabarit, vente)
     menu = [(h, 'Acheter' if vente and h == '#sortie' else t) for h, t in NAV]
+    reseaux = '\n      '.join(
+        f'<a class="{t.lower()}" href="{html.escape(h)}" aria-label="VerdierCAM sur {t}" title="{t}" rel="noopener">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true">{dessin}</svg></a>'
+        for h, t, dessin in RESEAUX if h)
+    for h, t, _ in RESEAUX:
+        if not h:
+            print(f"  réseaux : pas d'adresse pour {t} (RESEAUX dans generer.py), son icône n'est pas affichée")
     a_remplir = []
 
     for page in PAGES:
@@ -1125,7 +1146,7 @@ def main() -> None:
             'DESCRIPTION': injecter_verdiercam(page['description'], faits, page['contenu']),
             'URL': url, 'RACINE': racine, 'FAVICON': favicon, 'CSS': css_servi,
             'JS': js_servi, 'POLICE_TEXTE': polices['POLICE_TEXTE'], 'POLICE_TITRE': polices['POLICE_TITRE'],
-            'CARTE': f"https://{DOMAINE}/{carte}", 'NAV': nav, 'LIENS': liens,
+            'CARTE': f"https://{DOMAINE}/{carte}", 'NAV': nav, 'RESEAUX': reseaux, 'LIENS': liens,
             'ANNEE': ANNEE, 'PREFIXE_COMPTEUR': PREFIXE_COMPTEUR, 'CORPS': corps,
         }, page['contenu'])
         (PUBLIC / page['sortie']).write_text(texte, encoding='utf-8')
