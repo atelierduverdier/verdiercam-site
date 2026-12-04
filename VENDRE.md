@@ -111,8 +111,8 @@ production :
 ## Dans le logiciel
 
 La licence (au nom de l'acheteur, date de fin des mises à jour comparée à la date de la version),
-l'essai de quinze jours et la révocation existent depuis le 07/10/2026 : `docs/licence.md` du
-logiciel.
+l'essai et la révocation existent depuis le 07/10/2026 : `docs/licence.md` du logiciel. L'essai dure
+**trente jours** (quinze du 07/10 au 28/10/2026 ; `kJoursEssai` dans `src/scene/Licence.h`).
 
 ## Une série par an, le 1er décembre (26/11/2026)
 
