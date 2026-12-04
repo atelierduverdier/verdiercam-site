@@ -2,6 +2,105 @@
  "_lire": "Les nouveautés de VerdierCAM, une entrée par jour de travail, racontées pour qui usine (pas pour qui programme). Les numéros de version ne s'écrivent PAS ici : generer.py les lit dans l'historique du logiciel, jour par jour. Un jour de l'historique sans entrée est signalé à la génération.",
  "jours": [
   {
+   "date": "2026-12-04",
+   "titre": "Imbriquer sur la plaque : poser ses pièces dans la chute qu'on a sous la main",
+   "points": [
+    "« Imbriquer sur la plaque » pose maintenant les pièces dans une chute de n'importe quelle forme, pas seulement le rectangle du brut : on la trace à la main sur le dessin, ou on la détoure sur une photo posée dans la fenêtre Image de fond.",
+    "Détourer la chute sur une photo : un graphe des gris à faire glisser règle le seuil entre la chute et son fond, posé d'office au creux (« Fond clair » se coche d'après la photo). Le tour en tirets suit la ligne en direct, et « Remplacer le tour de la chute » le repose sans en laisser un second.",
+    "Redresser par une feuille : poser une feuille A4 (ou toute feuille aux côtés connus) sur la chute et cliquer ses quatre coins — numérotés et reliés à l'écran — redresse la photo et la met à l'échelle.",
+    "« Mettre une chute à l'origine… » amène, en deux clics, la chute choisie et ses pièces à l'origine du dessin, le bord le long d'un axe.",
+    "Le calcul et l'export se voient enfin : une barre qui avance, « Calcul » ou « Export » écrit en gras, et un bouton « Annuler » à côté pour arrêter sans attendre.",
+    "La Simulation est beaucoup plus rapide sur une pièce du 4e axe avec des creux repris : par exemple une vérification complète en 50 secondes au lieu de 1 min 17, ou en 1 min 31 au lieu de 2 min 53 avec une reprise, pour le même résultat.",
+    "Le croquis reste fluide même sur une grande grille de cercles liés : les libertés de chaque forme se comptent en arrière-plan, et tirer un point d'une grille de 64 × 64 ne demande plus plusieurs secondes (29 millisecondes au lieu de 5,35 s).",
+    "Aide › À propos a maintenant un lien vers verdiercam.fr.",
+    "Au démarrage, les traductions se chargent sans retarder l'ouverture de la fenêtre."
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "titre": "La bibliothèque d'outils refaite, et des creux cachés plus sûrs",
+   "points": [
+    "Bibliothèque d'outils : un champ « Référence » pour noter la référence du fabricant ou du catalogue, retrouvée par la recherche ; les familles de fraises se replient ou s'ouvrent d'un clic (« Tout ouvrir », « Tout fermer »), et les fraises orange cèdent la place à un petit dessin au trait, plus sobre.",
+    "Au 4e axe, les creux cachés se reprennent par le côté. L'écrou de la pince ne frotte jamais le bois pendant cette reprise, et quand le porte-outil touche la matière, VerdierCAM dit de combien sortir la fraise de la pince avant de recalculer.",
+    "Au 4e axe, la vue en coupe tranche aussi dans le sens de la pièce, par un plan qui passe par l'axe et tourne avec elle, en plus de la coupe en travers déjà là.",
+    "Un modèle 3D ouvert demande maintenant « à plat sur la planche » ou « autour de l'axe (4e axe) » au lieu d'un message d'échec. Dans la fenêtre de fichiers, un clic droit revient en arrière, et un réglage choisit jusqu'où la recherche fouille dans les sous-dossiers.",
+    "La matière choisie dans le brut (hêtre, chêne, érable…) sert enfin au calcul des vitesses de coupe de toutes les fraises, au lieu d'un réglage resté sur résine et bois tendre.",
+    "Le bouton « Recalculer » se fait discret : disparu du ruban, gris dans le panneau de l'opération et orange seulement si un calcul a échoué — les parcours se refont tout seuls, et « Tout recalculer » reste au pied de l'onglet Parcours ou par Ctrl+K.",
+    "Le calcul « Autour de l'axe » d'un modèle 3D et sa Simulation sont bien plus rapides, pour le même résultat : sur une pièce d'essai, un parcours calculé en 8 min 11 tient désormais en 1 min 21, et une simulation qui ne finissait pas en 40 minutes se termine en 4 min 17.",
+    "Les infobulles de tous les panneaux de réglages ont été réécrites, plus courtes, pour se lire d'un coup d'œil."
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "titre": "Une pipette pour les couleurs, des dossiers plus clairs, et le pupitre externe pour tous",
+   "points": [
+    "Dans Préférences › Apparence › Couleurs, une pipette « Pointer dans l'interface » réduit la liste aux couleurs vraiment dessinées sous la souris (interface, vue 2D/3D, traits du croquis, parcours) : un clic la fige, Échap revient.",
+    "Le pupitre externe (manivelle WHB04B, clavier, manette, MIDI) est disponible pour tout le monde, Débutant compris, avec sa carte dans Préférences › Machine.",
+    "La fenêtre de fichiers propose deux rangements au choix : les dossiers d'abord, ou avec l'arbre des dossiers ; plus de « Lieux » ni de « Récents », et la recherche porte sur tout le dossier personnel.",
+    "La barre d'état montre le nom du titulaire de la licence, à côté de la version.",
+    "Les onglets ont trois habillages au choix dans les Préférences : pastilles orange, pastilles claires, ou un style classeur — celui qui plaît le mieux, l'onglet choisi apparaît en gras.",
+    "Les aperçus de relief et de texture passent d'un marron plat à un bois façon érable doré, éclairé, plus réaliste dans la galerie comme en vue 3D.",
+    "Un projet guidé, lancé par « Commencer », part d'un document neuf (avec la question « Enregistrer les modifications ? » si besoin) au lieu de continuer sur le dessin déjà ouvert.",
+    "Sur une image en relief, poser une texture en tant que décor n'efface plus le sujet en dessous, et un clic sur un sujet reprend bien son propre contour.",
+    "Le cadre de « Détourer les sujets » qui touche le bord de l'image n'est plus confondu avec un sujet à part entière.",
+    "La courbe des hauteurs du Relief : ses deux extrémités peuvent désormais glisser aussi de côté, sans effacer la fin du relevé."
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "titre": "Le contour extérieur comprend mieux les pièces, et l'incrustation en V tient toutes ses promesses",
+   "points": [
+    "« Contour extérieur… » sait combler les fentes : on choisit sous quelle largeur une fente disparaît (« Combler les fentes de moins de »), et un détail qui ne tenait que par un fil reste attaché à sa pièce.",
+    "Des formes prises d'un cadre de sélection qui ne les couvre qu'en partie entrent entières dans l'opération créée ensuite : un Contour réglé en Extérieur passe bien dehors, au lieu de suivre le trait. L'arbre dit « (12 traits) » au lieu d'une longue liste de numéros.",
+    "Une image en relief se finit d'office autour des sujets détourés (« Autour des sujets ») plutôt que sur toute la planche : chaque sujet est fini avec son pourtour, sans passer des heures sur le fond.",
+    "L'incrustation en V gagne son bouton au ruban de l'Usinage (juste après la Gravure en V), un clic droit direct sur la pièce, et un bouchon qui peut s'ouvrir dans une seconde fenêtre sans fermer le plateau en cours.",
+    "L'incrustation en V comprend maintenant une fraise en boule conique comme une pointe en V, prend d'office une fraise pour dégrossir le fond, et garde le bouchon bien dans le logement prévu, sans toucher ses parois.",
+    "La machine simulée (apprendre et piloter sans carte branchée) est disponible pour tout le monde, Débutant compris, et n'est plus réservée aux essais expérimentaux.",
+    "L'interface est plus vivante : les boutons s'enfoncent sous le clic, les survols et les choix glissent d'une teinte à l'autre, et un petit « Enregistré » ou « G-code exporté » apparaît puis s'efface tout seul au bas de la vue.",
+    "Sur le 4e axe, « Tout prendre » tourne désormais d'office un rond plus grand que la pièce, et les formes reprises suivent le diamètre quand il change — plus de trait qui traverse le bois sans raison."
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "titre": "Reprendre du modèle d'un clic, et le bouchon de l'incrustation en V qui se fait seul",
+   "points": [
+    "Autour de l'axe › Modèle 3D ouvre maintenant un fichier STEP de pièce mécanique (plans, cylindres, perçages), pour l'usiner au 4e axe. La lecture d'un gros modèle est aussi devenue bien plus rapide.",
+    "Dans Brut, « Reprendre du modèle » coché : la face sous la souris s'allume dans la vue 3D, et un clic pose le contour exact d'une poche ou d'un trou dans le croquis, avec une Poche ou un Perçage déjà prêts — congé de fond compris si la paroi en a un. « Tout prendre » les prend toutes d'un coup : « À reprendre : N poche(s), M trou(s) », puis « Tout est repris. ». Cela marche aussi sur une pièce tournée au 4e axe et sur les deux faces d'une pièce retournée.",
+    "Un bouton « Incrustation en V… » (clic droit sur le motif, ou menu Outils) crée d'un coup le creux et son bouchon assorti, chacun prêt à usiner sur son propre document, avec un jeu réglé juste : le bouchon s'enfonce exactement de ce qu'il faut laisser pour la colle, sans bois en trop entre les deux. Une case « Le support suit le motif » fait suivre au cadre du bouchon le tour du motif plutôt qu'un simple rectangle.",
+    "Au pavé de déplacement du Pilotage, un mouvement refusé parce qu'il sort de la course dit maintenant, sous les boutons, quel axe bute, ce qu'il reste de ce côté et le sens à prendre — avant, il fallait aller le chercher dans la console.",
+    "L'alarme de la carte est mieux expliquée : « Hors de la course » quand un mouvement a été refusé au-delà des limites, « Fin de course » seulement quand un contact a vraiment été touché — deux histoires différentes qui se ressemblaient à l'écran.",
+    "« Palper » (la mesure de la surface) ne part plus quand la zone à mesurer, décalée du zéro, sortirait de la course de la machine, et le dit ; un palpage qui ne trouve pas de contact le dit aussi clairement.",
+    "Dans les pinceaux du Relief, « S'arrêter au tour des sujets » coché empêche désormais le pinceau de peindre à l'intérieur d'un sujet détouré : la retouche reste bien autour, sans abîmer le motif découpé.",
+    "« Détourer les sujets » sur une photo sans fond franc (noir ou blanc) ne prend plus tout le cadre de l'image pour un seul sujet : sans fond uni, VerdierCAM le dit, au lieu de détourer n'importe quoi."
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "titre": "Le Relief se retouche au pinceau, et une carte des hauteurs corrige le programme",
+   "points": [
+    "Relief : de nouveaux pinceaux sous l'image de la pièce — Fond, Lisser, Gonfler, Creuser, Entourer d'un trait — retouchent le relief à la main, d'un geste sur la vue de dessus, avec leur taille et leur force réglables.",
+    "Relief : une forme du croquis passe d'un clic droit sur l'autre face sans bouger (« Passer sur le dessous / dessus »), et la marque sous chaque décor (Dessus, Au fond, Dessous) fait le même geste d'un clic.",
+    "Relief : l'aperçu 3D d'une Texture montre maintenant 50 × 50 mm du motif tel que la fraise choisie le laisse dans une petite planche, à tourner à la souris pour le juger de biais.",
+    "Relief : « Détourer les sujets » reprend le tour de chaque sujet d'une image (ce qui se détache du fond noir) et le pose dans le croquis, numéroté et prêt pour un Contour à l'extérieur.",
+    "Une carte des hauteurs mesure le dessus du brut au palpeur (une grille de points, le zéro posé au premier) et corrige le programme pour suivre les petits écarts de la planche — utile en particulier pour graver un circuit imprimé bien à plat.",
+    "Circuit imprimé : l'isolation du cuivre peut maintenant se faire à la fraise droite fine (0,1 à 1 mm) en plus de la pointe en V, et un contour resté ouvert à cause d'un trou de fixation se referme d'un bouton.",
+    "Croquis : après un « Contour extérieur », le tour choisi se dessine enfin par-dessus le trait d'origine au lieu de rester caché dessous — la retouche ne semblait plus avoir d'effet.",
+    "Une poche neuve ne reprend plus le « Dégagement des angles » de la poche précédente, et un trou fait de petits traits dans un DXF ou un SVG importé est reconnu comme un vrai cercle, qu'on peut percer ou tarauder.",
+    "Photo de la pièce : un bouton « Pour l'IA » enregistre le dessin seul, sans la planche ni la grille, sur un fond blanc uni cadré sur le brut."
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "titre": "Le 4e axe choisit sa face, et le Relief par IA met chaque sujet à niveau",
+   "points": [
+    "Au 4e axe, un bouton de la vue (« Déroulé | 0° | 90° | 180° | 270° ») choisit la face de la barre sur laquelle dessiner : le croquis ne montre plus que les formes de cette face, posées sur sa propre planche, et les opérations qu'on y crée restent sur elle.",
+    "L'arbre des formes dit maintenant la face du 4e axe (« Face 90° », « Déroulé » à la place de « Dessus ») et y passe d'un clic ; en 3D, la face choisie se colore sur la barre.",
+    "Dans la Simulation, une pièce tournée au 4e axe montre la bonne face creusée pour chaque angle du programme, la fraise posée décalée de l'axe comme en vrai, et le diviseur ne la fait tourner qu'au-dessus des arêtes entre deux faces.",
+    "Relief par IA : sur un fond uni portant plusieurs sujets, chacun se redresse à part et se retrouve à la même hauteur que les autres — avant, certains restaient plus bas ou plus sombres que le reste de la planche.",
+    "La Simulation gagne deux vitesses, ×128 et ×256 : passé ×64 la fraise ne se dessine plus, mais le bois qui se creuse montre toujours où en est le programme."
+   ]
+  },
+  {
    "date": "2026-11-27",
    "titre": "VerdierCAM est en vente, et les zones interdites qu'on n'oublie plus",
    "points": [
