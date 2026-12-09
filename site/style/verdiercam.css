@@ -141,16 +141,20 @@ b, strong { font-weight: 600; }
   .barre-dedans { gap: 8px; }
   .barre .bouton.petit { padding-inline: 12px; }
 }
-/* Sur un téléphone (mesuré à 360 et 375 px) : YouTube quitte la barre (il reste au pied et dans la section vidéo), et le
-   reste se resserre un peu. La marque ne se laisse jamais écraser. */
+/* Sur un téléphone, les TROIS réseaux restent dans la barre (09/12/2026, Christophe : « on voit pas l'icône de YouTube
+   […] J'aimerais bien voir les 3 quand même » ; YouTube en sortait depuis le 04/12). Mesuré à 375, 360 et 320 px : tout
+   se resserre un peu, et sous 350 px c'est le nom qui s'efface, l'oiseau reste. La marque ne se laisse jamais écraser. */
 .barre .marque { flex-shrink: 0; }
 @media (max-width: 400px) {
   .barre-dedans.cadre { width: calc(100% - 24px); gap: 4px; }
-  .reseaux a.youtube { display: none; }
-  .marque { font-size: 1.12rem; gap: 6px; }
-  .reseaux a { padding: 6px 3px; }
+  .marque { font-size: 1.05rem; gap: 5px; }
+  .reseaux a { padding: 6px 2px; }
   .reseaux svg { width: 19px; height: 19px; }
-  .barre .bouton.petit { padding-inline: 10px; }
+  .menu-bouton { padding: 8px 6px; }
+  .barre .bouton.petit { padding-inline: 8px; }
+}
+@media (max-width: 349px) {
+  .barre .marque span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 
 /* --- Les boutons : des rectangles au trait ------------------------------ */
