@@ -40,7 +40,8 @@ reste un.
 7. **Les CGV et la licence d'utilisation en PDF**, datées du jour de l'ouverture : jointes à chaque
    courriel de livraison (la confirmation sur support durable « reprend ces conditions », art. L221-13).
    `outils/conditions-pdf.sh` les imprime (WeasyPrint) d'une copie du site engendrée vente ouverte, dans
-   `~/Documents/VerdierCAM-vente/` : à relancer chaque fois que `date_conditions` change.
+   `~/VerdierCAM/Entreprise/Vente/` (avant le rangement du 10/12/2026 : `~/Documents/VerdierCAM-vente/`) : à relancer
+   chaque fois que `date_conditions` change.
 8. **Ouvrir** : « Le jour de l'ouverture », ci-dessous.
 9. **Suivre le total** des ventes à des particuliers des autres pays de l'UE : au-delà de 10 000 €
    par an, la TVA du pays de l'acheteur est due (guichet OSS), même en franchise.
@@ -67,7 +68,7 @@ feu vert de Christophe. Ce qui demande une clé privée (licences, versions), c'
 **Le jour même**
 
 1. `site/editeur.json` : `"date_conditions": "1er décembre 2026"`, puis `outils/conditions-pdf.sh` : les deux PDF datés
-   dans `~/Documents/VerdierCAM-vente/`.
+   dans `~/Documents/VerdierCAM-vente/` (aujourd'hui `~/VerdierCAM/Entreprise/Vente/`).
 2. **Christophe** signe les trois paquets, dans le dépôt du logiciel :
    `python3 outils/versions.py signer-paquet dist/VerdierCAM-1.2.4-<machine>.<ext> --date <date de la 1.2.4>`
    (`linux-x86_64.tar.gz`, `windows-x64.zip`, `linux-aarch64.tar.gz`) ; `verifier-paquet` les relit.

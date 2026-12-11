@@ -12,7 +12,16 @@
 # navigateur : Brave sans écran restait bloqué, et aucun script ne tourne (la mesure d'audience ne compte rien).
 set -euo pipefail
 DEPOT="$(cd "$(dirname "$0")/.." && pwd)"
-SORTIE="${1:-$HOME/Documents/VerdierCAM-vente}"
+# Le dossier de vente : ~/VerdierCAM/Entreprise/Vente depuis le rangement du 10/12/2026 (avant : ~/Documents/VerdierCAM-vente),
+# là où le Comptoir lit les conditions (DossierConditions, COMPTOIR_CONDITIONS). Tant que l'ancien n'est pas déplacé, on
+# s'arrête : créer le nouveau à moitié vide ferait perdre au Comptoir la liste des versions et les conditions d'avant.
+ANCIEN="$HOME/Documents/VerdierCAM-vente"
+SORTIE="${1:-$HOME/VerdierCAM/Entreprise/Vente}"
+if [ $# -eq 0 ] && [ -d "$ANCIEN" ] && [ ! -e "$SORTIE" ]; then
+    echo "Le dossier de vente est encore à l'ancienne place : $ANCIEN" >&2
+    echo "Déplacez-le d'abord : mkdir -p \"$(dirname "$SORTIE")\" && mv \"$ANCIEN\" \"$SORTIE\"" >&2
+    exit 1
+fi
 if ! python3 -c "import weasyprint" 2> /dev/null; then
     echo "Il faut WeasyPrint : sudo pacman -S python-weasyprint" >&2
     exit 1
