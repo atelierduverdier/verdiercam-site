@@ -68,6 +68,22 @@
       <p>Le paquet est un fichier <b>VerdierCAM-windows-x64.zip</b>. Clic droit, <b>Extraire tout</b>, puis
         <b>VerdierCAM.exe</b> dans le dossier obtenu : c'est le seul fichier à lancer. Le dossier <b>programme</b>, à côté,
         contient tout le reste du logiciel ; il reste avec lui.</p>
+      <!-- 11/12/2026, Christophe, après un acheteur au portable de 2016 (HD Graphics 520, pilote de 2019) qui ne démarrait
+           pas, comme le premier essayeur (RTX 3060, 17/10/2026) : « cette procédure, on devrait la mettre sur le site […]
+           passer par la mise à jour des drivers avant ». L'affichage passe par Vulkan (SDL_GPU) ; le diagnostic dit la même
+           chose (src/diagnostic/main.cpp, « Installer le dernier pilote de la carte graphique depuis le site de son
+           fabricant »). -->
+      <p><b>Avant le premier lancement, mettez à jour le pilote de la carte graphique.</b> L'affichage passe par
+        <b>Vulkan</b>, qu'un pilote de plusieurs années ne connaît pas ou mal : VerdierCAM ne démarre alors pas. Windows
+        Update ne suffit pas, il installe souvent un pilote ancien. Prenez l'outil du fabricant de votre carte :</p>
+      <ul>
+        <li><b>Intel</b> : Intel Driver &amp; Support Assistant, sur intel.fr ;</li>
+        <li><b>AMD</b> (Radeon) : AMD Software, « Auto-Detect », sur amd.com ;</li>
+        <li><b>NVIDIA</b> (GeForce) : l'application NVIDIA, sur nvidia.fr.</li>
+      </ul>
+      <p>Sur un portable, si l'outil refuse en disant que le pilote vient du fabricant de l'ordinateur, prenez-le sur le
+        site d'assistance de la marque (HP, Dell, Lenovo…), au nom exact du modèle. Puis redémarrez l'ordinateur. Pour
+        savoir quelle carte vous avez : touches Windows + R, tapez <code>dxdiag</code>, onglet <b>Affichage</b>.</p>
       <p>Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » : le programme est neuf, son
         éditeur pas encore connu de Windows. Cliquer <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.
         Ou, avant d'extraire : clic droit sur le .zip, <b>Propriétés</b>, cocher <b>Débloquer</b>.</p>
