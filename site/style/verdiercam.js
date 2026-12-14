@@ -7,9 +7,11 @@
   var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   doc.classList.add('js');
 
-  // La barre prend un filet dès qu'on a quitté le haut de la page.
+  // La barre prend un filet dès qu'on a quitté le haut de la page. Classe « filet », pas « defile » : ce nom-là est
+  // celui du bandeau des machines, avec sa marge de −8 px et ses bords en fondu, que la barre prenait en défilant
+  // (14/12/2026 : sur un téléphone, la page glissait de côté).
   var barre = document.querySelector('.barre');
-  function filet() { if (barre) barre.classList.toggle('defile', window.scrollY > 8); }
+  function filet() { if (barre) barre.classList.toggle('filet', window.scrollY > 8); }
   window.addEventListener('scroll', filet, { passive: true }); filet();
 
   // --- Le bandeau des autres langues --------------------------------------
