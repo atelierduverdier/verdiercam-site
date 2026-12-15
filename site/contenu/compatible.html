@@ -58,8 +58,8 @@
         <li><b>AMD</b> : Radeon HD 7000 et après, R5, R7, R9, RX, et les Ryzen à graphique intégré ;</li>
         <li><b>Intel</b> : processeurs de 6e génération et après (HD Graphics 500 à 600, UHD, Iris Xe, Arc).</li>
       </ul>
-      <p>Les puces Intel plus anciennes (HD Graphics sans numéro, HD 2500 à 6000, Iris 5100 à 6200) n'ont pas Vulkan
-        sous Windows : <b>aucune mise à jour de pilote ne l'ajoutera</b>. Il faut alors un autre ordinateur, ou une carte
+      <p>Les puces Intel plus anciennes (HD 2500 à 6000, Iris 5100 à 6200, et la plupart des « HD Graphics » sans numéro)
+        n'ont pas Vulkan sous Windows : <b>aucune mise à jour de pilote ne l'ajoutera</b>. Il faut alors un autre ordinateur, ou une carte
         graphique NVIDIA ou AMD.</p>
       <p>Avec une carte qui convient, <b>mettez son pilote à jour</b> avant le premier lancement :
         <a href="{{RACINE}}installer.html#windows">la marche à suivre</a>. Pour le confort, comptez au moins 4 cœurs et
@@ -106,8 +106,11 @@
     if (/Intel/i.test(s)) {
       if (/Arc|UHD|Iris\s*Xe|Iris\s*Plus|Iris\s*(Pro\s*)?(Graphics\s*)?(5[4-9]\d|6[4-9]\d)/i.test(s)) return ['vert', ''];
       if (/HD\s*Graphics\s*(5\d\d|6\d\d)\b/i.test(s)) return ['vert', ''];
-      if (/HD\s*Graphics\s*(\d{4}|4\d\d)\b|Iris\s*(Pro\s*)?(Graphics\s*)?(5[12]\d\d|6[12]\d\d)|HD\s*Graphics\s*$|HD\s*Graphics\s*\(|Bay\s*Trail|Haswell|Ivy\s*Bridge|Sandy|GMA/i.test(s))
+      if (/HD\s*Graphics\s*(\d{4}|4\d\d)\b|Iris\s*(Pro\s*)?(Graphics\s*)?(5[12]\d\d|6[12]\d\d)|Bay\s*Trail|Haswell|Ivy\s*Bridge|Sandy|GMA/i.test(s))
         return ['rouge', 'intel'];
+      // « HD Graphics » sans numéro : le plus souvent d'avant 2015, mais pas toujours ; le navigateur ne dit pas le processeur
+      // (le diagnostic, lui, tranche par le processeur : un Celeron G3900 a Vulkan).
+      if (/HD\s*Graphics\s*$|HD\s*Graphics\s*\(/i.test(s)) return ['orange', 'intel-sans-numero'];
       return ['orange', ''];
     }
     if (/NVIDIA|GeForce|Quadro|RTX|GTX/i.test(s)) {
@@ -140,10 +143,13 @@
     avis = 'orange';
     titre = 'Un Chromebook : à essayer sous Linux.';
     texte = 'Avec l\'environnement Linux du Chromebook, et une carte graphique reconnue. L\'essai gratuit le dira.';
+  } else if (pourquoi === 'intel-sans-numero' && systeme === 'windows') {
+    titre = 'Probablement non : une puce Intel ancienne.';
+    texte = 'Le navigateur ne dit pas sa génération. Avant 2015, elle n\'a pas Vulkan sous Windows et aucun pilote ne l\'ajoutera : lancez le diagnostic pour en être sûr.';
   } else if (avis === 'rouge' && pourquoi === 'intel' && systeme === 'windows') {
     titre = 'Non : cette puce Intel n\'a pas Vulkan sous Windows.';
     texte = 'Aucune mise à jour de pilote ne l\'ajoutera. Il faut un ordinateur plus récent (Intel de 6e génération ou après) ou une carte graphique NVIDIA ou AMD.';
-  } else if (avis === 'rouge' && pourquoi === 'intel') {
+  } else if ((avis === 'rouge' && pourquoi === 'intel') || pourquoi === 'intel-sans-numero') {
     avis = 'orange';
     titre = 'Peut-être, sous Linux : à essayer.';
     texte = 'Cette puce Intel est ancienne. Sous Linux, son pilote libre a un Vulkan incomplet : l\'essai gratuit dira si VerdierCAM s\'ouvre.';
