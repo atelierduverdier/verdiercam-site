@@ -1,0 +1,178 @@
+<!-- VerdierCAM — « Mon ordinateur est-il compatible ? » (15/12/2026, Christophe, après le diagnostic d'un essayeur au
+     Celeron G1840T de 2014 : « on pourrait mettre ce test sur le site ? », puis « Oui, prépare la page »).
+     Un premier avis dans le navigateur, rien n'est envoyé : le nom de la carte graphique (WebGL,
+     WEBGL_debug_renderer_info), le nombre de fils du processeur, le système. VerdierCAM dessine par Vulkan
+     (SDL_GPU, shaders SPIR-V seuls : src/rendu/Gpu.cpp) : sous Windows, Intel ne fournit Vulkan qu'à partir de la
+     6e génération (Skylake, HD 5xx) ; Haswell, Broadwell, Bay Trail et Braswell n'en auront jamais. La même liste doit
+     rester celle du diagnostic du logiciel (src/diagnostic). Le vrai test reste VerdierCAM-Diagnostic.exe, à la racine
+     du paquet Windows (outils/construire-windows.sh). -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <h1>Mon ordinateur est-il compatible ?</h1>
+      <p class="accroche">
+        VerdierCAM dessine tout par la carte graphique, avec <b>Vulkan</b>. Cette page regarde votre ordinateur et donne
+        un premier avis, en une seconde. Rien n'est envoyé : tout se passe dans votre navigateur.
+      </p>
+    </div>
+    <div class="compat" id="compat" aria-live="polite">
+      <div class="compat-verdict" id="compat-verdict">
+        <span class="surtitre">Premier avis</span>
+        <h2 id="compat-titre">Il faut JavaScript pour cet avis.</h2>
+        <p id="compat-texte">Sans lui, lancez le diagnostic plus bas : c'est lui qui fait foi.</p>
+      </div>
+      <dl class="compat-lu">
+        <dt>Système</dt><dd id="compat-systeme">—</dd>
+        <dt>Carte graphique</dt><dd id="compat-carte">—</dd>
+        <dt>Processeur</dt><dd id="compat-fils">—</dd>
+      </dl>
+    </div>
+    <p class="pp-version">Un avis seulement : le navigateur ne voit pas toujours la bonne carte (un portable à deux
+      cartes, un navigateur qui cache son nom), ni le pilote installé.</p>
+  </div>
+</div>
+
+<section id="diagnostic" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer">
+      <span class="surtitre">01 · Le vrai test, sous Windows</span>
+      <h2>Le diagnostic du poste</h2>
+      <p>Dans le paquet Windows, à côté de VerdierCAM.exe, lancez <b>VerdierCAM-Diagnostic.exe</b>. Il ouvre la carte
+        graphique exactement comme VerdierCAM, et répond en clair : <b>oui</b>, ou ce qui bloque et quoi faire. Il
+        regarde aussi les protections de Windows et cherche votre carte de CNC, en USB ou sur le réseau.</p>
+      <p>Il ne s'installe pas et ne change rien. Son rapport est déjà copié : collez-le dans un courriel à
+        <a href="mailto:contact@verdiercam.fr?subject=Diagnostic%20de%20mon%20poste">contact@verdiercam.fr</a> si vous
+        avez un doute.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ce-qu-il-faut" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer">
+      <span class="surtitre">02 · Ce qu'il faut</span>
+      <h2>Une carte graphique qui connaît Vulkan</h2>
+      <ul>
+        <li><b>NVIDIA</b> : GeForce GTX 600 et après, RTX ;</li>
+        <li><b>AMD</b> : Radeon HD 7000 et après, R5, R7, R9, RX, et les Ryzen à graphique intégré ;</li>
+        <li><b>Intel</b> : processeurs de 6e génération et après (HD Graphics 500 à 600, UHD, Iris Xe, Arc).</li>
+      </ul>
+      <p>Les puces Intel plus anciennes (HD Graphics sans numéro, HD 2500 à 6000, Iris 5100 à 6200) n'ont pas Vulkan
+        sous Windows : <b>aucune mise à jour de pilote ne l'ajoutera</b>. Il faut alors un autre ordinateur, ou une carte
+        graphique NVIDIA ou AMD.</p>
+      <p>Avec une carte qui convient, <b>mettez son pilote à jour</b> avant le premier lancement :
+        <a href="{{RACINE}}installer.html#windows">la marche à suivre</a>. Pour le confort, comptez au moins 4 cœurs et
+        8 Go de mémoire ; le <a href="{{RACINE}}installer.html#machines">banc des trois machines de l'atelier</a> montre
+        les temps de calcul.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var systeme = /Windows/i.test(ua) ? 'windows'
+    : /Android|iPhone|iPad|iPod/i.test(ua) ? 'telephone'
+    : /Mac OS X|Macintosh/i.test(ua) ? 'mac'
+    : /CrOS/i.test(ua) ? 'chromeos'
+    : /Linux|X11/i.test(ua) ? 'linux' : 'autre';
+  var nomSysteme = { windows: 'Windows', telephone: 'Téléphone ou tablette', mac: 'Mac', chromeos: 'Chromebook',
+                     linux: 'Linux', autre: 'Inconnu' }[systeme];
+  if (systeme === 'linux' && /aarch64|arm/i.test(ua)) nomSysteme = 'Linux (ARM)';
+
+  var carte = '';
+  try {
+    var c = document.createElement('canvas');
+    var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if (gl) {
+      var ext = gl.getExtension('WEBGL_debug_renderer_info');
+      carte = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER) || '');
+    }
+  } catch (e) {}
+  // « ANGLE (Intel, Intel(R) HD Graphics 4600 Direct3D11 vs_5_0 ps_5_0, D3D11) » : le nom seul.
+  var nom = carte.replace(/^ANGLE \(([^,]*), */, '').replace(/ *(Direct3D|\(0x| vs_| ps_|, D3D|OpenGL|Vulkan).*$/, '')
+                 .replace(/\)$/, '').replace(/\s*\((radeonsi|LLVM|Mesa|DRM)[^)]*\)?.*$/i, '').replace(/[,\s]+$/, '')
+                 .trim() || carte;
+  var fils = navigator.hardwareConcurrency || 0;
+  var memoire = navigator.deviceMemory || 0;
+
+  // vert, orange, rouge, inconnu
+  function classer(n) {
+    var s = n.replace(/\(R\)|\(TM\)|®|™/g, '');
+    if (!s) return ['inconnu', ''];
+    if (/SwiftShader|llvmpipe|Basic Render|Microsoft Basic|softpipe|Software/i.test(s))
+      return ['orange', 'Le navigateur dessine sans la carte graphique : son nom n\'est pas lisible ici.'];
+    if (/Intel/i.test(s)) {
+      if (/Arc|UHD|Iris\s*Xe|Iris\s*Plus|Iris\s*(Pro\s*)?(Graphics\s*)?(5[4-9]\d|6[4-9]\d)/i.test(s)) return ['vert', ''];
+      if (/HD\s*Graphics\s*(5\d\d|6\d\d)\b/i.test(s)) return ['vert', ''];
+      if (/HD\s*Graphics\s*(\d{4}|4\d\d)\b|Iris\s*(Pro\s*)?(Graphics\s*)?(5[12]\d\d|6[12]\d\d)|HD\s*Graphics\s*$|HD\s*Graphics\s*\(|Bay\s*Trail|Haswell|Ivy\s*Bridge|Sandy|GMA/i.test(s))
+        return ['rouge', 'intel'];
+      return ['orange', ''];
+    }
+    if (/NVIDIA|GeForce|Quadro|RTX|GTX/i.test(s)) {
+      if (/RTX|GTX\s*(6[5-9]\d|[7-9]\d\d|10\d\d|16\d\d|TITAN)|GT\s*10\d\d|MX\s*\d/i.test(s)) return ['vert', ''];
+      if (/GeForce\s*(8|9)\d{3}|GT[SX]?\s*[2-5]\d\d\b|GeForce\s*[2-5]\d\d\b/i.test(s)) return ['rouge', 'ancienne'];
+      return ['orange', ''];
+    }
+    if (/AMD|ATI|Radeon/i.test(s)) {
+      if (/RX\s*\d|Vega|R[579]\s|R[579]\s*\d|Radeon\s*(\(TM\)\s*)?Graphics|Radeon\s*\d{3}M|Pro\s*W|FirePro\s*W[5-9]/i.test(s)) return ['vert', ''];
+      if (/HD\s*[2-6]\d{3}\b|X\d{3,4}\b/i.test(s)) return ['rouge', 'ancienne'];
+      if (/HD\s*[78]\d{3}\b/i.test(s)) return ['orange', ''];
+      return ['orange', ''];
+    }
+    if (/Apple/i.test(s)) return ['rouge', 'mac'];
+    if (/Mali|Adreno|PowerVR|V3D|VideoCore/i.test(s)) return ['orange', 'arm'];
+    return ['inconnu', ''];
+  }
+
+  var r = classer(nom), avis = r[0], pourquoi = r[1];
+  var titre, texte;
+  if (systeme === 'telephone') {
+    avis = 'rouge';
+    titre = 'VerdierCAM tourne sur un ordinateur.';
+    texte = 'Rouvrez cette page sur le PC qui servira à l\'atelier : Linux, Windows, ou un Raspberry Pi 5.';
+  } else if (systeme === 'mac' || pourquoi === 'mac') {
+    avis = 'rouge';
+    titre = 'Pas de version pour Mac.';
+    texte = 'VerdierCAM existe pour Linux, Windows et Raspberry Pi 5.';
+  } else if (systeme === 'chromeos') {
+    avis = 'orange';
+    titre = 'Un Chromebook : à essayer sous Linux.';
+    texte = 'Avec l\'environnement Linux du Chromebook, et une carte graphique reconnue. L\'essai gratuit le dira.';
+  } else if (avis === 'rouge' && pourquoi === 'intel' && systeme === 'windows') {
+    titre = 'Non : cette puce Intel n\'a pas Vulkan sous Windows.';
+    texte = 'Aucune mise à jour de pilote ne l\'ajoutera. Il faut un ordinateur plus récent (Intel de 6e génération ou après) ou une carte graphique NVIDIA ou AMD.';
+  } else if (avis === 'rouge' && pourquoi === 'intel') {
+    avis = 'orange';
+    titre = 'Peut-être, sous Linux : à essayer.';
+    texte = 'Cette puce Intel est ancienne. Sous Linux, son pilote libre a un Vulkan incomplet : l\'essai gratuit dira si VerdierCAM s\'ouvre.';
+  } else if (avis === 'rouge') {
+    titre = 'Non : cette carte graphique est trop ancienne pour Vulkan.';
+    texte = 'Il faut un ordinateur plus récent, ou une carte graphique NVIDIA ou AMD de moins de dix ans.';
+  } else if (avis === 'vert') {
+    titre = 'Oui, votre ordinateur devrait faire tourner VerdierCAM.';
+    texte = systeme === 'windows' ? 'Mettez le pilote de la carte graphique à jour avant le premier lancement : la marche à suivre est sur la page Installer.'
+          : 'Le pilote Vulkan de votre système suffit (mesa-vulkan-drivers pour AMD et Intel, celui de NVIDIA sinon).';
+  } else if (pourquoi === 'arm') {
+    avis = 'orange';
+    titre = 'Un Raspberry Pi 5 convient ; d\'autres cartes ARM, à essayer.';
+    texte = 'Sur le Pi 5, la page Installer dit quoi vérifier.';
+  } else {
+    avis = avis === 'inconnu' ? 'orange' : avis;
+    titre = 'Probablement, avec un pilote à jour : le diagnostic tranchera.';
+    texte = pourquoi || 'Le navigateur ne dit pas assez de la carte graphique pour trancher. Le diagnostic, plus bas, ouvre la carte comme VerdierCAM.';
+  }
+  if (avis !== 'rouge' && fils && fils <= 2)
+    texte += ' Le processeur n\'a que ' + fils + ' fils de calcul : VerdierCAM s\'ouvrira, mais les calculs seront lents.';
+  else if (avis !== 'rouge' && memoire && memoire < 4)
+    texte += ' Moins de 4 Go de mémoire : les grands reliefs seront à l\'étroit.';
+
+  document.getElementById('compat').className = 'compat compat-' + avis;
+  document.getElementById('compat-titre').textContent = titre;
+  document.getElementById('compat-texte').textContent = texte;
+  document.getElementById('compat-systeme').textContent = nomSysteme;
+  document.getElementById('compat-carte').textContent = nom || 'Non lisible par ce navigateur';
+  document.getElementById('compat-fils').textContent = fils ? fils + ' fils de calcul' + (memoire ? ', ' + (memoire >= 8 ? '8 Go ou plus' : memoire + ' Go') + ' de mémoire' : '') : 'Non lisible';
+})();
+</script>

@@ -107,6 +107,15 @@ PAGES = [
         'description': "Installer VerdierCAM : une AppImage sous Linux, un dossier sous Windows, une AppImage ARM64 "
                        "sur Raspberry Pi 5 — y compris un Pi sous Debian 12 ou l'image LinuxCNC.",
     },
+    # MON ORDINATEUR EST-IL COMPATIBLE ? (15/12/2026, Christophe : « on pourrait mettre ce test sur le site ? ») : un premier
+    # avis dans le navigateur (WebGL, rien n'est envoyé), et le diagnostic du paquet Windows qui fait foi.
+    {
+        'contenu': 'compatible.html',
+        'sortie': 'compatible.html',
+        'titre': "VerdierCAM — mon ordinateur est-il compatible ?",
+        'description': "Un premier avis en une seconde : la carte graphique de votre ordinateur connaît-elle Vulkan, "
+                       "qu'il faut à VerdierCAM ? Rien n'est envoyé. Puis le diagnostic du poste, qui fait foi.",
+    },
     # LE MONTEUR VERDIERCAM (23/11/2026, Christophe : « mettre à jour le site internet ») : le monteur vidéo donné
     # avec VerdierCAM. Comme les pages de vente, il ne part en ligne que si editeur.json le dit (« monteur_publie ») :
     # tant que son dépôt est privé et sa Release absente, ses liens de téléchargement ne mèneraient nulle part.

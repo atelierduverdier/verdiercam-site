@@ -519,6 +519,20 @@ pre.code code { background: none; border: 0; padding: 0; white-space: pre; font-
 .pp-manuel { font-style: italic; color: var(--encre-3); }
 .pp-telecharger { margin-top: 28px; }
 .pp-version { margin: 14px 0 0; color: var(--encre-3); font-size: .92rem; }
+/* --- Mon ordinateur est-il compatible ? (15/12/2026) : l'avis au trait, la couleur sur le seul filet de gauche --- */
+.compat { margin-top: 28px; border: 1px solid var(--cadre); border-left-width: 8px; background: var(--carte);
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); max-width: 56rem; }
+.compat-verdict { padding: 20px 22px; }
+.compat-verdict h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 8px 0 8px; }
+.compat-verdict p { margin: 0; color: var(--encre-2); }
+.compat-lu { margin: 0; padding: 20px 22px; border-left: 1px solid var(--trait); display: grid; grid-template-columns: auto 1fr;
+  gap: 6px 14px; align-content: start; font-size: .92rem; }
+.compat-lu dt { font: 500 .72rem/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--encre-3); }
+.compat-lu dd { margin: 0; overflow-wrap: anywhere; }
+.compat-vert { border-left-color: #2e7d32; }
+.compat-orange { border-left-color: var(--orange); }
+.compat-rouge { border-left-color: #c62828; }
+@media (max-width: 680px) { .compat { grid-template-columns: 1fr; } .compat-lu { border-left: 0; border-top: 1px solid var(--trait); } }
 @media (max-width: 480px) { .pp-sommaire a { font-size: .86rem; } .pp-telecharger .bouton { width: 100%; justify-content: center; } }
 
 /* --- Moins de mouvement : tout est là, rien ne bouge ------------------ */

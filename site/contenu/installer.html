@@ -38,6 +38,8 @@
       <li><a href="#linuxcnc"><span>04</span>Pi sous LinuxCNC</a></li>
       <li><a href="#machines"><span>05</span>Quelle machine ?</a></li>
     </ol>
+    <p class="pp-version">Un doute sur votre ordinateur ? <a href="{{RACINE}}compatible.html">Mon ordinateur est-il
+      compatible ?</a></p>
   </div>
 </div>
 
@@ -73,6 +75,8 @@
            passer par la mise à jour des drivers avant ». L'affichage passe par Vulkan (SDL_GPU) ; le diagnostic dit la même
            chose (src/diagnostic/main.cpp, « Installer le dernier pilote de la carte graphique depuis le site de son
            fabricant »). -->
+      <p>Avant de télécharger, <a href="{{RACINE}}compatible.html">vérifiez que votre carte graphique convient</a> :
+        les puces Intel d'avant 2015 n'ont pas Vulkan sous Windows.</p>
       <p><b>Avant le premier lancement, mettez à jour le pilote de la carte graphique.</b> L'affichage passe par
         <b>Vulkan</b>, qu'un pilote de plusieurs années ne connaît pas ou mal : VerdierCAM ne démarre alors pas. Windows
         Update ne suffit pas, il installe souvent un pilote ancien. Prenez l'outil du fabricant de votre carte :</p>
