@@ -1,6 +1,6 @@
 VerdierCAM — versions publiées
 versions: 1
-serie: 3
+serie: 4
 v: 1.2.4 2026-11-26
 n: 1.2.4 fr La version de l'ouverture de la vente. Relief : une texture garde sa place quand on met la forme à jour et s'arrête au bord d'un creux en fondu ; l'ébauche a une case pour ne plus faire le tour des parois à chaque couche. Zones interdites : poser une zone coche « Contourner les zones interdites » sur les opérations, une opération qui y passe sans la contourner le dit en tête de son panneau, Marquer comme montre d'une coche le statut déjà posé, et le calcul d'une pièce avec des zones interdites n'est plus long (une minute auparavant, moins d'une seconde maintenant).
 n: 1.2.4 en The version that opens the sale. Relief: a texture keeps its place when the shape is updated and stops at the edge of a blended hollow; roughing has a box to skip the wall pass on each layer. Keep-out zones: marking a zone ticks “Avoid keep-out zones” on the operations, an operation that goes through one without avoiding it says so at the top of its panel, Mark as shows the status already set with a tick, and computing a part with keep-out zones is no longer slow (a minute before, under a second now).
@@ -19,4 +19,10 @@ n: 1.2.52 en Two-sided Relief: on the back each subject stays the right way roun
 p: 1.2.52 linux-aarch64 82435926 8ed630fef2cfa7dafb73b5bac78d0f615c5ff17437db612457c6ba39d68af691 https://github.com/atelierduverdier/verdiercam-archives/releases/download/v1.2.52/VerdierCAM-linux-aarch64.tar.gz
 p: 1.2.52 linux-x86_64 190754393 9f0369d5d83a46055efa6a877a6ef25d0fe185aca60eed96a199727eeea8261b https://github.com/atelierduverdier/verdiercam-archives/releases/download/v1.2.52/VerdierCAM-linux-x86_64.tar.gz
 p: 1.2.52 windows-x64 203080399 be7be78df943a956aa71b1ecd5df2a91b43f5383c818d6aeb0894e629d183fd1 https://github.com/atelierduverdier/verdiercam-archives/releases/download/v1.2.52/VerdierCAM-windows-x64.zip
-signature: CfoafbcrAut4nzKLP80HYOGxuUm5h41FSPskeGGI7vgW6hRDVW5oUP+OwBhQGWbteHjBqgMzhgtuxCWq99H5Dw==
+v: 1.2.53 2026-11-26
+n: 1.2.53 fr Le Relief calcule sans figer le travail, la Poche « Autour de la forme » creuse le tour du brut en un geste, un cadenas garde la charge copeau et, pour l'ATC, la carte peut gérer seule le changement d'outil. Toutes les nouveautés sont dans la nouvelle fenêtre : Aide › Nouveautés…
+n: 1.2.53 en Relief computes without freezing your work, the Pocket “Around the shape” clears the stock around it in a single step, a lock keeps the chip load and, for the ATC, the controller can handle the tool change on its own. All the new features are in the new window: Help › What's new…
+p: 1.2.53 linux-aarch64 84968287 6c0e0146c8fbb56e48b0a68e785c98e1726718a1514e91f146d099a99695b536 https://github.com/atelierduverdier/verdiercam-archives/releases/download/v1.2.53/VerdierCAM-linux-aarch64.tar.gz
+p: 1.2.53 linux-x86_64 193334024 77cd383505e32a96c14c2ea3963e89abde5d34bc43223f52732fc51e3dc195df https://github.com/atelierduverdier/verdiercam-archives/releases/download/v1.2.53/VerdierCAM-linux-x86_64.tar.gz
+p: 1.2.53 windows-x64 205692784 689005a96b0811b19c2f7f14fd435f84956552ddb4ba2b2b3fa942329bc811e7 https://github.com/atelierduverdier/verdiercam-archives/releases/download/v1.2.53/VerdierCAM-windows-x64.zip
+signature: ngJ1pKQuB5xMRldUIzT7CNnvwU9HUCOP0qqn4EabFRi2LwV6o5QtwHQvxgeefDwrSb+OcX4Lyiz9DDhT6bHQAw==
