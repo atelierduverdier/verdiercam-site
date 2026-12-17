@@ -811,9 +811,12 @@ def oiseau_en_ligne() -> str:
     dedans = re.sub(r'<path (d="[^"]*" fill=)', r'<path class="plein" \1', dedans)
     # La fraise et ses rapides vivent DANS le groupe transformé : mêmes
     # coordonnées que les traits, getPointAtLength les y place sans calcul.
+    # r="20" (17/12/2026, nouveau logo de Christophe) : l'échelle du repère intérieur passe de 0,39 à
+    # 0,26 (traits plus grands dans la boîte de 256), donc un même rayon y paraîtrait plus petit à
+    # l'écran ; 20 rend la fraise à la même taille affichée qu'avec l'ancien logo (r="13").
     dernier = dedans.rfind('</g>')
     dedans = (dedans[:dernier] + '<path class="rapide" d="M0 0"/>'
-              '<circle class="fraise" r="13" cx="0" cy="0"/>' + dedans[dernier:])
+              '<circle class="fraise" r="20" cx="0" cy="0"/>' + dedans[dernier:])
     return (f'<svg class="oiseau" viewBox="{vue}" role="img" '
             f'aria-label="L\'oiseau de VerdierCAM">{dedans}</svg>')
 
