@@ -218,6 +218,9 @@ b, strong { font-weight: 600; }
 .autre-langue b { font-weight: 600; }
 .autre-langue a { color: var(--orange-2); font-weight: 600; white-space: nowrap; }
 .langues-heros { margin: 0 0 22px; font-size: 1.06rem; color: var(--encre-2); }
+.faits-heros { margin: 16px 0 0; font-size: 1.06rem; color: var(--encre-2); }
+.faits-heros b { color: var(--encre); font-weight: 600; }
+.faits-heros span { white-space: nowrap; }
 .langues-heros b { color: var(--encre); font-weight: 600; }
 .langues-heros bdi { white-space: nowrap; }
 .essai-heros { margin: 18px 0 0; font-size: .93rem; color: var(--encre-2); }
