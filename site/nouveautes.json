@@ -2,6 +2,22 @@
  "_lire": "Les nouveautés de VerdierCAM, une entrée par jour de travail, racontées pour qui usine (pas pour qui programme). Les numéros de version ne s'écrivent PAS ici : generer.py les lit dans l'historique du logiciel, jour par jour. Un jour de l'historique sans entrée est signalé à la génération.",
  "jours": [
   {
+   "date": "2026-12-18",
+   "titre": "La sculpture en tranches pour tous, le Relief en calques, et le carnet de l'atelier qui se souvient des coupes",
+   "points": [
+    "Un nouvel onglet, Tranches, après le Relief (ou Fichier › « Sculpture en tranches… ») : un mur, une colonne, un banc ou un modèle 3D se coupe en tranches de panneau, numérotées et imbriquées sur le brut. « Créer les pièces » les pose dans le croquis, et le plan de montage s'imprime d'un clic.",
+    "Sous la vue 3D du mur, cinq essences (Chêne, Noyer, Bouleau, Noir ou Brut) avec leur teinte et leur fil, et une lumière qu'on déplace à la pastille du soleil ou en glissant avec Maj : les ombres suivent en direct. Le relief de la face se dessine aussi à la main, d'un trait, d'un cercle ou d'une ellipse tracés sur un plan à plat, et le mur se refait aussitôt.",
+    "« La fiche du mur » écrit un PDF d'une page à donner au client : l'image du mur telle qu'affichée, le nombre de lames avec leur épaisseur et leur écart, la surface, le poids estimé selon l'essence et le nombre de plaques qu'il faut.",
+    "Quand une plaque est pleine, « Sur plusieurs plaques » passe à la suivante. Celle qu'on amène au coin (Brut › Plaques) est celle que l'Usinage calcule, et « Exporter toutes les plaques » écrit un fichier par plaque, chacun avec son zéro à son coin.",
+    "Relief : pendant l'atelier, la liste des calques remplace l'arbre du projet, chaque forme avec son œil et sa poignée, et « + Groupe » en range plusieurs ensemble. Chaque calque choisit comment il se combine à ce qu'il y a dessous (Ajouter, Retirer, Le plus haut, Le plus bas ou Multiplier, avec une Force en %), et « Prendre une forme du croquis » limite une texture à plusieurs sujets d'un coup au lieu de la poser sujet par sujet.",
+    "Le carnet de l'atelier : à la fin d'un programme, le Pilotage demande comment la fraise a coupé et range la réponse avec l'avance et la broche vraiment tenues. Le calcul des vitesses ressort ensuite le dernier essai propre, à reprendre d'un clic, et prévient si ça brûlait ou vibrait.",
+    "Le panneau d'une opération se range en cartes fermées, dans l'ordre du geste : ce qu'on usine, l'outil, les profondeurs, la façon, puis la vitesse. Chacune dit en une ligne ce qui est réglé, et un point orange montre ce qui n'est plus à sa valeur d'office. Vitesse (S) et Avance (F) se règlent à un seul endroit, la carte Vitesse ; la carte de l'outil dit quand l'opération s'écarte de la bibliothèque, et « Reprendre dans l'opération » les y remet.",
+    "Il n'y a plus de niveau Débutant ou Pro : chacun voit tout, rangé dans les cartes, le ruban de l'Usinage montre toutes les familles qui tiennent dans la largeur, et Ctrl+K les trouve toutes. À l'ouverture, le verdier se dessine à la fraise et trois grands boutons proposent une pièce neuve, le relief d'une photo ou un travail enregistré, avec les derniers travaux en miniatures.",
+    "Poche à dépouille : quand elle se resserre en descendant, comme l'anneau d'un couvercle autour de son îlot, quatre petits dessins en coupe disent ce que fait la fraise au fond, et un clic choisit. Deux formes séparées se vident chacune jusqu'au fond avant de passer à la suivante, sans allers-retours entre les anneaux.",
+    "Simulation : une paroi en biais ou arrondie se dessine sans dents ni traînées sombres, et la planche du dessous retrouve sa finesse la plus fine dès que la lecture s'arrête."
+   ]
+  },
+  {
    "date": "2026-12-16",
    "titre": "Le Relief qui n'attend plus son calcul, le laser qui grave sur son relief, et l'habillage au choix",
    "points": [
