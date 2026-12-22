@@ -979,7 +979,7 @@ def publier_mode_emploi(favicon: str, plan: str) -> None:
     print(f"  mode-emploi/   {page.stat().st_size // 1024} Ko + {images} images")
 
 
-def empreinte_configurateur(dossier: Path, plan: str) -> None:
+def empreinte_configurateur(dossier: Path, plan: str, barre: str, script: str) -> None:
     """L'EMPREINTE DU CONFIGURATEUR (16/10/2026, Christophe : « je ne vois pas la 3D sur mon navigateur » — GitHub Pages
     laisse le navigateur garder un fichier 10 minutes : la page neuve tournait avec l'ancien configurateur.js). Comme
     les images, nommées par l'empreinte de leur contenu : les adresses de index.html (style.css, configurateur.js,
@@ -1004,6 +1004,17 @@ def empreinte_configurateur(dossier: Path, plan: str) -> None:
     if marque.count('</header>') != 1:
         sys.exit("generer : configurateur/index.html — « </header> » introuvable ou multiple")
     marque = marque.replace('</header>', '</header>\n' + bandeau_autre_langue())
+    # LA BARRE DU SITE (22/12/2026, Christophe : « je n'ai plus le menu du haut ») : on arrive au configurateur par la
+    # barre du site, et on y perdait le menu. Son en-tête à lui (le logo et le titre) cède la place à la barre du site ;
+    # le titre reste pour les lecteurs d'écran. Le script du site la fait se replier en « Menu » sous 900 px.
+    entete = re.findall(r'<header class="entete">.*?</header>', marque, re.S)
+    if len(entete) != 1:
+        sys.exit("generer : configurateur/index.html — « <header class=\"entete\"> » introuvable ou multiple")
+    titre = re.search(r'<h1>(.*?)</h1>', entete[0], re.S)
+    if not titre:
+        sys.exit("generer : configurateur/index.html — pas de <h1> dans son en-tête")
+    marque = marque.replace(entete[0], barre + f'\n<h1 class="titre-cache">{titre.group(1)}</h1>')
+    marque = marque.replace('</body>', f'<script src="/{script}" defer></script>\n</body>')
     page.write_text(marque, encoding='utf-8')
 
 
@@ -1091,7 +1102,7 @@ def main() -> None:
     # LE CONFIGURATEUR DE PIÈCES (10/10/2026) : la page du logiciel (web/configurateur), recopiée telle quelle sous
     # /configurateur/ — sa page, son script, son cœur WebAssembly, ses pièces .vcs. Pas la notice de construction.
     shutil.copytree(chemins.CONFIGURATEUR, PUBLIC / 'configurateur', ignore=shutil.ignore_patterns('README.md', '*.map'))
-    empreinte_configurateur(PUBLIC / 'configurateur', surcouche('configurateur', polices))
+    plan_configurateur = surcouche('configurateur', polices)
     publier_mode_emploi(favicon, surcouche('mode-emploi', polices))
     captures = publier_captures()
     carte = carte_partage()
@@ -1127,6 +1138,17 @@ def main() -> None:
         if not h:
             print(f"  réseaux : pas d'adresse pour {t} (RESEAUX dans generer.py), son icône n'est pas affichée")
     a_remplir = []
+
+    # La barre du site sur le configurateur (22/12/2026), lue dans le gabarit : une seule écriture. Son conteneur perd
+    # la classe « cadre », qui est aussi celle du dessin du configurateur ; le lien « Configurateur » se dit la page en cours.
+    m = re.search(r'<header class="barre">.*?</header>', gabarit, re.S)
+    if not m:
+        sys.exit("generer : la barre « <header class=\"barre\"> » n'est plus dans gabarits/page.html")
+    nav_conf = '\n      '.join(f'<a href="/{h}"' + (' aria-current="page"' if h == 'configurateur/' else '')
+                                 + f'>{html.escape(t)}</a>' for h, t in menu)
+    barre_conf = remplir(m.group(0).replace('cadre large barre-dedans', 'barre-dedans'), {
+        'RACINE': '/', 'FAVICON': favicon, 'NAV': nav_conf, 'RESEAUX': reseaux}, 'configurateur/index.html')
+    empreinte_configurateur(PUBLIC / 'configurateur', plan_configurateur, barre_conf, js_servi)
 
     for page in PAGES:
         if page.get('vente') and not vente:

@@ -41,3 +41,74 @@ button.principal:hover:not(:disabled) { background: #ff8a2b; border-color: var(-
 .script { border-color: var(--encre); }
 .script-texte { background: #f4f4f2; border-top-color: #d4d4d4; }
 @media (max-width: 760px) { .apercu { border-bottom: 1px solid var(--encre); } }
+
+/* --- La barre du site (22/12/2026, Christophe : « je n'ai plus le menu du haut ») --------------------------------
+   generer.py pose la barre du gabarit à la place de l'en-tête du configurateur. La feuille du site n'est pas chargée
+   ici (ses règles générales se heurteraient à celles du configurateur) : ce sont les règles de sa barre, recopiées
+   de verdiercam.css et gardées sous .barre. Une retouche de la barre du site se reporte ici. */
+:root { --encre-2: #3b3b3b; --fond-2: #f4f4f2; --trait: #d4d4d4; --cadre: #111111; --orange-2: #ff8a2b;
+  --orange-encre: #b54a00; --sur-orange: #111111; --gouttiere: 20px;
+  --titre: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --texte: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.titre-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+.barre { position: sticky; top: 0; z-index: 50; background: var(--fond); border-bottom: 1px solid var(--cadre);
+  font: 400 17px/1.62 var(--texte); }
+.barre-dedans { display: flex; align-items: center; gap: 16px; height: 64px;
+  width: min(1320px, 100% - 2 * var(--gouttiere)); margin-inline: auto; }
+.barre .marque { display: inline-flex; align-items: center; gap: 10px; color: var(--encre); text-decoration: none;
+  font: 600 1.28rem var(--titre); letter-spacing: 0; flex-shrink: 0; }
+.barre .marque span { font: inherit; }
+.barre .marque b { color: var(--orange-encre); font-weight: 600; }
+.barre .menu { display: flex; gap: 0; margin-left: auto; }
+.barre .menu a { color: var(--encre-2); text-decoration: none; font-size: .95rem; padding: 8px 12px; white-space: nowrap; }
+.barre .menu a:hover, .barre .menu a[aria-current="page"] { color: var(--encre); text-decoration: underline; }
+.barre .menu a[aria-current="page"] { text-decoration-color: var(--orange); text-decoration-thickness: 2px;
+  text-underline-offset: 6px; }
+.barre .menu-bouton { display: none; align-items: center; gap: 8px; font: 600 .92rem var(--texte); color: var(--encre);
+  background: var(--carte); border: 1px solid var(--cadre); padding: 8px 14px; cursor: pointer; }
+.barre .menu-bouton:hover { background: var(--fond-2); }
+.barre .menu-bouton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: square; }
+.barre .reseaux { display: flex; align-items: center; }
+.barre .reseaux a { display: inline-flex; padding: 8px; color: var(--encre); }
+.barre .reseaux a:hover, .barre .reseaux a:focus-visible { color: var(--orange-encre); }
+.barre .reseaux svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.barre .reseaux svg .plein { fill: currentColor; stroke: none; }
+.barre .bouton { display: inline-flex; align-items: center; gap: 8px; font: 600 1rem var(--texte);
+  padding: 12px 20px; text-decoration: none; border: 1px solid var(--cadre); cursor: pointer; transition: background .15s, color .15s; }
+.barre .bouton-plein { background: var(--orange); color: var(--sur-orange); }
+.barre .bouton-plein:hover { background: var(--orange-2); color: var(--sur-orange); }
+.barre .bouton.petit { padding: 8px 14px; font-size: .92rem; }
+@media (max-width: 899px) {
+  .barre .menu { display: none; }
+  .barre .reseaux { margin-left: auto; }
+  .barre .bouton, .js .barre .menu-bouton { margin-left: 0; }
+  .js .barre .menu-bouton { display: inline-flex; }
+  .js .barre .menu { display: flex; flex-direction: column; gap: 0; margin: 0;
+    position: absolute; top: 100%; left: 0; right: 0; padding: 0 var(--gouttiere) 12px;
+    background: var(--fond); border-bottom: 1px solid var(--cadre);
+    max-height: calc(100vh - 64px); overflow-y: auto;
+    opacity: 0; visibility: hidden;
+    transition: opacity .15s ease, visibility 0s linear .15s; }
+  .js .barre.menu-ouvert .menu { opacity: 1; visibility: visible; transition: opacity .2s ease, visibility 0s; }
+  .js .barre .menu a { font-size: 1rem; padding: 12px 4px; border-bottom: 1px solid var(--trait); }
+}
+@media (max-width: 480px) {
+  .barre .reseaux a { padding: 6px 4px; }
+  .barre .reseaux svg { width: 20px; height: 20px; }
+  .barre .menu-bouton { padding: 8px; }
+  .barre .menu-bouton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .barre-dedans { gap: 8px; }
+  .barre .bouton.petit { padding-inline: 12px; }
+}
+@media (max-width: 400px) {
+  .barre-dedans { width: calc(100% - 24px); gap: 4px; }
+  .barre .marque { font-size: 1.05rem; gap: 5px; }
+  .barre .reseaux a { padding: 6px 2px; }
+  .barre .reseaux svg { width: 19px; height: 19px; }
+  .barre .menu-bouton { padding: 8px 6px; }
+  .barre .bouton.petit { padding-inline: 8px; }
+}
+@media (max-width: 349px) {
+  .barre .marque span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) { .js .barre .menu, .js .barre.menu-ouvert .menu { transition: none; } }
