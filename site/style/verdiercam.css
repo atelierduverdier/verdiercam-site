@@ -738,3 +738,9 @@ section.legal { padding-top: 24px; border-top: 0; }
   .banc tbody th span { font-size: .76rem; }
   .banc-machines b { display: block; margin: 0; }
 }
+
+/* Le jeu d’échecs (echecs.html) : la capture suit le texte, ou le texte la capture. */
+.echecs-suite { margin-top: 32px; }
+#jeu .texte { margin-top: 8px; }
+.echecs-page h2 { margin-bottom: 16px; }
+.echecs-page h3 { margin: 26px 0 8px; }

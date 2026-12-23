@@ -60,6 +60,11 @@ MODE_EMPLOI_VIGNETTE = PROJETS / 'realisations' / 'manuel-verdiercam' / 'capture
 MONTEUR = Path(os.environ['MONTEUR_DEPOT']) if os.environ.get('MONTEUR_DEPOT') else PROJETS / 'logiciels' / 'monteur-rs'
 MONTEUR_CARGO = MONTEUR / 'crates' / 'appli' / 'Cargo.toml'
 
+# LE JEU D'ÉCHECS (23/12/2026) : offert, projet à part. Sa page, echecs.html, lit sa version dans son CMakeLists ; ses
+# paquets sont dans dist/ (paquets/construire-*.sh) et ses captures dans captures/ (tests/capturer-site.sh). Pas dans
+# TOUT : rien n'est lu tant que la page n'est pas publiée.
+ECHECS = Path(os.environ['ECHECS_DEPOT']) if os.environ.get('ECHECS_DEPOT') else PROJETS / 'logiciels' / 'echecs'
+
 TOUT = {
     'CMakeLists (version)': VERDIERCAM_CMAKE,
     'Operation.h (familles)': VERDIERCAM_OPERATION,

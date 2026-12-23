@@ -33,6 +33,9 @@ def main() -> None:
     if os.environ.get('VCAM_APERCU_MONTEUR'):
         sys.exit("publier : VCAM_APERCU_MONTEUR est posé — l'aperçu du Monteur ne se publie pas. "
                  "Mettre « monteur_publie » à true dans site/editeur.json pour le publier. Rien n'est poussé.")
+    if os.environ.get('VCAM_APERCU_ECHECS'):
+        sys.exit("publier : VCAM_APERCU_ECHECS est posé — l'aperçu du jeu d'échecs ne se publie pas. "
+                 "Mettre « echecs_publie » à true dans site/editeur.json pour le publier. Rien n'est poussé.")
     r = subprocess.run([sys.executable, str(RACINE / 'site' / 'generer.py')], cwd=RACINE)
     if r.returncode != 0:
         sys.exit("publier : la génération a échoué — rien n'est poussé.")

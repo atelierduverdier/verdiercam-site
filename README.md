@@ -105,6 +105,18 @@ Le jour où on le donne :
    `gh release create v<version> dist/Monteur-VerdierCAM-<version>-windows-x64.zip dist/Monteur-VerdierCAM-<version>-linux-x86_64.AppImage --repo atelierduverdier/monteur-verdiercam`.
 3. Mettre `"monteur_publie": true` dans `site/editeur.json`, puis `python3 site/publier.py`.
 
+## Le jeu d'échecs
+
+`echecs.html` (**verdiercam.fr/echecs**) offre le jeu d'échecs fait pour les abonnés. Projet à part :
+`~/Projets/logiciels/echecs`. La génération y lit la version (`CMakeLists.txt`), les paquets (`dist/`), servis d'ici sous
+`/telechargements/`, et les captures (`captures/`). La page a sa propre vignette de partage.
+
+La page, les paquets et le lien en pied de page ne partent en ligne que si `site/editeur.json` dit `"echecs_publie": true`.
+Pour la voir sans la publier : `VCAM_APERCU_ECHECS=1 python3 site/generer.py` (`publier.py` refuse cette variable).
+
+Nouvelle version du jeu, dans son projet : `paquets/construire-windows.sh`, `paquets/construire-linux.sh`,
+`tests/capturer-site.sh`, puis `python3 site/publier.py` ici.
+
 ## Le domaine
 
 `verdiercam.fr` et `verdiercam.com`, pris chez OVH le 06/10/2026. Le `CNAME` est écrit

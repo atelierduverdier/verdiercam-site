@@ -1,0 +1,94 @@
+<!-- LE JEU D'ÉCHECS (23/12/2026, Christophe : « j'aimerais bien le distribuer pour tout le monde », puis « facebook n'accepte
+     pas les fichier zip et tar.gz, je fais comment pour le donner a mes abonnés ? » et « prépare-moi la page »).
+     Publiée seulement si editeur.json dit « echecs_publie » (generer.py, publier_echecs). Chaque affirmation vient du projet
+     du jeu (~/Projets/logiciels/echecs : README.md, src/moteur.cpp pour les niveaux) ; version, paquets et captures y sont lus.
+     Essayé sous Debian 12, Ubuntu 24.04 et Arch ; sous Windows, seulement par Wine au 23/12/2026. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu d'échecs · gratuit</span>
+      <h1>Une partie d'échecs ?</h1>
+      <p class="accroche">
+        Un jeu d'échecs offert par l'Atelier du Verdier, l'auteur de VerdierCAM. Huit niveaux, un échiquier en bois vu de
+        dessus, des pièces de tournoi. Rien à installer, pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.echecs_windows}}" download>Télécharger pour Windows</a>
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.echecs_linux}}" download>Pour Linux</a>
+    </div>
+    <p class="pp-version">Version {{verdiercam.echecs}} · Windows 10 et 11, 64 bits ({{verdiercam.echecs_windows_poids}}) ·
+      Linux, PC 64 bits ({{verdiercam.echecs_linux_poids}})</p>
+    <p class="pp-version">Sur un téléphone ? Le jeu se joue sur ordinateur : gardez l'adresse
+      <b>verdiercam.fr/echecs</b> pour l'ouvrir là-bas.</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/echecs-jeu.webp" width="1920" height="1200" fetchpriority="high"
+             alt="Une partie en cours : l'échiquier en bois au centre, les pièces perdues des Blancs à gauche et des Noirs à droite, la liste des coups et les boutons sur le côté">
+      </div>
+      <figcaption>Les pièces perdues par les Blancs sont à gauche, celles des Noirs à droite.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>Pause et reprise</b> : fermez le jeu quand vous voulez, la partie vous attend, pendules comprises.</li>
+        <li><b>Pour progresser</b> : un indice à la demande, les erreurs signalées, le nom de l'ouverture, et toute la
+          partie à revoir coup par coup.</li>
+        <li><b>À votre goût</b> : cinq échiquiers, avec ou sans pendule, coups annulables.</li>
+        <li><b>Chez vous</b> : le jeu fonctionne sans Internet et n'envoie rien.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="niveaux" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Du débutant au professionnel</h2>
+      <p>Le Débutant oublie souvent ses pièces : idéal pour apprendre, ou pour jouer avec un enfant. Le Professionnel
+        joue avec toute la puissance du moteur. On peut aussi jouer à deux sur le même ordinateur, ou regarder
+        l'ordinateur jouer contre lui-même.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/echecs-niveaux.webp" width="1920" height="1200" loading="lazy"
+             alt="L'écran Nouvelle partie : les huit niveaux, de Débutant à Professionnel, le choix de la couleur et de la pendule">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Lancer le jeu</h2>
+      <h3>Windows</h3>
+      <p>Clic droit sur le fichier <b>.zip</b>, <b>Extraire tout</b>, puis double-clic sur <b>Echecs.exe</b> dans le dossier
+        obtenu. Vos parties sont rangées à côté, dans <b>Dossier de travail</b> : pour changer d'ordinateur, copiez le
+        dossier entier.</p>
+      <p>Windows peut afficher « Windows a protégé votre ordinateur », parce que le jeu n'est pas signé. Cliquer
+        <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</p>
+      <h3>Linux</h3>
+      <p>Clic droit sur le fichier <b>.tar.gz</b>, <b>Extraire ici</b>, puis double-clic sur l'<b>AppImage</b>. Toute
+        distribution de 2022 ou après convient (Ubuntu 22.04, Debian 12, Mint 21…). Si rien ne se lance, il manque souvent la
+        bibliothèque qui ouvre les AppImage : <b>libfuse2</b>, ou <b>libfuse2t64</b> depuis Ubuntu 24.04.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Il est seulement interdit de le vendre. Il s'appuie sur Dear ImGui, SDL, nanosvg et
+        la police Noto Sans ; leurs licences sont livrées avec lui.</p>
+      <p>Un souci, une idée ? <a href="mailto:contact@verdiercam.fr?subject=Jeu%20d'%C3%A9checs">Écrivez-moi</a>. Et si vous avez une
+        CNC, venez voir <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>
