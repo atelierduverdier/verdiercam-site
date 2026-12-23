@@ -137,8 +137,8 @@ PAGES = [
         'sortie': 'echecs.html',
         'echecs': True,
         'titre': "Échecs — un jeu d'échecs gratuit, offert par VerdierCAM",
-        'description': "Un jeu d'échecs gratuit pour Windows et Linux : huit niveaux, du débutant au professionnel, "
-                       "erreurs expliquées et petits problèmes. Rien à installer, sans publicité ni inscription.",
+        'description': "Un jeu d'échecs gratuit pour Android, Windows et Linux : huit niveaux, du débutant au professionnel, "
+                       "erreurs expliquées et petits problèmes. Sans publicité ni inscription.",
     },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
@@ -489,7 +489,7 @@ def publier_captures() -> dict:
 
 
 def publier_echecs(captures: dict, faits: dict) -> str:
-    """LE JEU D'ÉCHECS (23/12/2026) : ses captures et ses deux paquets, lus dans son projet (chemins.ECHECS) ; rend sa
+    """LE JEU D'ÉCHECS (23/12/2026) : ses captures et ses trois paquets, lus dans son projet (chemins.ECHECS) ; rend sa
     vignette de partage. Les paquets sont servis d'ici (moins de 5 Mo chacun), sous /telechargements/. Un paquet ou une
     capture qui manque arrête la génération."""
     from PIL import Image
@@ -497,7 +497,8 @@ def publier_echecs(captures: dict, faits: dict) -> str:
     if not m:
         sys.exit(f"generer : pas de version dans {chemins.ECHECS / 'CMakeLists.txt'}")
     faits['echecs'] = m.group(1)
-    paquets = {'echecs_windows': f'Echecs-{m.group(1)}-windows-x64.zip', 'echecs_linux': f'Echecs-{m.group(1)}-linux-x86_64.tar.gz'}
+    paquets = {'echecs_windows': f'Echecs-{m.group(1)}-windows-x64.zip', 'echecs_linux': f'Echecs-{m.group(1)}-linux-x86_64.tar.gz',
+               'echecs_android': f'Echecs-{m.group(1)}-android.apk'}
     images = {'jeu': 'echecs-jeu', 'niveaux': 'echecs-niveaux', 'erreur': 'echecs-erreur', 'probleme': 'echecs-probleme'}
     manquants = [f for f in [chemins.ECHECS / 'dist' / p for p in paquets.values()]
                  + [chemins.ECHECS / 'captures' / f'{i}.png' for i in images] if not f.is_file()]
@@ -515,7 +516,7 @@ def publier_echecs(captures: dict, faits: dict) -> str:
         Image.open(chemins.ECHECS / 'captures' / f'{src}.png').convert('RGB').save(tampon, 'WEBP', quality=90, method=6)
         captures[f'{nom}.webp'] = servir(tampon.getvalue(), PUBLIC / 'captures', nom, 'webp')
     return carte_partage(chemins.ECHECS / 'captures' / 'jeu.png', (0, 90, 1920, 912), "· Échecs",
-                         "Jeu d'échecs gratuit, Windows et Linux  ·  verdiercam.fr/echecs", 'echecs')
+                         "Jeu d'échecs gratuit, Android, Windows et Linux  ·  verdiercam.fr/echecs", 'echecs')
 
 
 def empreinter(corps: str, servies: dict, nom: str, racine: str) -> str:

@@ -2,7 +2,8 @@
      pas les fichier zip et tar.gz, je fais comment pour le donner a mes abonnés ? » et « prépare-moi la page »).
      Publiée seulement si editeur.json dit « echecs_publie » (generer.py, publier_echecs). Chaque affirmation vient du projet
      du jeu (~/Projets/logiciels/echecs : README.md, src/moteur.cpp pour les niveaux) ; version, paquets et captures y sont lus.
-     Essayé sous Debian 12, Ubuntu 24.04 et Arch ; sous Windows, seulement par Wine au 23/12/2026. -->
+     Essayé sous Debian 12, Ubuntu 24.04 et Arch ; sous Windows, seulement par Wine au 23/12/2026.
+     Android ajouté le 23/12/2026 (« Mets la sur le site aussi »), pour sa tablette d'abord : APK arm64, Android 8 ou plus (paquets/construire-android.sh). -->
 
 <div class="heros papier pp-heros">
   <div class="cadre">
@@ -11,17 +12,17 @@
       <h1>Une partie d'échecs ?</h1>
       <p class="accroche">
         Un jeu d'échecs offert par l'Atelier du Verdier, l'auteur de VerdierCAM. Huit niveaux, des erreurs expliquées,
-        des petits problèmes à résoudre. Rien à installer, pas de publicité, pas d'inscription.
+        des petits problèmes à résoudre. Pas de publicité, pas d'inscription.
       </p>
     </div>
     <div class="actions pp-telecharger" id="telecharger">
       <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.echecs_windows}}" download>Télécharger pour Windows</a>
       <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.echecs_linux}}" download>Pour Linux</a>
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.echecs_android}}" download>Pour Android</a>
     </div>
     <p class="pp-version">Version {{verdiercam.echecs}} · Windows 10 et 11, 64 bits ({{verdiercam.echecs_windows_poids}}) ·
-      Linux, PC 64 bits ({{verdiercam.echecs_linux_poids}})</p>
-    <p class="pp-version">Sur un téléphone ? Le jeu se joue sur ordinateur : gardez l'adresse
-      <b>verdiercam.fr/echecs</b> pour l'ouvrir là-bas.</p>
+      Linux, PC 64 bits ({{verdiercam.echecs_linux_poids}}) ·
+      Téléphones et tablettes Android 8 ou plus récents, 64 bits ({{verdiercam.echecs_android_poids}})</p>
   </div>
 </div>
 
@@ -84,7 +85,7 @@
       <h2>Du débutant au professionnel</h2>
       <p>Le Débutant oublie souvent ses pièces : idéal pour apprendre, ou pour jouer avec un enfant. Le Professionnel
         joue avec toute la puissance du moteur. Et si vous hésitez, un niveau s'adapte à vous : un peu plus fort quand vous
-        gagnez, un peu plus faible quand vous perdez. On peut aussi jouer à deux sur le même ordinateur, ou regarder
+        gagnez, un peu plus faible quand vous perdez. On peut aussi jouer à deux sur le même appareil, ou regarder
         l'ordinateur jouer contre lui-même.</p>
     </div>
     <figure class="capture apparait echecs-suite">
@@ -106,6 +107,10 @@
         dossier entier.</p>
       <p>Windows peut afficher « Windows a protégé votre ordinateur », parce que le jeu n'est pas signé. Cliquer
         <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</p>
+      <h3>Android</h3>
+      <p>Depuis le téléphone ou la tablette, touchez <b>Pour Android</b>, puis ouvrez le fichier <b>.apk</b> téléchargé.
+        Le jeu ne vient pas du Play Store : Android demande d'autoriser l'installation depuis votre navigateur, et peut
+        afficher un avertissement. Le jeu ne demande aucune autorisation. Pas de version pour iPhone ni iPad.</p>
       <h3>Linux</h3>
       <p>Clic droit sur le fichier <b>.tar.gz</b>, <b>Extraire ici</b>, puis double-clic sur l'<b>AppImage</b>. Toute
         distribution de 2022 ou après convient (Ubuntu 22.04, Debian 12, Mint 21…). Si rien ne se lance, il manque souvent la

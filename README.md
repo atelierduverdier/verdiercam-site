@@ -115,6 +115,7 @@ La page, les paquets et le lien en pied de page ne partent en ligne que si `site
 Pour la voir sans la publier : `VCAM_APERCU_ECHECS=1 python3 site/generer.py` (`publier.py` refuse cette variable).
 
 Nouvelle version du jeu, dans son projet : `paquets/construire-windows.sh`, `paquets/construire-linux.sh`,
+`paquets/construire-android.sh`,
 `tests/capturer-site.sh`, puis `python3 site/publier.py` ici.
 
 ## Le domaine
