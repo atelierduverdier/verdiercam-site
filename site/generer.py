@@ -138,7 +138,7 @@ PAGES = [
         'echecs': True,
         'titre': "Échecs — un jeu d'échecs gratuit, offert par VerdierCAM",
         'description': "Un jeu d'échecs gratuit pour Windows et Linux : huit niveaux, du débutant au professionnel, "
-                       "pause et reprise de la partie, indices et analyse. Rien à installer, sans publicité ni inscription.",
+                       "erreurs expliquées et petits problèmes. Rien à installer, sans publicité ni inscription.",
     },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
@@ -498,7 +498,7 @@ def publier_echecs(captures: dict, faits: dict) -> str:
         sys.exit(f"generer : pas de version dans {chemins.ECHECS / 'CMakeLists.txt'}")
     faits['echecs'] = m.group(1)
     paquets = {'echecs_windows': f'Echecs-{m.group(1)}-windows-x64.zip', 'echecs_linux': f'Echecs-{m.group(1)}-linux-x86_64.tar.gz'}
-    images = {'jeu': 'echecs-jeu', 'niveaux': 'echecs-niveaux'}
+    images = {'jeu': 'echecs-jeu', 'niveaux': 'echecs-niveaux', 'erreur': 'echecs-erreur', 'probleme': 'echecs-probleme'}
     manquants = [f for f in [chemins.ECHECS / 'dist' / p for p in paquets.values()]
                  + [chemins.ECHECS / 'captures' / f'{i}.png' for i in images] if not f.is_file()]
     if manquants:
