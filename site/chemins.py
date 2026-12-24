@@ -65,6 +65,10 @@ MONTEUR_CARGO = MONTEUR / 'crates' / 'appli' / 'Cargo.toml'
 # TOUT : rien n'est lu tant que la page n'est pas publiée.
 ECHECS = Path(os.environ['ECHECS_DEPOT']) if os.environ.get('ECHECS_DEPOT') else PROJETS / 'logiciels' / 'echecs'
 
+# LES BRIDES (24/12/2026) : le deuxième jeu offert, brides.html, lu de la même façon dans le projet des jeux de l'atelier
+# (captures : tests/capturer-site-brides.sh).
+JEUX_ATELIER = Path(os.environ['JEUX_DEPOT']) if os.environ.get('JEUX_DEPOT') else PROJETS / 'logiciels' / 'jeux-atelier'
+
 TOUT = {
     'CMakeLists (version)': VERDIERCAM_CMAKE,
     'Operation.h (familles)': VERDIERCAM_OPERATION,

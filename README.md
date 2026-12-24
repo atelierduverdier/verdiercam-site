@@ -105,18 +105,20 @@ Le jour où on le donne :
    `gh release create v<version> dist/Monteur-VerdierCAM-<version>-windows-x64.zip dist/Monteur-VerdierCAM-<version>-linux-x86_64.AppImage --repo atelierduverdier/monteur-verdiercam`.
 3. Mettre `"monteur_publie": true` dans `site/editeur.json`, puis `python3 site/publier.py`.
 
-## Le jeu d'échecs
+## Les jeux offerts
 
-`echecs.html` (**verdiercam.fr/echecs**) offre le jeu d'échecs fait pour les abonnés. Projet à part :
-`~/Projets/logiciels/echecs`. La génération y lit la version (`CMakeLists.txt`), les paquets (`dist/`), servis d'ici sous
-`/telechargements/`, et les captures (`captures/`). La page a sa propre vignette de partage.
+`echecs.html` (**verdiercam.fr/echecs**) et `brides.html` (**verdiercam.fr/brides**) offrent les jeux faits pour les abonnés.
+Projets à part : `~/Projets/logiciels/echecs` et `~/Projets/logiciels/jeux-atelier`. La génération (`JEUX` dans `generer.py`) y
+lit la version (`CMakeLists.txt`), les paquets (`dist/`), servis d'ici sous `/telechargements/`, et les captures
+(`captures/`). Chaque page a sa propre vignette de partage.
 
-La page, les paquets et le lien en pied de page ne partent en ligne que si `site/editeur.json` dit `"echecs_publie": true`.
-Pour la voir sans la publier : `VCAM_APERCU_ECHECS=1 python3 site/generer.py` (`publier.py` refuse cette variable).
+La page, les paquets et le lien en pied de page ne partent en ligne que si `site/editeur.json` dit `"echecs_publie": true` ou
+`"brides_publie": true`. Pour les voir sans les publier : `VCAM_APERCU_ECHECS=1` ou `VCAM_APERCU_BRIDES=1` devant
+`python3 site/generer.py` (`publier.py` refuse ces variables). Les autres jeux de l'atelier ne sont pas publiés.
 
-Nouvelle version du jeu, dans son projet : `paquets/construire-windows.sh`, `paquets/construire-linux.sh`,
-`paquets/construire-android.sh`,
-`tests/capturer-site.sh`, puis `python3 site/publier.py` ici.
+Nouvelle version d'un jeu, dans son projet : `paquets/construire-windows.sh`, `paquets/construire-linux.sh`,
+`paquets/construire-android.sh` (suivis de `brides` dans jeux-atelier), `tests/capturer-site.sh` ou
+`tests/capturer-site-brides.sh`, puis `python3 site/publier.py` ici.
 
 ## Le domaine
 

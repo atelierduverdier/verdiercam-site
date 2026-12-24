@@ -135,10 +135,19 @@ PAGES = [
     {
         'contenu': 'echecs.html',
         'sortie': 'echecs.html',
-        'echecs': True,
+        'jeu': 'echecs',
         'titre': "Échecs — un jeu d'échecs gratuit, offert par VerdierCAM",
         'description': "Un jeu d'échecs gratuit pour Android, Windows et Linux : huit niveaux, du débutant au professionnel, "
                        "erreurs expliquées et petits problèmes. Sans publicité ni inscription.",
+    },
+    # LES BRIDES (24/12/2026, Christophe : « Oui, mets Les Brides sur le site ») : le deuxième jeu offert, même principe.
+    {
+        'contenu': 'brides.html',
+        'sortie': 'brides.html',
+        'jeu': 'brides',
+        'titre': "Les Brides — un jeu de réflexion gratuit, offert par VerdierCAM",
+        'description': "Avancez votre fraise, ou bridez le chemin de l'autre. Un jeu de réflexion gratuit pour Android, Windows et "
+                       "Linux : six niveaux, erreurs expliquées, trente problèmes. Sans publicité ni inscription.",
     },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
@@ -243,10 +252,11 @@ RESEAUX = [
 LIENS_PIED_MONTEUR = [
     ('{{RACINE}}monteur.html', 'Le Monteur, gratuit'),
 ]
-# Seulement quand le jeu d'échecs est publié (editeur.json, « echecs_publie »).
-LIENS_PIED_ECHECS = [
-    ('{{RACINE}}echecs.html', 'Le jeu d’échecs, gratuit'),
-]
+# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie »).
+LIENS_PIED_JEUX = {
+    'echecs': ('{{RACINE}}echecs.html', 'Le jeu d’échecs, gratuit'),
+    'brides': ('{{RACINE}}brides.html', 'Les Brides, jeu gratuit'),
+}
 # Seulement quand la vente est ouverte.
 LIENS_PIED_VENTE = [
     ('{{RACINE}}cgv.html', 'Conditions de vente'),
@@ -488,35 +498,54 @@ def publier_captures() -> dict:
     return servies
 
 
-def publier_echecs(captures: dict, faits: dict) -> str:
-    """LE JEU D'ÉCHECS (23/12/2026) : ses captures et ses trois paquets, lus dans son projet (chemins.ECHECS) ; rend sa
-    vignette de partage. Les paquets sont servis d'ici (moins de 5 Mo chacun), sous /telechargements/. Un paquet ou une
-    capture qui manque arrête la génération."""
+# LES JEUX OFFERTS : les échecs (23/12/2026) et Les Brides (24/12/2026). Une page « <clé>.html » chacun, publiée si
+# editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
+JEUX = {
+    'echecs': {
+        'nom': "jeu d'échecs", 'depot': chemins.ECHECS, 'version': r'^project\(echecs VERSION ([\d.]+)', 'paquet': 'Echecs',
+        'captures': chemins.ECHECS / 'captures', 'images': ('jeu', 'niveaux', 'erreur', 'probleme'),
+        'carte': ((0, 90, 1920, 912), "· Échecs", "Jeu d'échecs gratuit, Android, Windows et Linux  ·  verdiercam.fr/echecs"),
+    },
+    'brides': {
+        'nom': 'Les Brides', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_BRIDES ([\d.]+)\)', 'paquet': 'LesBrides',
+        'captures': chemins.JEUX_ATELIER / 'captures' / 'brides', 'images': ('jeu', 'regles', 'erreur', 'probleme'),
+        'carte': ((0, 94, 1920, 916), "· Les Brides", "Jeu de réflexion gratuit, Android, Windows, Linux  ·  verdiercam.fr/brides"),
+    },
+}
+
+
+def jeu_publie(cle: str, editeur: dict) -> bool:
+    return bool(editeur.get(f'{cle}_publie')) or os.environ.get(f'VCAM_APERCU_{cle.upper()}') == '1'
+
+
+def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
+    """Les captures et les trois paquets d'un jeu offert (JEUX) ; rend sa vignette de partage. Les paquets sont servis d'ici
+    (moins de 5 Mo chacun), sous /telechargements/. Un paquet ou une capture qui manque arrête la génération."""
     from PIL import Image
-    m = re.search(r'^project\(echecs VERSION ([\d.]+)', (chemins.ECHECS / 'CMakeLists.txt').read_text(encoding='utf-8'), re.M)
+    jeu = JEUX[cle]
+    cmake = jeu['depot'] / 'CMakeLists.txt'
+    m = re.search(jeu['version'], cmake.read_text(encoding='utf-8'), re.M)
     if not m:
-        sys.exit(f"generer : pas de version dans {chemins.ECHECS / 'CMakeLists.txt'}")
-    faits['echecs'] = m.group(1)
-    paquets = {'echecs_windows': f'Echecs-{m.group(1)}-windows-x64.zip', 'echecs_linux': f'Echecs-{m.group(1)}-linux-x86_64.tar.gz',
-               'echecs_android': f'Echecs-{m.group(1)}-android.apk'}
-    images = {'jeu': 'echecs-jeu', 'niveaux': 'echecs-niveaux', 'erreur': 'echecs-erreur', 'probleme': 'echecs-probleme'}
-    manquants = [f for f in [chemins.ECHECS / 'dist' / p for p in paquets.values()]
-                 + [chemins.ECHECS / 'captures' / f'{i}.png' for i in images] if not f.is_file()]
+        sys.exit(f"generer : pas de version pour {jeu['nom']} dans {cmake}")
+    v = faits[cle] = m.group(1)
+    paquets = {f'{cle}_windows': f"{jeu['paquet']}-{v}-windows-x64.zip", f'{cle}_linux': f"{jeu['paquet']}-{v}-linux-x86_64.tar.gz",
+               f'{cle}_android': f"{jeu['paquet']}-{v}-android.apk"}
+    manquants = [f for f in [jeu['depot'] / 'dist' / p for p in paquets.values()]
+                 + [jeu['captures'] / f'{i}.png' for i in jeu['images']] if not f.is_file()]
     if manquants:
-        sys.exit("generer : jeu d'échecs — fichiers absents (README.md, « Le jeu d'échecs ») :\n  "
+        sys.exit(f"generer : {jeu['nom']} — fichiers absents (README.md, « Les jeux offerts ») :\n  "
                  + '\n  '.join(map(str, manquants)))
     dest = PUBLIC / 'telechargements'
-    dest.mkdir()
-    for cle, nom in paquets.items():
-        shutil.copyfile(chemins.ECHECS / 'dist' / nom, dest / nom)
-        faits[cle] = nom
-        faits[cle + '_poids'] = f'{(dest / nom).stat().st_size / 1e6:.1f}'.replace('.', ',') + ' Mo'
-    for src, nom in images.items():
+    dest.mkdir(exist_ok=True)
+    for c, nom in paquets.items():
+        shutil.copyfile(jeu['depot'] / 'dist' / nom, dest / nom)
+        faits[c] = nom
+        faits[c + '_poids'] = f'{(dest / nom).stat().st_size / 1e6:.1f}'.replace('.', ',') + ' Mo'
+    for src in jeu['images']:
         tampon = io.BytesIO()
-        Image.open(chemins.ECHECS / 'captures' / f'{src}.png').convert('RGB').save(tampon, 'WEBP', quality=90, method=6)
-        captures[f'{nom}.webp'] = servir(tampon.getvalue(), PUBLIC / 'captures', nom, 'webp')
-    return carte_partage(chemins.ECHECS / 'captures' / 'jeu.png', (0, 90, 1920, 912), "· Échecs",
-                         "Jeu d'échecs gratuit, Android, Windows et Linux  ·  verdiercam.fr/echecs", 'echecs')
+        Image.open(jeu['captures'] / f'{src}.png').convert('RGB').save(tampon, 'WEBP', quality=90, method=6)
+        captures[f'{cle}-{src}.webp'] = servir(tampon.getvalue(), PUBLIC / 'captures', f'{cle}-{src}', 'webp')
+    return carte_partage(jeu['captures'] / 'jeu.png', *jeu['carte'], cle)
 
 
 def empreinter(corps: str, servies: dict, nom: str, racine: str) -> str:
@@ -1165,15 +1194,14 @@ def main() -> None:
         sys.exit(f"generer : pas de version dans {chemins.MONTEUR_CARGO}")
     faits['monteur'] = m.group(1)
     editeur = lire_editeur()
-    echecs = bool(editeur.get('echecs_publie')) or os.environ.get('VCAM_APERCU_ECHECS') == '1'
-    carte_echecs = publier_echecs(captures, faits) if echecs else ''
+    cartes_jeux = {cle: publier_jeu(cle, captures, faits) for cle in JEUX if jeu_publie(cle, editeur)}
     gabarit = (GABARITS / 'page.html').read_text(encoding='utf-8')
     oiseau = oiseau_en_ligne()
     trace = trace_en_ligne(faits['version'])
 
     vente = bool(editeur.get('vente_ouverte'))
     monteur = bool(editeur.get('monteur_publie')) or os.environ.get('VCAM_APERCU_MONTEUR') == '1'
-    liens_pied = LIENS_PIED + (LIENS_PIED_MONTEUR if monteur else []) + (LIENS_PIED_ECHECS if echecs else []) + (LIENS_PIED_VENTE if vente else [])
+    liens_pied = LIENS_PIED + (LIENS_PIED_MONTEUR if monteur else []) + [LIENS_PIED_JEUX[cle] for cle in cartes_jeux] + (LIENS_PIED_VENTE if vente else [])
     # La barre aussi change à l'ouverture (15/10/2026) : « Être prévenu » devient « Télécharger », et l'entrée
     # « Sortie » du menu, qui mène à la même section devenue celle de l'achat, « Acheter ».
     gabarit = blocs_de_vente(gabarit, vente)
@@ -1203,7 +1231,7 @@ def main() -> None:
             continue
         if page.get('monteur') and not monteur:
             continue
-        if page.get('echecs') and not echecs:
+        if page.get('jeu') and page['jeu'] not in cartes_jeux:
             continue
         # Seule la page d'accueil vit à la racine : les autres (404, Premiers
         # pas) partent toujours de « / », où que le site les serve.
@@ -1230,14 +1258,14 @@ def main() -> None:
             'DESCRIPTION': injecter_verdiercam(page['description'], faits, page['contenu']),
             'URL': url, 'RACINE': racine, 'FAVICON': favicon, 'CSS': css_servi,
             'JS': js_servi, 'POLICE_TEXTE': polices['POLICE_TEXTE'], 'POLICE_TITRE': polices['POLICE_TITRE'],
-            'CARTE': f"https://{DOMAINE}/{carte_echecs if page.get('echecs') else carte}", 'NAV': nav, 'RESEAUX': reseaux, 'LIENS': liens,
+            'CARTE': f"https://{DOMAINE}/{cartes_jeux.get(page.get('jeu'), carte)}", 'NAV': nav, 'RESEAUX': reseaux, 'LIENS': liens,
             'ANNEE': ANNEE, 'PREFIXE_COMPTEUR': PREFIXE_COMPTEUR, 'CORPS': corps,
         }, page['contenu'])
         # Sur la page du jeu, le bouton « Télécharger » de la barre donne le jeu, pas VerdierCAM.
-        if page.get('echecs'):
+        if page.get('jeu'):
             avant = '<a class="bouton bouton-plein petit" href="/installer.html#telecharger">'
             if vente and texte.count(avant) != 1:
-                sys.exit("generer : echecs.html — le bouton « Télécharger » de la barre n'est plus celui de gabarits/page.html")
+                sys.exit(f"generer : {page['sortie']} — le bouton « Télécharger » de la barre n'est plus celui de gabarits/page.html")
             texte = texte.replace(avant, '<a class="bouton bouton-plein petit" href="#telecharger">')
         (PUBLIC / page['sortie']).write_text(texte, encoding='utf-8')
         print(f"  {page['sortie']:<14} {len(texte.encode()):>7} o")
@@ -1245,8 +1273,9 @@ def main() -> None:
     print(f"  vente {'OUVERTE' if vente else 'fermée (Acheter, CGV, Licence non publiées)'}")
     print(f"  Monteur {'publié' if monteur else 'non publié (monteur.html absente)'}"
           + (" — APERÇU seulement (VCAM_APERCU_MONTEUR)" if monteur and not editeur.get('monteur_publie') else ""))
-    print(f"  jeu d'échecs {'publié' if echecs else 'non publié (echecs.html absente)'}"
-          + (" — APERÇU seulement (VCAM_APERCU_ECHECS)" if echecs and not editeur.get('echecs_publie') else ""))
+    for cle, jeu in JEUX.items():
+        print(f"  {jeu['nom']} : {'publié' if cle in cartes_jeux else f'non publié ({cle}.html absente)'}"
+              + (f" — APERÇU seulement (VCAM_APERCU_{cle.upper()})" if cle in cartes_jeux and not editeur.get(f'{cle}_publie') else ""))
     if a_remplir:
         print(f"  ! À REMPLIR dans site/editeur.json — pages concernées : {', '.join(a_remplir)}"
               f" (publier.py refusera)")
