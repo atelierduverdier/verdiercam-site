@@ -1,0 +1,130 @@
+<!-- RECTO VERSO (24/12/2026, Christophe : « Ok, mets le jeu sur le site ») : le troisième jeu offert, les règles d'Othello sous un
+     autre nom (Othello est une marque). Publiée seulement si editeur.json dit « rectoverso_publie » (generer.py, JEUX). Chaque
+     affirmation vient du projet du jeu (~/Projets/logiciels/jeux-atelier : README.md, othello/moteur.cpp pour les niveaux,
+     othello/problemes.cpp) ; version, paquets et captures y sont lus. Au 24/12/2026 : essayé sur PC, sous Windows seulement par Wine. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu de réflexion · gratuit</span>
+      <h1>Recto Verso</h1>
+      <p class="accroche">
+        Coincez les pions de l'autre entre deux des vôtres : ils se retournent et passent dans votre camp. Un classique à la
+        façon de l'atelier, offert par l'auteur de VerdierCAM. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.rectoverso_windows}}" download>Télécharger pour Windows</a>
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.rectoverso_linux}}" download>Pour Linux</a>
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.rectoverso_android}}" download>Pour Android</a>
+    </div>
+    <p class="pp-version">Version {{verdiercam.rectoverso}} · Windows 10 et 11, 64 bits ({{verdiercam.rectoverso_windows_poids}}) ·
+      Linux, PC 64 bits ({{verdiercam.rectoverso_linux_poids}}) ·
+      Téléphones et tablettes Android 8 ou plus récents, 64 bits ({{verdiercam.rectoverso_android_poids}})</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/rectoverso-jeu.webp" width="1920" height="1200" fetchpriority="high"
+             alt="Une partie en cours : la plaque aux 64 poches fraisées, les pions orange et bleus, les coins en laiton, et le chef d'atelier à droite">
+      </div>
+      <figcaption>Les ronds montrent où l'on peut jouer. À droite, le nombre de pions de chacun.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>Tout peut basculer</b> : un seul pion bien posé en retourne parfois dix d'un coup.</li>
+        <li><b>Les coins valent de l'or</b> : un pion posé dans un coin ne se retourne plus jamais.</li>
+        <li><b>Avant de jouer</b>, le jeu entoure de vert les pions que votre coup va retourner.</li>
+        <li><b>Chez vous</b> : le jeu fonctionne sans Internet et n'envoie rien. La partie commencée vous attend.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="regles" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Une minute pour apprendre</h2>
+      <p>Quand plus personne ne peut jouer, celui qui a le plus de pions gagne. Les règles sont dans le jeu, avec un dessin
+        pour chacune.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/rectoverso-regles.webp" width="1920" height="1200" loading="lazy"
+             alt="La page des règles : coincer et retourner, dans tous les sens, passer son tour, la valeur des coins, et la fin de la partie">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="erreurs" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Le chef d'atelier vous explique</h2>
+      <p>Il joue contre vous sur six niveaux, du Débutant au Professionnel. Quand vous faites une vraie erreur, il montre en
+        rouge ce que vous risquiez, en vert le coup qu'il fallait jouer, et vous pouvez recommencer. Un conseil est là si vous
+        séchez. On peut aussi jouer à deux sur le même appareil.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/rectoverso-erreur.webp" width="1920" height="1200" loading="lazy"
+             alt="Une erreur expliquée : le coin offert à l'adversaire, en rouge, la meilleure case, en vert, et le bouton Refaire ce coup">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="problemes" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Trente petits problèmes</h2>
+      <p>La partie se termine, il reste de cinq à douze cases, et un seul coup vous fait gagner. Ce n'est pas toujours celui
+        qui retourne le plus de pions.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/rectoverso-probleme.webp" width="1920" height="1200" loading="lazy"
+             alt="Un problème de fin de partie : le conseil montre en vert la case à jouer">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Lancer le jeu</h2>
+      <h3>Windows</h3>
+      <p>Clic droit sur le fichier <b>.zip</b>, <b>Extraire tout</b>, puis double-clic sur <b>RectoVerso.exe</b> dans le dossier
+        obtenu. Vos parties sont rangées à côté, dans <b>Dossier de travail</b> : pour changer d'ordinateur, copiez le
+        dossier entier.</p>
+      <p>Windows peut afficher « Windows a protégé votre ordinateur », parce que le jeu n'est pas signé. Cliquer
+        <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</p>
+      <h3>Android</h3>
+      <p>Depuis le téléphone ou la tablette, touchez <b>Pour Android</b>, puis ouvrez le fichier <b>.apk</b> téléchargé.
+        Le jeu ne vient pas du Play Store : Android demande d'autoriser l'installation depuis votre navigateur, et peut
+        afficher un avertissement. Le jeu ne demande aucune autorisation. Pas de version pour iPhone ni iPad.</p>
+      <h3>Linux</h3>
+      <p>Clic droit sur le fichier <b>.tar.gz</b>, <b>Extraire ici</b>, puis double-clic sur l'<b>AppImage</b>. Toute
+        distribution de 2022 ou après convient (Ubuntu 22.04, Debian 12, Mint 21…). Si rien ne se lance, il manque souvent la
+        bibliothèque qui ouvre les AppImage : <b>libfuse2</b>, ou <b>libfuse2t64</b> depuis Ubuntu 24.04.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Les règles sont celles de l'Othello, héritier du vieux jeu de reversi ;
+        ce jeu-ci n'a aucun lien avec le propriétaire de cette marque. Il s'appuie sur Dear ImGui, SDL et la police Noto Sans ; leurs licences sont livrées avec lui.</p>
+      <p>Vous aimez réfléchir ? Il y a aussi <a href="{{RACINE}}brides.html">Les Brides</a> et
+        <a href="{{RACINE}}echecs.html">un jeu d'échecs</a>, gratuits également. Un souci,
+        une idée ? <a href="mailto:contact@verdiercam.fr?subject=Recto%20Verso">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
+        <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>

@@ -149,6 +149,15 @@ PAGES = [
         'description': "Avancez votre fraise, ou bridez le chemin de l'autre. Un jeu de réflexion gratuit pour Android, Windows et "
                        "Linux : six niveaux, erreurs expliquées, trente problèmes. Sans publicité ni inscription.",
     },
+    # RECTO VERSO (24/12/2026, Christophe : « Ok, mets le jeu sur le site ») : le troisième jeu offert, même principe.
+    {
+        'contenu': 'rectoverso.html',
+        'sortie': 'rectoverso.html',
+        'jeu': 'rectoverso',
+        'titre': "Recto Verso — un jeu de réflexion gratuit, offert par VerdierCAM",
+        'description': "Coincez les pions de l'autre, ils se retournent et changent de camp. Un jeu de réflexion gratuit pour Android, "
+                       "Windows et Linux : six niveaux, erreurs expliquées, trente problèmes. Sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -252,10 +261,11 @@ RESEAUX = [
 LIENS_PIED_MONTEUR = [
     ('{{RACINE}}monteur.html', 'Le Monteur, gratuit'),
 ]
-# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie »).
+# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie », « rectoverso_publie »).
 LIENS_PIED_JEUX = {
     'echecs': ('{{RACINE}}echecs.html', 'Le jeu d’échecs, gratuit'),
     'brides': ('{{RACINE}}brides.html', 'Les Brides, jeu gratuit'),
+    'rectoverso': ('{{RACINE}}rectoverso.html', 'Recto Verso, jeu gratuit'),
 }
 # Seulement quand la vente est ouverte.
 LIENS_PIED_VENTE = [
@@ -498,7 +508,7 @@ def publier_captures() -> dict:
     return servies
 
 
-# LES JEUX OFFERTS : les échecs (23/12/2026) et Les Brides (24/12/2026). Une page « <clé>.html » chacun, publiée si
+# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026). Une page « <clé>.html » chacun, publiée si
 # editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
 JEUX = {
     'echecs': {
@@ -510,6 +520,11 @@ JEUX = {
         'nom': 'Les Brides', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_BRIDES ([\d.]+)\)', 'paquet': 'LesBrides',
         'captures': chemins.JEUX_ATELIER / 'captures' / 'brides', 'images': ('jeu', 'regles', 'erreur', 'probleme'),
         'carte': ((0, 94, 1920, 916), "· Les Brides", "Jeu de réflexion gratuit, Android, Windows, Linux  ·  verdiercam.fr/brides"),
+    },
+    'rectoverso': {
+        'nom': 'Recto Verso', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_OTHELLO ([\d.]+)\)', 'paquet': 'RectoVerso',
+        'captures': chemins.JEUX_ATELIER / 'captures' / 'othello', 'images': ('jeu', 'regles', 'erreur', 'probleme'),
+        'carte': ((0, 94, 1920, 916), "· Recto Verso", "Jeu gratuit, Android, Windows, Linux  ·  verdiercam.fr/rectoverso"),
     },
 }
 
