@@ -176,6 +176,15 @@ PAGES = [
         'description': "Chacun sa tablette ou son téléphone Android, le même Wi-Fi, et le premier qui déborde a perdu. Un jeu de bulles "
                        "gratuit, à deux ou seul contre l'ordinateur. Sans publicité ni inscription.",
     },
+    # LE PALET (25/12/2026, Christophe : « Oui, mets-le en ligne. ») : le sixième jeu offert, à deux lui aussi, Android seulement.
+    {
+        'contenu': 'palet.html',
+        'sortie': 'palet.html',
+        'jeu': 'palet',
+        'titre': "Le Palet — un jeu gratuit à deux tablettes, sur Android, offert par VerdierCAM",
+        'description': "Deux tablettes ou téléphones Android posés tête contre tête forment une seule table de palet. Un jeu gratuit, à deux "
+                       "sur le même Wi-Fi ou seul contre l'ordinateur. Sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -279,13 +288,14 @@ RESEAUX = [
 LIENS_PIED_MONTEUR = [
     ('{{RACINE}}monteur.html', 'Le Monteur, gratuit'),
 ]
-# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie », « rectoverso_publie », « lutin_publie », « bulles_publie »).
+# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie », « rectoverso_publie », « lutin_publie », « bulles_publie », « palet_publie »).
 LIENS_PIED_JEUX = {
     'echecs': ('{{RACINE}}echecs.html', 'Le jeu d’échecs, gratuit'),
     'brides': ('{{RACINE}}brides.html', 'Les Brides, jeu gratuit'),
     'rectoverso': ('{{RACINE}}rectoverso.html', 'Recto Verso, jeu gratuit'),
     'lutin': ('{{RACINE}}lutin.html', 'Le lutin s’évade, jeu gratuit'),
     'bulles': ('{{RACINE}}bulles.html', 'Duel de bulles, jeu gratuit'),
+    'palet': ('{{RACINE}}palet.html', 'Le Palet, jeu gratuit'),
 }
 # Seulement quand la vente est ouverte.
 LIENS_PIED_VENTE = [
@@ -528,9 +538,9 @@ def publier_captures() -> dict:
     return servies
 
 
-# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade et Duel de bulles (25/12/2026). Une page « <clé>.html » chacun, publiée si
+# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles et Le Palet (25/12/2026). Une page « <clé>.html » chacun, publiée si
 # editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
-# « systemes » : ceux pour lesquels il est donné, quand ce ne sont pas les trois (Duel de bulles : Android seulement).
+# « systemes » : ceux pour lesquels il est donné, quand ce ne sont pas les trois (Duel de bulles, Le Palet : Android seulement).
 JEUX = {
     'echecs': {
         'nom': "jeu d'échecs", 'depot': chemins.ECHECS, 'version': r'^project\(echecs VERSION ([\d.]+)', 'paquet': 'Echecs',
@@ -556,6 +566,11 @@ JEUX = {
         'nom': 'Duel de bulles', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_BULLES ([\d.]+)\)', 'paquet': 'DuelDeBulles',
         'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'bulles', 'images': ('jeu', 'deux', 'viser'),
         'carte': ((0, 0, 1920, 822), "· Duel de bulles", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/bulles"),
+    },
+    'palet': {
+        'nom': 'Le Palet', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_PALET ([\d.]+)\)', 'paquet': 'LePalet',
+        'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'palet', 'images': ('jeu', 'seul'),
+        'carte': ((0, 0, 1920, 822), "· Le Palet", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/palet"),
     },
 }
 

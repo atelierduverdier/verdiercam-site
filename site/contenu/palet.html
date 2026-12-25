@@ -1,0 +1,98 @@
+<!-- LE PALET (25/12/2026, Christophe : « Ça fonctionne super. J'aime bien. », puis « Oui, mets-le en ligne. ») : le sixième jeu offert,
+     le deuxième à deux appareils, pour Android seulement. Publiée seulement si editeur.json dit « palet_publie » (generer.py, JEUX).
+     Chaque affirmation vient du projet du jeu (~/Projets/logiciels/jeux-atelier : palet/regles.h pour les règles, palet/jeu.cpp,
+     commun/liaison.cpp pour la liaison) ; version, paquet et captures y sont lus. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu à deux · Android · gratuit</span>
+      <h1>Le Palet</h1>
+      <p class="accroche">
+        Le jeu de palet des fêtes foraines, avec deux tablettes ou deux téléphones. Posez-les tête contre tête : le palet sort d'un
+        écran et arrive sur l'autre. Offert par l'auteur de VerdierCAM. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.palet_android}}" download>Télécharger pour Android</a>
+    </div>
+    <p class="pp-version">Version {{verdiercam.palet}} · Téléphones et tablettes Android 8 ou plus récents, 64 bits
+      ({{verdiercam.palet_android_poids}})</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/palet-jeu.webp" width="1920" height="822" fetchpriority="high"
+             alt="Deux tablettes posées tête contre tête forment une seule table de palet : le joueur orange à gauche, le bleu à droite">
+      </div>
+      <figcaption>Deux tablettes, une seule table. Chacun garde son but.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>Le premier à 7 buts</b> a gagné. Le palet rebondit sur les bords : servez-vous-en.</li>
+        <li><b>Un repère en haut de l'écran</b> montre où est le palet chez l'autre.</li>
+        <li><b>Seul aussi</b> : contre l'ordinateur, facile, moyen ou fort.</li>
+        <li><b>Entre vous</b> : les deux appareils se parlent par le Wi-Fi de la maison, rien ne part sur Internet.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="deux" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Jouer à deux</h2>
+      <p>Installez le jeu sur les deux appareils, reliés au même Wi-Fi. Posez-les à plat, le haut de l'un contre le haut de l'autre, et
+        touchez tous les deux <b>Jouer à deux</b> : ils se trouvent tout seuls et la partie démarre. Une tablette peut jouer contre un
+        téléphone.</p>
+      <h3>Un doigt suffit</h3>
+      <p>Posez le doigt juste sous votre poussoir et glissez. Il reste au-dessus du doigt, pour que vous le voyiez toujours.</p>
+    </div>
+  </div>
+</section>
+
+<section id="seul" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Seul contre l'ordinateur</h2>
+      <p>La table tient alors entière sur l'écran. De quoi s'entraîner avant la revanche.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/palet-seul.webp" width="1920" height="1200" loading="lazy"
+             alt="Deux moments d'une partie contre l'ordinateur : le palet file vers le but bleu, puis « BUT ! », 6 à 4">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Installer le jeu</h2>
+      <p>Depuis le téléphone ou la tablette, touchez <b>Télécharger pour Android</b>, puis ouvrez le fichier <b>.apk</b> téléchargé.
+        Le jeu ne vient pas du Play Store : Android demande d'autoriser l'installation depuis votre navigateur, et peut afficher
+        un avertissement. Le jeu a accès au réseau, pour relier les deux appareils. Pas de version pour iPhone ni iPad.</p>
+      <h3>Les deux appareils ne se trouvent pas ?</h3>
+      <p>Vérifiez qu'ils sont sur le même Wi-Fi, avec la même version du jeu. Évitez le Wi-Fi « invité » de la box, qui empêche souvent les
+        appareils de se parler. Sinon, l'un des deux peut partager sa connexion, et l'autre s'y connecte.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Il s'appuie sur Dear ImGui, SDL et la police Noto Sans ; leurs licences sont livrées avec lui.</p>
+      <p>Il y a un autre jeu à deux appareils, <a href="{{RACINE}}bulles.html">Duel de bulles</a>, et d'autres jeux, gratuits également :
+        <a href="{{RACINE}}lutin.html">Le lutin s'évade</a>, <a href="{{RACINE}}brides.html">Les Brides</a>,
+        <a href="{{RACINE}}rectoverso.html">Recto Verso</a> et <a href="{{RACINE}}echecs.html">un jeu d'échecs</a>. Un souci,
+        une idée ? <a href="mailto:contact@verdiercam.fr?subject=Le%20Palet">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
+        <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>
