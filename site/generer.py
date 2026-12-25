@@ -167,6 +167,15 @@ PAGES = [
         'description': "Un petit lutin court sur une planche pendant que la fraiseuse l'usine. Un jeu en 3D gratuit pour Android, "
                        "Windows et Linux : trois planches, neuf copains à libérer. Sans publicité ni inscription.",
     },
+    # DUEL DE BULLES (25/12/2026, Christophe : « le jeu juste pour Android », « sur le site ») : le cinquième jeu offert, à deux.
+    {
+        'contenu': 'bulles.html',
+        'sortie': 'bulles.html',
+        'jeu': 'bulles',
+        'titre': "Duel de bulles — un jeu gratuit à deux, sur Android, offert par VerdierCAM",
+        'description': "Chacun sa tablette ou son téléphone Android, le même Wi-Fi, et le premier qui déborde a perdu. Un jeu de bulles "
+                       "gratuit, à deux ou seul contre l'ordinateur. Sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -270,12 +279,13 @@ RESEAUX = [
 LIENS_PIED_MONTEUR = [
     ('{{RACINE}}monteur.html', 'Le Monteur, gratuit'),
 ]
-# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie », « rectoverso_publie », « lutin_publie »).
+# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie », « rectoverso_publie », « lutin_publie », « bulles_publie »).
 LIENS_PIED_JEUX = {
     'echecs': ('{{RACINE}}echecs.html', 'Le jeu d’échecs, gratuit'),
     'brides': ('{{RACINE}}brides.html', 'Les Brides, jeu gratuit'),
     'rectoverso': ('{{RACINE}}rectoverso.html', 'Recto Verso, jeu gratuit'),
     'lutin': ('{{RACINE}}lutin.html', 'Le lutin s’évade, jeu gratuit'),
+    'bulles': ('{{RACINE}}bulles.html', 'Duel de bulles, jeu gratuit'),
 }
 # Seulement quand la vente est ouverte.
 LIENS_PIED_VENTE = [
@@ -518,8 +528,9 @@ def publier_captures() -> dict:
     return servies
 
 
-# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade (25/12/2026). Une page « <clé>.html » chacun, publiée si
+# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade et Duel de bulles (25/12/2026). Une page « <clé>.html » chacun, publiée si
 # editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
+# « systemes » : ceux pour lesquels il est donné, quand ce ne sont pas les trois (Duel de bulles : Android seulement).
 JEUX = {
     'echecs': {
         'nom': "jeu d'échecs", 'depot': chemins.ECHECS, 'version': r'^project\(echecs VERSION ([\d.]+)', 'paquet': 'Echecs',
@@ -541,6 +552,11 @@ JEUX = {
         'captures': chemins.JEUX_ATELIER / 'captures' / 'lutin', 'images': ('jeu', 'mur', 'bride', 'tasse'),
         'carte': ((0, 94, 1920, 916), "· Le lutin s'évade", "Jeu en 3D gratuit, Android, Windows, Linux  ·  verdiercam.fr/lutin"),
     },
+    'bulles': {
+        'nom': 'Duel de bulles', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_BULLES ([\d.]+)\)', 'paquet': 'DuelDeBulles',
+        'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'bulles', 'images': ('jeu', 'deux', 'viser'),
+        'carte': ((0, 0, 1920, 822), "· Duel de bulles", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/bulles"),
+    },
 }
 
 
@@ -549,7 +565,7 @@ def jeu_publie(cle: str, editeur: dict) -> bool:
 
 
 def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
-    """Les captures et les trois paquets d'un jeu offert (JEUX) ; rend sa vignette de partage. Les paquets sont servis d'ici
+    """Les captures et les paquets d'un jeu offert (JEUX) ; rend sa vignette de partage. Les paquets sont servis d'ici
     (moins de 5 Mo chacun), sous /telechargements/. Un paquet ou une capture qui manque arrête la génération."""
     from PIL import Image
     jeu = JEUX[cle]
@@ -560,6 +576,7 @@ def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
     v = faits[cle] = m.group(1)
     paquets = {f'{cle}_windows': f"{jeu['paquet']}-{v}-windows-x64.zip", f'{cle}_linux': f"{jeu['paquet']}-{v}-linux-x86_64.tar.gz",
                f'{cle}_android': f"{jeu['paquet']}-{v}-android.apk"}
+    paquets = {c: nom for c, nom in paquets.items() if c.rsplit('_', 1)[1] in jeu.get('systemes', ('windows', 'linux', 'android'))}
     manquants = [f for f in [jeu['depot'] / 'dist' / p for p in paquets.values()]
                  + [jeu['captures'] / f'{i}.png' for i in jeu['images']] if not f.is_file()]
     if manquants:

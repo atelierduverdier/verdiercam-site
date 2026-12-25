@@ -1,0 +1,102 @@
+<!-- DUEL DE BULLES (25/12/2026, Christophe : « le jeu juste pour Android », « sur le site. Comme ça, elle pourra télécharger ») : le
+     cinquième jeu offert, le premier à deux appareils, pour Android seulement. Publiée seulement si editeur.json dit « bulles_publie »
+     (generer.py, JEUX). Chaque affirmation vient du projet du jeu (~/Projets/logiciels/jeux-atelier : bulles/regles.h pour les règles,
+     bulles/reseau.cpp pour la liaison) ; version, paquet et captures y sont lus. Au 25/12/2026 : la liaison essayée entre deux
+     copies du jeu sur PC, pas encore entre deux vrais appareils. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu à deux · Android · gratuit</span>
+      <h1>Duel de bulles</h1>
+      <p class="accroche">
+        Chacun sa tablette ou son téléphone, le même Wi-Fi, et c'est parti. Éclatez vos bulles pour en envoyer chez l'autre : le
+        premier qui déborde a perdu. Offert par l'auteur de VerdierCAM. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.bulles_android}}" download>Télécharger pour Android</a>
+    </div>
+    <p class="pp-version">Version {{verdiercam.bulles}} · Téléphones et tablettes Android 8 ou plus récents, 64 bits
+      ({{verdiercam.bulles_android_poids}})</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/bulles-jeu.webp" width="1920" height="1200" fetchpriority="high"
+             alt="Le jeu sur une tablette : à gauche, son plateau de bulles et le canon ; à droite, le plateau de l'autre joueur en petit">
+      </div>
+      <figcaption>Votre plateau à gauche. Celui de l'autre à droite, en direct.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>Trois bulles pareilles</b> qui se touchent éclatent. Celles qui ne tiennent plus à rien tombent avec.</li>
+        <li><b>Un beau coup envoie des lignes</b> de bulles chez l'autre. Il peut les arrêter avec un beau coup à lui.</li>
+        <li><b>Seul aussi</b> : contre l'ordinateur, facile, moyen ou fort.</li>
+        <li><b>Entre vous</b> : les deux appareils se parlent par le Wi-Fi de la maison, rien ne part sur Internet.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="deux" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Jouer à deux</h2>
+      <p>Installez le jeu sur les deux appareils, reliés au même Wi-Fi. Touchez tous les deux <b>Jouer à deux</b> : ils se trouvent
+        tout seuls et la partie démarre. Une tablette peut jouer contre un téléphone.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/bulles-deux.webp" width="1920" height="1200" loading="lazy"
+             alt="La même partie sur une tablette et sur un téléphone : chacun voit son plateau en grand et celui de l'autre en petit">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="viser" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Un doigt suffit</h2>
+      <p>Posez le doigt pour viser, lâchez pour tirer. Le rond blanc montre où la bulle se collera. La couleur ne vous va pas ?
+        Touchez la petite bulle à côté du canon pour échanger.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/bulles-viser.webp" width="1920" height="1200" loading="lazy"
+             alt="Une ligne de points blancs part du canon et montre où la bulle va se coller">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Installer le jeu</h2>
+      <p>Depuis le téléphone ou la tablette, touchez <b>Télécharger pour Android</b>, puis ouvrez le fichier <b>.apk</b> téléchargé.
+        Le jeu ne vient pas du Play Store : Android demande d'autoriser l'installation depuis votre navigateur, et peut afficher
+        un avertissement. Le jeu a accès au réseau, pour relier les deux appareils. Pas de version pour iPhone ni iPad.</p>
+      <h3>Les deux appareils ne se trouvent pas ?</h3>
+      <p>Vérifiez qu'ils sont sur le même Wi-Fi, avec la même version du jeu. Évitez le Wi-Fi « invité » de la box, qui empêche souvent les
+        appareils de se parler. Sinon, l'un des deux peut partager sa connexion, et l'autre s'y connecte.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Il s'appuie sur Dear ImGui, SDL et la police Noto Sans ; leurs licences sont livrées avec lui.</p>
+      <p>Il y a d'autres jeux, gratuits également : <a href="{{RACINE}}lutin.html">Le lutin s'évade</a>, <a href="{{RACINE}}brides.html">Les Brides</a>,
+        <a href="{{RACINE}}rectoverso.html">Recto Verso</a> et <a href="{{RACINE}}echecs.html">un jeu d'échecs</a>. Un souci,
+        une idée ? <a href="mailto:contact@verdiercam.fr?subject=Duel%20de%20bulles">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
+        <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>

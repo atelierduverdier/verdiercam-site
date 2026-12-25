@@ -33,7 +33,7 @@ def main() -> None:
     if os.environ.get('VCAM_APERCU_MONTEUR'):
         sys.exit("publier : VCAM_APERCU_MONTEUR est posé — l'aperçu du Monteur ne se publie pas. "
                  "Mettre « monteur_publie » à true dans site/editeur.json pour le publier. Rien n'est poussé.")
-    for jeu in ('ECHECS', 'BRIDES', 'RECTOVERSO', 'LUTIN'):
+    for jeu in ('ECHECS', 'BRIDES', 'RECTOVERSO', 'LUTIN', 'BULLES'):
         if os.environ.get(f'VCAM_APERCU_{jeu}'):
             sys.exit(f"publier : VCAM_APERCU_{jeu} est posé — l'aperçu d'un jeu ne se publie pas. "
                      f"Mettre « {jeu.lower()}_publie » à true dans site/editeur.json pour le publier. Rien n'est poussé.")
