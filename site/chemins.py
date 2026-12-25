@@ -68,7 +68,8 @@ ECHECS = Path(os.environ['ECHECS_DEPOT']) if os.environ.get('ECHECS_DEPOT') else
 # LES BRIDES (24/12/2026) : le deuxième jeu offert, brides.html, lu de la même façon dans le projet des jeux de l'atelier
 # (captures : tests/capturer-site-brides.sh). Recto Verso aussi, le troisième (rectoverso.html, tests/capturer-site-othello.sh),
 # Le lutin s'évade, le quatrième (lutin.html, tests/capturer-site-lutin.sh), et Duel de bulles, le cinquième, pour Android
-# seulement (bulles.html, tests/capturer-site-bulles.sh), comme Le Palet, le sixième (palet.html, tests/capturer-site-palet.sh).
+# seulement (bulles.html, tests/capturer-site-bulles.sh), comme Le Palet, le sixième (palet.html, tests/capturer-site-palet.sh),
+# et Duel de catapultes, le septième (catapultes.html, tests/capturer-site-catapultes.sh).
 JEUX_ATELIER = Path(os.environ['JEUX_DEPOT']) if os.environ.get('JEUX_DEPOT') else PROJETS / 'logiciels' / 'jeux-atelier'
 
 TOUT = {

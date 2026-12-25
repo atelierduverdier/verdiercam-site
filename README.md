@@ -109,18 +109,21 @@ Le jour où on le donne :
 
 `echecs.html` (**verdiercam.fr/echecs**), `brides.html` (**verdiercam.fr/brides**),
 `rectoverso.html` (**verdiercam.fr/rectoverso**), `lutin.html` (**verdiercam.fr/lutin**),
-`bulles.html` (**verdiercam.fr/bulles**) et `palet.html` (**verdiercam.fr/palet**, tous deux Android seulement : `systemes` dans `JEUX`) offrent les jeux faits pour les abonnés.
+`bulles.html` (**verdiercam.fr/bulles**), `palet.html` (**verdiercam.fr/palet**) et `catapultes.html` (**verdiercam.fr/catapultes**, tous trois Android seulement : `systemes` dans `JEUX`) offrent les jeux faits pour les abonnés.
 Projets à part : `~/Projets/logiciels/echecs` et `~/Projets/logiciels/jeux-atelier`. La génération (`JEUX` dans `generer.py`) y
 lit la version (`CMakeLists.txt`), les paquets (`dist/`), servis d'ici sous `/telechargements/`, et les captures
 (`captures/`). Chaque page a sa propre vignette de partage.
 
 La page, les paquets et le lien en pied de page ne partent en ligne que si `site/editeur.json` dit `"echecs_publie": true`,
-`"brides_publie": true`, `"rectoverso_publie": true`, `"lutin_publie": true`, `"bulles_publie": true` ou `"palet_publie": true`. Pour les voir sans les publier : `VCAM_APERCU_ECHECS=1` (ou `_BRIDES`, `_RECTOVERSO`, `_LUTIN`, `_BULLES`, `_PALET`) devant
+`"brides_publie": true`, `"rectoverso_publie": true`, `"lutin_publie": true`, `"bulles_publie": true`, `"palet_publie": true` ou `"catapultes_publie": true`. Pour les voir sans les publier : `VCAM_APERCU_ECHECS=1` (ou `_BRIDES`, `_RECTOVERSO`, `_LUTIN`, `_BULLES`, `_PALET`, `_CATAPULTES`) devant
 `python3 site/generer.py` (`publier.py` refuse ces variables). Les autres jeux de l'atelier ne sont pas publiés.
 
+Les jeux publiés se rangent tout seuls dans le menu « Jeux gratuits » du pied de page (`NOMS_JEUX` et `menu_jeux` dans `generer.py`),
+et la phrase `{{AUTRES_JEUX}}` de chaque page de jeu cite les autres.
+
 Nouvelle version d'un jeu, dans son projet : `paquets/construire-windows.sh`, `paquets/construire-linux.sh`,
-`paquets/construire-android.sh` (suivis de `brides`, `othello`, `lutin`, `bulles` ou `palet` dans jeux-atelier), `tests/capturer-site.sh` ou
-`tests/capturer-site-brides.sh` ou `tests/capturer-site-othello.sh` ou `tests/capturer-site-lutin.sh` ou `tests/capturer-site-bulles.sh` ou `tests/capturer-site-palet.sh`, puis `python3 site/publier.py` ici.
+`paquets/construire-android.sh` (suivis de `brides`, `othello`, `lutin`, `bulles`, `palet` ou `catapultes` dans jeux-atelier), `tests/capturer-site.sh` ou
+`tests/capturer-site-brides.sh` ou `tests/capturer-site-othello.sh` ou `tests/capturer-site-lutin.sh` ou `tests/capturer-site-bulles.sh` ou `tests/capturer-site-palet.sh` ou `tests/capturer-site-catapultes.sh`, puis `python3 site/publier.py` ici.
 
 ## Le domaine
 

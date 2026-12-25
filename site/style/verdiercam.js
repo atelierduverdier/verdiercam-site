@@ -224,3 +224,13 @@
   }
   requestAnimationFrame(image);
 })();
+
+// Le menu « Jeux gratuits » du pied se referme d'un clic à côté ou de la touche Échap.
+(function () {
+  var menu = document.querySelector('.pied-jeux');
+  if (!menu) return;
+  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+})();

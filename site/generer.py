@@ -185,6 +185,15 @@ PAGES = [
         'description': "Deux tablettes ou téléphones Android posés tête contre tête forment une seule table de palet. Un jeu gratuit, à deux "
                        "sur le même Wi-Fi ou seul contre l'ordinateur. Sans publicité ni inscription.",
     },
+    # DUEL DE CATAPULTES (25/12/2026, Christophe : « J'aime bien, tu peux mettre sur le site. ») : le septième, à deux aussi, Android seulement.
+    {
+        'contenu': 'catapultes.html',
+        'sortie': 'catapultes.html',
+        'jeu': 'catapultes',
+        'titre': "Duel de catapultes — un jeu gratuit à deux tablettes, sur Android, offert par VerdierCAM",
+        'description': "Un château et une catapulte sur chaque tablette ou téléphone Android : le boulet sort d'un écran et retombe sur l'autre. "
+                       "Un jeu gratuit, à deux ou seul contre l'ordinateur. Sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -288,15 +297,45 @@ RESEAUX = [
 LIENS_PIED_MONTEUR = [
     ('{{RACINE}}monteur.html', 'Le Monteur, gratuit'),
 ]
-# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie », « rectoverso_publie », « lutin_publie », « bulles_publie », « palet_publie »).
-LIENS_PIED_JEUX = {
-    'echecs': ('{{RACINE}}echecs.html', 'Le jeu d’échecs, gratuit'),
-    'brides': ('{{RACINE}}brides.html', 'Les Brides, jeu gratuit'),
-    'rectoverso': ('{{RACINE}}rectoverso.html', 'Recto Verso, jeu gratuit'),
-    'lutin': ('{{RACINE}}lutin.html', 'Le lutin s’évade, jeu gratuit'),
-    'bulles': ('{{RACINE}}bulles.html', 'Duel de bulles, jeu gratuit'),
-    'palet': ('{{RACINE}}palet.html', 'Le Palet, jeu gratuit'),
+# LE MENU DES JEUX, au pied de chaque page (25/12/2026, Christophe : « je commence à faire une sacrée liste. On va peut-être faire un menu
+# déroulant »). Seuls les jeux publiés y sont (editeur.json, « <clé>_publie ») ; le même nom sert à les citer sur les pages des autres jeux.
+NOMS_JEUX = {
+    'echecs': 'Les échecs',
+    'brides': 'Les Brides',
+    'rectoverso': 'Recto Verso',
+    'lutin': 'Le lutin s’évade',
+    'bulles': 'Duel de bulles',
+    'palet': 'Le Palet',
+    'catapultes': 'Duel de catapultes',
 }
+
+
+def groupes_jeux(publies) -> list:
+    """Les jeux publiés, en deux groupes : à deux appareils (Android seulement), puis les autres."""
+    a_deux = [c for c in publies if JEUX[c].get('systemes') == ('android',)]
+    return [(t, g) for t, g in (('À deux, sur Android', a_deux), ('Sur ordinateur et Android', [c for c in publies if c not in a_deux])) if g]
+
+
+def menu_jeux(publies, ici: str, racine: str) -> str:
+    if not publies:
+        return ''
+    o = '<details class="pied-jeux">\n        <summary>Jeux gratuits</summary>\n        <div class="pied-jeux-liste">'
+    for titre, cles in groupes_jeux(publies):
+        o += f'\n          <p>{titre}</p>' + ''.join(
+            f'\n          <a href="{racine}{c}.html"' + (' aria-current="page"' if c == ici else '') + f'>{html.escape(NOMS_JEUX[c])}</a>' for c in cles)
+    return o + '\n        </div>\n      </details>'
+
+
+def autres_jeux(publies, ici: str, racine: str) -> str:
+    """La phrase des pages de jeux qui cite les autres, d'abord ceux du même groupe."""
+    phrases = []
+    for titre, cles in sorted(groupes_jeux(publies), key=lambda g: ici not in g[1]):
+        noms = [f'<a href="{racine}{c}.html">{html.escape(NOMS_JEUX[c])}</a>' for c in cles if c != ici]
+        if noms:
+            phrases.append(f"{titre[0].lower() + titre[1:]} : " + (', '.join(noms[:-1]) + ' et ' if len(noms) > 1 else '') + noms[-1])
+    return 'Il y a d’autres jeux gratuits. ' + ' '.join(p[0].upper() + p[1:] + '.' for p in phrases) if phrases else ''
+
+
 # Seulement quand la vente est ouverte.
 LIENS_PIED_VENTE = [
     ('{{RACINE}}cgv.html', 'Conditions de vente'),
@@ -538,9 +577,9 @@ def publier_captures() -> dict:
     return servies
 
 
-# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles et Le Palet (25/12/2026). Une page « <clé>.html » chacun, publiée si
+# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles, Le Palet et Duel de catapultes (25/12/2026). Une page « <clé>.html » chacun, publiée si
 # editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
-# « systemes » : ceux pour lesquels il est donné, quand ce ne sont pas les trois (Duel de bulles, Le Palet : Android seulement).
+# « systemes » : ceux pour lesquels il est donné, quand ce ne sont pas les trois (les jeux à deux appareils : Android seulement).
 JEUX = {
     'echecs': {
         'nom': "jeu d'échecs", 'depot': chemins.ECHECS, 'version': r'^project\(echecs VERSION ([\d.]+)', 'paquet': 'Echecs',
@@ -572,6 +611,11 @@ JEUX = {
         'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'palet', 'images': ('jeu', 'seul'),
         'carte': ((0, 0, 1920, 822), "· Le Palet", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/palet"),
     },
+    'catapultes': {
+        'nom': 'Duel de catapultes', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_CATAPULTES ([\d.]+)\)', 'paquet': 'DuelDeCatapultes',
+        'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'catapultes', 'images': ('jeu', 'viser', 'ange'),
+        'carte': ((0, 0, 1920, 822), "· Duel de catapultes", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/catapultes"),
+    },
 }
 
 
@@ -581,7 +625,7 @@ def jeu_publie(cle: str, editeur: dict) -> bool:
 
 def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
     """Les captures et les paquets d'un jeu offert (JEUX) ; rend sa vignette de partage. Les paquets sont servis d'ici
-    (moins de 5 Mo chacun), sous /telechargements/. Un paquet ou une capture qui manque arrête la génération."""
+    (moins de 6 Mo chacun), sous /telechargements/. Un paquet ou une capture qui manque arrête la génération."""
     from PIL import Image
     jeu = JEUX[cle]
     cmake = jeu['depot'] / 'CMakeLists.txt'
@@ -1263,7 +1307,7 @@ def main() -> None:
 
     vente = bool(editeur.get('vente_ouverte'))
     monteur = bool(editeur.get('monteur_publie')) or os.environ.get('VCAM_APERCU_MONTEUR') == '1'
-    liens_pied = LIENS_PIED + (LIENS_PIED_MONTEUR if monteur else []) + [LIENS_PIED_JEUX[cle] for cle in cartes_jeux] + (LIENS_PIED_VENTE if vente else [])
+    liens_pied = LIENS_PIED + (LIENS_PIED_MONTEUR if monteur else []) + (LIENS_PIED_VENTE if vente else [])
     # La barre aussi change à l'ouverture (15/10/2026) : « Être prévenu » devient « Télécharger », et l'entrée
     # « Sortie » du menu, qui mène à la même section devenue celle de l'achat, « Acheter ».
     gabarit = blocs_de_vente(gabarit, vente)
@@ -1310,7 +1354,7 @@ def main() -> None:
         corps = injecter_verdiercam(corps, faits, page['contenu'])
         corps = corps.replace('{{OISEAU}}', oiseau).replace('{{TRACE}}', trace)
         corps = empreinter(corps, captures, page['contenu'], racine)
-        corps = corps.replace('{{RACINE}}', racine)
+        corps = corps.replace('{{RACINE}}', racine).replace('{{AUTRES_JEUX}}', autres_jeux(cartes_jeux, page.get('jeu'), racine))
         url = f"https://{DOMAINE}/" + ('' if page['sortie'] == 'index.html' else page['sortie'])
         nav = '\n      '.join(f'<a href="{racine}{h}">{html.escape(t)}</a>' for h, t in menu)
         liens = '\n      '.join(f'<a href="{h.replace("{{RACINE}}", racine)}">{html.escape(t)}</a>'
@@ -1321,6 +1365,7 @@ def main() -> None:
             'URL': url, 'RACINE': racine, 'FAVICON': favicon, 'CSS': css_servi,
             'JS': js_servi, 'POLICE_TEXTE': polices['POLICE_TEXTE'], 'POLICE_TITRE': polices['POLICE_TITRE'],
             'CARTE': f"https://{DOMAINE}/{cartes_jeux.get(page.get('jeu'), carte)}", 'NAV': nav, 'RESEAUX': reseaux, 'LIENS': liens,
+            'MENU_JEUX': menu_jeux(cartes_jeux, page.get('jeu'), racine),
             'ANNEE': ANNEE, 'PREFIXE_COMPTEUR': PREFIXE_COMPTEUR, 'CORPS': corps,
         }, page['contenu'])
         # Sur la page du jeu, le bouton « Télécharger » de la barre donne le jeu, pas VerdierCAM.

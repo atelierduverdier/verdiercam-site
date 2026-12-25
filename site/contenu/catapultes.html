@@ -1,0 +1,105 @@
+<!-- DUEL DE CATAPULTES (25/12/2026, Christophe : « J'aime bien, tu peux mettre sur le site. ») : le septième jeu offert, le troisième à deux
+     appareils, pour Android seulement. Publiée seulement si editeur.json dit « catapultes_publie » (generer.py, JEUX).
+     Chaque affirmation vient du projet du jeu (~/Projets/logiciels/jeux-atelier : catapultes/monde.h pour les châteaux et les tirs,
+     catapultes/jeu.cpp, commun/liaison.cpp pour la liaison) ; version, paquet et captures y sont lus. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu à deux · Android · gratuit</span>
+      <h1>Duel de catapultes</h1>
+      <p class="accroche">
+        Un château et une catapulte sur chaque tablette ou téléphone. Posez les deux côte à côte : le boulet sort d'un écran et
+        retombe sur l'autre. Offert par l'auteur de VerdierCAM. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.catapultes_android}}" download>Télécharger pour Android</a>
+    </div>
+    <p class="pp-version">Version {{verdiercam.catapultes}} · Téléphones et tablettes Android 8 ou plus récents, 64 bits
+      ({{verdiercam.catapultes_android_poids}})</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/catapultes-jeu.webp" width="1920" height="822" fetchpriority="high"
+             alt="Deux tablettes posées côte à côte : la catapulte orange vient de tirer, le château bleu s'écroule sur l'autre écran">
+      </div>
+      <figcaption>Un seul paysage sur deux écrans. À gauche on tire, à droite ça s'écroule.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>Trois lutins par château</b> : faites tomber ceux d'en face, ils montent au ciel en petits anges.</li>
+        <li><b>Chacun son tour</b> : on vise tranquillement, pas besoin d'être rapide.</li>
+        <li><b>Deux coups spéciaux</b> par partie : un gros boulet, et trois boulets d'un coup.</li>
+        <li><b>Seul aussi</b> : contre l'ordinateur, facile, moyen ou fort.</li>
+        <li><b>Entre vous</b> : les deux appareils se parlent par le Wi-Fi de la maison, rien ne part sur Internet.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="deux" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Jouer à deux</h2>
+      <p>Installez le jeu sur les deux appareils, reliés au même Wi-Fi, et touchez tous les deux <b>Jouer à deux</b> : ils se trouvent
+        tout seuls, et chacun affiche s'il se pose à gauche ou à droite. Une tablette peut jouer contre un téléphone.</p>
+      <h3>Un doigt suffit</h3>
+      <p>Posez le doigt n'importe où, tirez en arrière, puis lâchez. Plus vous tirez loin, plus le boulet part fort. Votre dernier tir reste
+        affiché, avec sa force et son angle, pour corriger le suivant.</p>
+    </div>
+  </div>
+</section>
+
+<section id="seul" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Seul contre l'ordinateur</h2>
+      <p>Facile, moyen ou fort. L'image suit le boulet d'un château à l'autre. Il y a trois châteaux différents, un par partie.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/catapultes-viser.webp" width="1920" height="1200" loading="lazy"
+             alt="Le joueur orange tend sa catapulte : des points montrent le départ du boulet, une barre la force et l'angle">
+      </div>
+      <figcaption>Les points montrent le départ du boulet. À vous de deviner la suite.</figcaption>
+    </figure>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/catapultes-ange.webp" width="1920" height="1200" loading="lazy"
+             alt="Le château bleu s'est en partie écroulé ; un lutin tombé s'envole en petit ange">
+      </div>
+      <figcaption>Un lutin de moins. Il en reste deux.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Installer le jeu</h2>
+      <p>Depuis le téléphone ou la tablette, touchez <b>Télécharger pour Android</b>, puis ouvrez le fichier <b>.apk</b> téléchargé.
+        Le jeu ne vient pas du Play Store : Android demande d'autoriser l'installation depuis votre navigateur, et peut afficher
+        un avertissement. Le jeu a accès au réseau, pour relier les deux appareils. Pas de version pour iPhone ni iPad.</p>
+      <h3>Les deux appareils ne se trouvent pas ?</h3>
+      <p>Vérifiez qu'ils sont sur le même Wi-Fi, avec la même version du jeu. Évitez le Wi-Fi « invité » de la box, qui empêche souvent les
+        appareils de se parler. Sinon, l'un des deux peut partager sa connexion, et l'autre s'y connecte.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Il s'appuie sur Dear ImGui, SDL et la police Noto Sans ; leurs licences sont livrées avec lui.</p>
+      <p>{{AUTRES_JEUX}} Un souci,
+        une idée ? <a href="mailto:contact@verdiercam.fr?subject=Duel%20de%20catapultes">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
+        <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>
