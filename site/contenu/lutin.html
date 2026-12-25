@@ -1,0 +1,126 @@
+<!-- LE LUTIN S'ÉVADE (25/12/2026, Christophe : « Oui, en ligne ») : le quatrième jeu offert, le premier en 3D. Publiée seulement si
+     editeur.json dit « lutin_publie » (generer.py, JEUX). Chaque affirmation vient du projet du jeu
+     (~/Projets/logiciels/jeux-atelier : README.md, lutin/monde.cpp pour les règles et les niveaux) ; version, paquets et captures
+     y sont lus. Au 25/12/2026 : essayé sur PC, sous Windows seulement par Wine. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu d'aventure en 3D · gratuit</span>
+      <h1>Le lutin s'évade</h1>
+      <p class="accroche">
+        Un petit lutin court sur une planche pendant que la fraiseuse l'usine. Libérez ses copains et plongez dans la tasse de
+        café, tout au bout. Offert par l'auteur de VerdierCAM. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.lutin_windows}}" download>Télécharger pour Windows</a>
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.lutin_linux}}" download>Pour Linux</a>
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.lutin_android}}" download>Pour Android</a>
+    </div>
+    <p class="pp-version">Version {{verdiercam.lutin}} · Windows 10 et 11, 64 bits ({{verdiercam.lutin_windows_poids}}) ·
+      Linux, PC 64 bits ({{verdiercam.lutin_linux_poids}}) ·
+      Téléphones et tablettes Android 8 ou plus récents, 64 bits ({{verdiercam.lutin_android_poids}})</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/lutin-jeu.webp" width="1920" height="1200" fetchpriority="high"
+             alt="Le lutin au bonnet orange saute sur le plateau de chêne ; à côté de lui, la broche creuse une rainure autour d'un copain à libérer">
+      </div>
+      <figcaption>Le plateau de chêne. La fraise tourne autour du copain à libérer.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>La planche s'usine pour de vrai</b> : là où la fraise passe, il reste une rainure, et il faudra sauter par-dessus.</li>
+        <li><b>Trois planches</b> : du sapin, du chêne, puis de l'alu, de plus en plus difficiles.</li>
+        <li><b>Neuf copains à délivrer</b>, encore pris dans la matière. Une fois libres, ils vous suivent jusqu'au café.</li>
+        <li><b>Chez vous</b> : le jeu fonctionne sans Internet et n'envoie rien. Vos étoiles et vos temps sont gardés.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="mur" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>La fraise vous poursuit, servez-vous-en</h2>
+      <p>Une bande au sol annonce où elle va couper : écartez-vous à temps. Un mur trop haut ? Restez devant, elle viendra vous l'ouvrir.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/lutin-mur.webp" width="1920" height="1200" loading="lazy"
+             alt="La fraise descend sur un mur de bois, le long d'une bande rouge ; deux lutins attendent juste à côté">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="brides" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Les brides sont en acier</h2>
+      <p>Tout le monde l'a fait une fois. Attirez la fraise sur une bride : elle casse, et vous avez quelques secondes pour filer.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/lutin-bride.webp" width="1920" height="1200" loading="lazy"
+             alt="La fraise vient de casser sur une bride en acier, dans une gerbe d'étincelles ; le lutin et son copain sont à l'abri">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="tasse" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Tout le monde au café</h2>
+      <p>Trois étoiles par planche : arriver dans la tasse, ramener les trois copains, ne pas se faire toucher. On joue au doigt sur la tablette ; sur l'ordinateur, avec les flèches et la barre d'espace.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/lutin-tasse.webp" width="1920" height="1200" loading="lazy"
+             alt="Les lutins fêtent leur évasion dans la tasse de café, à côté du bilan de la planche">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Lancer le jeu</h2>
+      <h3>Windows</h3>
+      <p>Clic droit sur le fichier <b>.zip</b>, <b>Extraire tout</b>, puis double-clic sur <b>LeLutinSEvade.exe</b> dans le dossier
+        obtenu. Vos étoiles sont rangées à côté, dans <b>Dossier de travail</b> : pour changer d'ordinateur, copiez le
+        dossier entier.</p>
+      <p>Windows peut afficher « Windows a protégé votre ordinateur », parce que le jeu n'est pas signé. Cliquer
+        <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</p>
+      <p>Le jeu est en 3D : il lui faut une carte graphique qui connaît OpenGL 3.3, avec son pilote à jour.</p>
+      <h3>Android</h3>
+      <p>Depuis le téléphone ou la tablette, touchez <b>Pour Android</b>, puis ouvrez le fichier <b>.apk</b> téléchargé.
+        Le jeu ne vient pas du Play Store : Android demande d'autoriser l'installation depuis votre navigateur, et peut
+        afficher un avertissement. Le jeu ne demande aucune autorisation. Pas de version pour iPhone ni iPad.</p>
+      <h3>Linux</h3>
+      <p>Clic droit sur le fichier <b>.tar.gz</b>, <b>Extraire ici</b>, puis double-clic sur l'<b>AppImage</b>. Toute
+        distribution de 2022 ou après convient (Ubuntu 22.04, Debian 12, Mint 21…). Si rien ne se lance, il manque souvent la
+        bibliothèque qui ouvre les AppImage : <b>libfuse2</b>, ou <b>libfuse2t64</b> depuis Ubuntu 24.04.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Il s'appuie sur Dear ImGui, SDL et la police Noto Sans ; leurs licences sont livrées avec lui.</p>
+      <p>Vous préférez réfléchir ? Il y a aussi <a href="{{RACINE}}brides.html">Les Brides</a>, <a href="{{RACINE}}rectoverso.html">Recto Verso</a>
+        et <a href="{{RACINE}}echecs.html">un jeu d'échecs</a>, gratuits également. Un souci,
+        une idée ? <a href="mailto:contact@verdiercam.fr?subject=Le%20lutin">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
+        <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>

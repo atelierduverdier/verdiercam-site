@@ -158,6 +158,15 @@ PAGES = [
         'description': "Coincez les pions de l'autre, ils se retournent et changent de camp. Un jeu de réflexion gratuit pour Android, "
                        "Windows et Linux : six niveaux, erreurs expliquées, trente problèmes. Sans publicité ni inscription.",
     },
+    # LE LUTIN S'ÉVADE (25/12/2026, Christophe : « Oui, en ligne ») : le quatrième jeu offert, le premier en 3D.
+    {
+        'contenu': 'lutin.html',
+        'sortie': 'lutin.html',
+        'jeu': 'lutin',
+        'titre': "Le lutin s'évade — un jeu d'aventure en 3D gratuit, offert par VerdierCAM",
+        'description': "Un petit lutin court sur une planche pendant que la fraiseuse l'usine. Un jeu en 3D gratuit pour Android, "
+                       "Windows et Linux : trois planches, neuf copains à libérer. Sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -261,11 +270,12 @@ RESEAUX = [
 LIENS_PIED_MONTEUR = [
     ('{{RACINE}}monteur.html', 'Le Monteur, gratuit'),
 ]
-# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie », « rectoverso_publie »).
+# Seulement quand le jeu est publié (editeur.json, « echecs_publie », « brides_publie », « rectoverso_publie », « lutin_publie »).
 LIENS_PIED_JEUX = {
     'echecs': ('{{RACINE}}echecs.html', 'Le jeu d’échecs, gratuit'),
     'brides': ('{{RACINE}}brides.html', 'Les Brides, jeu gratuit'),
     'rectoverso': ('{{RACINE}}rectoverso.html', 'Recto Verso, jeu gratuit'),
+    'lutin': ('{{RACINE}}lutin.html', 'Le lutin s’évade, jeu gratuit'),
 }
 # Seulement quand la vente est ouverte.
 LIENS_PIED_VENTE = [
@@ -508,7 +518,7 @@ def publier_captures() -> dict:
     return servies
 
 
-# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026). Une page « <clé>.html » chacun, publiée si
+# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade (25/12/2026). Une page « <clé>.html » chacun, publiée si
 # editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
 JEUX = {
     'echecs': {
@@ -525,6 +535,11 @@ JEUX = {
         'nom': 'Recto Verso', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_OTHELLO ([\d.]+)\)', 'paquet': 'RectoVerso',
         'captures': chemins.JEUX_ATELIER / 'captures' / 'othello', 'images': ('jeu', 'regles', 'erreur', 'probleme'),
         'carte': ((0, 94, 1920, 916), "· Recto Verso", "Jeu gratuit, Android, Windows, Linux  ·  verdiercam.fr/rectoverso"),
+    },
+    'lutin': {
+        'nom': "Le lutin s'évade", 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_LUTIN ([\d.]+)\)', 'paquet': 'LeLutinSEvade',
+        'captures': chemins.JEUX_ATELIER / 'captures' / 'lutin', 'images': ('jeu', 'mur', 'bride', 'tasse'),
+        'carte': ((0, 94, 1920, 916), "· Le lutin s'évade", "Jeu en 3D gratuit, Android, Windows, Linux  ·  verdiercam.fr/lutin"),
     },
 }
 
