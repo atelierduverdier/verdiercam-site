@@ -194,6 +194,15 @@ PAGES = [
         'description': "Un château et une catapulte sur chaque tablette ou téléphone Android : le boulet sort d'un écran et retombe sur l'autre. "
                        "Un jeu gratuit, à deux ou seul contre l'ordinateur. Sans publicité ni inscription.",
     },
+    # LASER ET MIROIRS (26/12/2026, Christophe : « Oui, en ligne ») : le huitième, seul ou à deux appareils, Android seulement.
+    {
+        'contenu': 'miroirs.html',
+        'sortie': 'miroirs.html',
+        'jeu': 'miroirs',
+        'titre': "Laser et miroirs — un jeu de réflexion gratuit, sur Android, offert par VerdierCAM",
+        'description': "Tournez les miroirs du doigt pour amener la lumière dans les lanternes : quarante niveaux, seul ou à deux tablettes Android. "
+                       "Un jeu gratuit, sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -307,6 +316,7 @@ NOMS_JEUX = {
     'bulles': 'Duel de bulles',
     'palet': 'Le Palet',
     'catapultes': 'Duel de catapultes',
+    'miroirs': 'Laser et miroirs',
 }
 
 
@@ -577,7 +587,7 @@ def publier_captures() -> dict:
     return servies
 
 
-# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles, Le Palet et Duel de catapultes (25/12/2026). Une page « <clé>.html » chacun, publiée si
+# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles, Le Palet et Duel de catapultes (25/12/2026), Laser et miroirs (26/12/2026). Une page « <clé>.html » chacun, publiée si
 # editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
 # « systemes » : ceux pour lesquels il est donné, quand ce ne sont pas les trois (les jeux à deux appareils : Android seulement).
 JEUX = {
@@ -615,6 +625,11 @@ JEUX = {
         'nom': 'Duel de catapultes', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_CATAPULTES ([\d.]+)\)', 'paquet': 'DuelDeCatapultes',
         'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'catapultes', 'images': ('jeu', 'viser', 'ange'),
         'carte': ((0, 0, 1920, 822), "· Duel de catapultes", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/catapultes"),
+    },
+    'miroirs': {
+        'nom': 'Laser et miroirs', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_LASER ([\d.]+)\)', 'paquet': 'LaserEtMiroirs',
+        'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'laser', 'images': ('jeu', 'doigt', 'ensemble'),
+        'carte': ((0, 94, 1920, 916), "· Laser et miroirs", "Jeu gratuit, pour Android  ·  verdiercam.fr/miroirs"),
     },
 }
 

@@ -1,0 +1,107 @@
+<!-- LASER ET MIROIRS (26/12/2026, Christophe : « Oui, en ligne ») : le huitième jeu offert, seul ou à deux appareils, pour Android seulement.
+     Publiée seulement si editeur.json dit « miroirs_publie » (generer.py, JEUX). Chaque affirmation vient du projet du jeu
+     (~/Projets/logiciels/jeux-atelier : laser/niveaux.inc pour les quarante niveaux, laser/jeu.cpp pour les gestes, l'indice, les étoiles et
+     les parties à deux, commun/liaison.cpp pour la liaison) ; version, paquet et captures y sont lus. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu de réflexion · Android · gratuit</span>
+      <h1>Laser et miroirs</h1>
+      <p class="accroche">
+        Tournez les miroirs du doigt et amenez la lumière dans les lanternes. Quarante niveaux, seul ou à deux tablettes.
+        Offert par l'auteur de VerdierCAM. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.miroirs_android}}" download>Télécharger pour Android</a>
+    </div>
+    <p class="pp-version">Version {{verdiercam.miroirs}} · Téléphones et tablettes Android 8 ou plus récents, 64 bits
+      ({{verdiercam.miroirs_android_poids}})</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/miroirs-jeu.webp" width="1920" height="1200" fetchpriority="high"
+             alt="Le niveau 40 réussi : un prisme sépare la lumière blanche en trois rayons, et cinq miroirs les mènent chacun à la lanterne de sa couleur">
+      </div>
+      <figcaption>Le dernier niveau : un prisme, cinq miroirs, trois lanternes. Et deux bouteilles de gaz à ne pas chauffer.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>Quarante niveaux</b> en cinq chapitres, du premier miroir jusqu'aux trois couleurs à la fois.</li>
+        <li><b>Des surprises</b> : de la glace à fondre, des cordes à couper, des lames de verre, un prisme, des bouteilles de gaz.</li>
+        <li><b>Tous les miroirs comptent</b> : le rayon doit passer par chacun d'eux.</li>
+        <li><b>Pas de chronomètre</b> quand on joue seul. Bloqué ? Le bouton <b>Indice</b> règle un miroir.</li>
+        <li><b>Trois étoiles par niveau</b> à attraper avec le rayon, pour ceux qui en veulent plus.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="regler" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Le rayon suit le doigt</h2>
+      <p>Touchez un miroir et tirez : le rayon va où va votre doigt, sans cran ni palier. Plus vous éloignez le doigt, plus c'est précis.
+        Pour le dernier dixième de degré, il y a une molette, comme sur une machine.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/miroirs-doigt.webp" width="1920" height="1200" loading="lazy"
+             alt="Un miroir choisi, entouré d'or, renvoie le rayon vers le suivant ; la molette affiche son angle, 41,3 degrés">
+      </div>
+      <figcaption>Le miroir choisi est entouré d'or. La molette, à droite, donne son angle.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="deux" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>À deux tablettes</h2>
+      <p>Installez le jeu sur les deux appareils, reliés au même Wi-Fi, et touchez tous les deux <b>Jouer à deux</b> : ils se trouvent tout
+        seuls. Une tablette peut jouer avec un téléphone, et rien ne part sur Internet.</p>
+      <h3>Ensemble</h3>
+      <p>La même table sur les deux écrans. L'un tourne les miroirs orange, l'autre les bleus. Il faut se parler.</p>
+      <h3>La course</h3>
+      <p>Le même niveau, chacun chez soi. Le premier qui allume tout prend la manche. Il en faut trois.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/miroirs-ensemble.webp" width="1920" height="822" loading="lazy"
+             alt="Deux tablettes côte à côte montrent la même table : les miroirs cerclés d'orange sont à l'un, les bleus à l'autre">
+      </div>
+      <figcaption>Deux tablettes, une seule table.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Installer le jeu</h2>
+      <p>Depuis le téléphone ou la tablette, touchez <b>Télécharger pour Android</b>, puis ouvrez le fichier <b>.apk</b> téléchargé.
+        Le jeu ne vient pas du Play Store : Android demande d'autoriser l'installation depuis votre navigateur, et peut afficher
+        un avertissement. Le jeu a accès au réseau, seulement pour relier deux appareils. Pas de version pour iPhone ni iPad.</p>
+      <h3>Les deux appareils ne se trouvent pas ?</h3>
+      <p>Vérifiez qu'ils sont sur le même Wi-Fi, avec la même version du jeu. Évitez le Wi-Fi « invité » de la box, qui empêche souvent les
+        appareils de se parler. Sinon, l'un des deux peut partager sa connexion, et l'autre s'y connecte.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Il s'appuie sur Dear ImGui, SDL et la police Noto Sans ; leurs licences sont livrées avec lui.</p>
+      <p>{{AUTRES_JEUX}} Un souci,
+        une idée ? <a href="mailto:contact@verdiercam.fr?subject=Laser%20et%20miroirs">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
+        <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>
