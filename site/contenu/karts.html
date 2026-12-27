@@ -1,0 +1,112 @@
+<!-- DUEL DE KARTS (27/12/2026, Christophe : « Mets les quatre jeux sur le site ») : le neuvième jeu offert, à deux appareils ou seul, pour
+     Android seulement. Publiée seulement si editeur.json dit « karts_publie » (generer.py, JEUX). Chaque affirmation vient du projet du jeu
+     (~/Projets/logiciels/jeux-atelier : karts/monde.h pour les circuits, la conduite et les objets, karts/jeu.cpp,
+     commun/liaison.cpp pour la liaison) ; version, paquet et captures y sont lus. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu à deux · Android · gratuit</span>
+      <h1>Duel de karts</h1>
+      <p class="accroche">
+        Une course de karts entre lutins, chacun sur sa tablette ou son téléphone. Des virages, des tremplins, des bananes.
+        Offert par l'auteur de VerdierCAM. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.karts_android}}" download>Télécharger pour Android</a>
+    </div>
+    <p class="pp-version">Version {{verdiercam.karts}} · Téléphones et tablettes Android 8 ou plus récents, 64 bits
+      ({{verdiercam.karts_android_poids}})</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/karts-jeu.webp" width="1920" height="822" fetchpriority="high"
+             alt="Deux tablettes côte à côte pendant la même course : à gauche le kart orange est premier, à droite le kart bleu est cinquième, dans le peloton">
+      </div>
+      <figcaption>La même course sur les deux écrans. À gauche, le premier. À droite, celui qui le poursuit.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>Six karts au départ</b> : vous deux, et quatre conduits par l'ordinateur. Trois tours.</li>
+        <li><b>Quatre circuits</b> : le pré aux lutins, la plage aux palmiers, le pont des neiges et la nuit des lampions.</li>
+        <li><b>Quatre objets</b> à ramasser en route : un turbo, une boule à lancer, une banane, un bouclier.</li>
+        <li><b>Seul aussi</b> : contre cinq karts, facile, moyen ou fort.</li>
+        <li><b>Entre vous</b> : les deux appareils se parlent par le Wi-Fi de la maison, rien ne part sur Internet.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="conduire" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Un doigt pour conduire</h2>
+      <p>Le kart avance tout seul. Posez le doigt où vous voulez et glissez à gauche ou à droite pour tourner. Le bouton rond lance
+        l'objet ramassé.</p>
+      <p>Tournez à fond dans un virage : des étincelles sortent des roues, et le kart bondit quand vous redressez. Les flèches au sol et
+        les tremplins poussent aussi. L'herbe, elle, ralentit.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/karts-plage.webp" width="1920" height="1200" loading="lazy"
+             alt="Le peloton sur la plage aux palmiers ; devant, une rangée de boîtes à objets en travers de la piste">
+      </div>
+      <figcaption>La plage aux palmiers. Les boîtes, devant, donnent un objet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="deux" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Jouer à deux</h2>
+      <p>Installez le jeu sur les deux appareils, reliés au même Wi-Fi, et touchez tous les deux <b>Jouer à deux</b> : ils se trouvent
+        tout seuls et la course démarre. Une tablette peut jouer contre un téléphone.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/karts-neige.webp" width="1920" height="1200" loading="lazy"
+             alt="Six karts dans la neige, entre les sapins blancs ; le kart orange passe sur une flèche qui le pousse">
+      </div>
+      <figcaption>Le pont des neiges.</figcaption>
+    </figure>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/karts-nuit.webp" width="1920" height="1200" loading="lazy"
+             alt="La course de nuit, entre des lampions de couleur et des arbres d'automne">
+      </div>
+      <figcaption>La nuit des lampions.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Installer le jeu</h2>
+      <p>Depuis le téléphone ou la tablette, touchez <b>Télécharger pour Android</b>, puis ouvrez le fichier <b>.apk</b> téléchargé.
+        Le jeu ne vient pas du Play Store : Android demande d'autoriser l'installation depuis votre navigateur, et peut afficher
+        un avertissement. Le jeu a accès au réseau, pour relier les deux appareils. Pas de version pour iPhone ni iPad.</p>
+      <h3>Les deux appareils ne se trouvent pas ?</h3>
+      <p>Vérifiez qu'ils sont sur le même Wi-Fi, avec la même version du jeu. Évitez le Wi-Fi « invité » de la box, qui empêche souvent les
+        appareils de se parler. Sinon, l'un des deux peut partager sa connexion, et l'autre s'y connecte.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Il s'appuie sur Dear ImGui, SDL et la police Noto Sans ; leurs licences sont livrées avec lui.</p>
+      <p>{{AUTRES_JEUX}} Un souci,
+        une idée ? <a href="mailto:contact@verdiercam.fr?subject=Duel%20de%20karts">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
+        <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>

@@ -203,6 +203,15 @@ PAGES = [
         'description': "Tournez les miroirs du doigt pour amener la lumière dans les lanternes : quarante niveaux, seul ou à deux tablettes Android. "
                        "Un jeu gratuit, sans publicité ni inscription.",
     },
+    # DUEL DE KARTS (27/12/2026, Christophe : « Mets les quatre jeux sur le site ») : le neuvième, à deux appareils ou seul, Android seulement.
+    {
+        'contenu': 'karts.html',
+        'sortie': 'karts.html',
+        'jeu': 'karts',
+        'titre': "Duel de karts — un jeu de course gratuit à deux tablettes, sur Android, offert par VerdierCAM",
+        'description': "Une course de karts entre lutins, à deux tablettes ou téléphones Android sur le même Wi-Fi, ou seul contre l'ordinateur. "
+                       "Quatre circuits. Un jeu gratuit, sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -317,6 +326,7 @@ NOMS_JEUX = {
     'palet': 'Le Palet',
     'catapultes': 'Duel de catapultes',
     'miroirs': 'Laser et miroirs',
+    'karts': 'Duel de karts',
 }
 
 
@@ -587,7 +597,7 @@ def publier_captures() -> dict:
     return servies
 
 
-# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles, Le Palet et Duel de catapultes (25/12/2026), Laser et miroirs (26/12/2026). Une page « <clé>.html » chacun, publiée si
+# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles, Le Palet et Duel de catapultes (25/12/2026), Laser et miroirs (26/12/2026), Duel de karts (27/12/2026). Une page « <clé>.html » chacun, publiée si
 # editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
 # « systemes » : ceux pour lesquels il est donné, quand ce ne sont pas les trois (les jeux à deux appareils : Android seulement).
 JEUX = {
@@ -631,6 +641,11 @@ JEUX = {
         'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'laser', 'images': ('jeu', 'doigt', 'ensemble'),
         'carte': ((0, 94, 1920, 916), "· Laser et miroirs", "Jeu gratuit, pour Android  ·  verdiercam.fr/miroirs"),
     },
+    'karts': {
+        'nom': 'Duel de karts', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_KARTS ([\d.]+)\)', 'paquet': 'DuelDeKarts',
+        'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'karts', 'images': ('jeu', 'plage', 'neige', 'nuit'),
+        'carte': ((0, 0, 1920, 822), "· Duel de karts", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/karts"),
+    },
 }
 
 
@@ -640,7 +655,7 @@ def jeu_publie(cle: str, editeur: dict) -> bool:
 
 def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
     """Les captures et les paquets d'un jeu offert (JEUX) ; rend sa vignette de partage. Les paquets sont servis d'ici
-    (moins de 6 Mo chacun), sous /telechargements/. Un paquet ou une capture qui manque arrête la génération."""
+    (11 Mo pour le plus gros), sous /telechargements/. Un paquet ou une capture qui manque arrête la génération."""
     from PIL import Image
     jeu = JEUX[cle]
     cmake = jeu['depot'] / 'CMakeLists.txt'
