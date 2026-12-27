@@ -109,21 +109,21 @@ Le jour où on le donne :
 
 `echecs.html` (**verdiercam.fr/echecs**), `brides.html` (**verdiercam.fr/brides**),
 `rectoverso.html` (**verdiercam.fr/rectoverso**), `lutin.html` (**verdiercam.fr/lutin**),
-`bulles.html` (**verdiercam.fr/bulles**), `palet.html` (**verdiercam.fr/palet**), `catapultes.html` (**verdiercam.fr/catapultes**), `miroirs.html` (**verdiercam.fr/miroirs**) et `karts.html` (**verdiercam.fr/karts**, tous cinq Android seulement : `systemes` dans `JEUX`) offrent les jeux faits pour les abonnés.
+`bulles.html` (**verdiercam.fr/bulles**), `palet.html` (**verdiercam.fr/palet**), `catapultes.html` (**verdiercam.fr/catapultes**), `miroirs.html` (**verdiercam.fr/miroirs**), `karts.html` (**verdiercam.fr/karts**) et `billard.html` (**verdiercam.fr/billard**, tous six Android seulement : `systemes` dans `JEUX`) offrent les jeux faits pour les abonnés.
 Projets à part : `~/Projets/logiciels/echecs` et `~/Projets/logiciels/jeux-atelier`. La génération (`JEUX` dans `generer.py`) y
 lit la version (`CMakeLists.txt`), les paquets (`dist/`), servis d'ici sous `/telechargements/`, et les captures
 (`captures/`). Chaque page a sa propre vignette de partage.
 
 La page, les paquets et le lien en pied de page ne partent en ligne que si `site/editeur.json` dit `"echecs_publie": true`,
-`"brides_publie": true`, `"rectoverso_publie": true`, `"lutin_publie": true`, `"bulles_publie": true`, `"palet_publie": true`, `"catapultes_publie": true`, `"miroirs_publie": true` ou `"karts_publie": true`. Pour les voir sans les publier : `VCAM_APERCU_ECHECS=1` (ou `_BRIDES`, `_RECTOVERSO`, `_LUTIN`, `_BULLES`, `_PALET`, `_CATAPULTES`, `_MIROIRS`, `_KARTS`) devant
+`"brides_publie": true`, `"rectoverso_publie": true`, `"lutin_publie": true`, `"bulles_publie": true`, `"palet_publie": true`, `"catapultes_publie": true`, `"miroirs_publie": true`, `"karts_publie": true` ou `"billard_publie": true`. Pour les voir sans les publier : `VCAM_APERCU_ECHECS=1` (ou `_BRIDES`, `_RECTOVERSO`, `_LUTIN`, `_BULLES`, `_PALET`, `_CATAPULTES`, `_MIROIRS`, `_KARTS`, `_BILLARD`) devant
 `python3 site/generer.py` (`publier.py` refuse ces variables). Les autres jeux de l'atelier ne sont pas publiés.
 
 Les jeux publiés se rangent tout seuls dans le menu « Jeux gratuits » du pied de page (`NOMS_JEUX` et `menu_jeux` dans `generer.py`),
 et la phrase `{{AUTRES_JEUX}}` de chaque page de jeu cite les autres.
 
 Nouvelle version d'un jeu, dans son projet : `paquets/construire-windows.sh`, `paquets/construire-linux.sh`,
-`paquets/construire-android.sh` (suivis de `brides`, `othello`, `lutin`, `bulles`, `palet`, `catapultes`, `laser` ou `karts` dans jeux-atelier), `tests/capturer-site.sh` ou
-`tests/capturer-site-brides.sh` ou `tests/capturer-site-othello.sh` ou `tests/capturer-site-lutin.sh` ou `tests/capturer-site-bulles.sh` ou `tests/capturer-site-palet.sh` ou `tests/capturer-site-catapultes.sh` ou `tests/capturer-site-laser.sh` ou `tests/capturer-site-karts.sh`, puis `python3 site/publier.py` ici.
+`paquets/construire-android.sh` (suivis de `brides`, `othello`, `lutin`, `bulles`, `palet`, `catapultes`, `laser`, `karts` ou `billard` dans jeux-atelier), `tests/capturer-site.sh` ou
+`tests/capturer-site-brides.sh` ou `tests/capturer-site-othello.sh` ou `tests/capturer-site-lutin.sh` ou `tests/capturer-site-bulles.sh` ou `tests/capturer-site-palet.sh` ou `tests/capturer-site-catapultes.sh` ou `tests/capturer-site-laser.sh` ou `tests/capturer-site-karts.sh` ou `tests/capturer-site-billard.sh`, puis `python3 site/publier.py` ici.
 
 ## Le domaine
 

@@ -70,7 +70,8 @@ ECHECS = Path(os.environ['ECHECS_DEPOT']) if os.environ.get('ECHECS_DEPOT') else
 # Le lutin s'évade, le quatrième (lutin.html, tests/capturer-site-lutin.sh), et Duel de bulles, le cinquième, pour Android
 # seulement (bulles.html, tests/capturer-site-bulles.sh), comme Le Palet, le sixième (palet.html, tests/capturer-site-palet.sh),
 # Duel de catapultes, le septième (catapultes.html, tests/capturer-site-catapultes.sh), Laser et miroirs, le huitième
-# (miroirs.html, tests/capturer-site-laser.sh), et Duel de karts, le neuvième (karts.html, tests/capturer-site-karts.sh).
+# (miroirs.html, tests/capturer-site-laser.sh), Duel de karts, le neuvième (karts.html, tests/capturer-site-karts.sh), et
+# Le Billard, le dixième (billard.html, tests/capturer-site-billard.sh).
 JEUX_ATELIER = Path(os.environ['JEUX_DEPOT']) if os.environ.get('JEUX_DEPOT') else PROJETS / 'logiciels' / 'jeux-atelier'
 
 TOUT = {

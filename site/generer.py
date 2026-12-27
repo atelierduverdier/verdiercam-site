@@ -212,6 +212,15 @@ PAGES = [
         'description': "Une course de karts entre lutins, à deux tablettes ou téléphones Android sur le même Wi-Fi, ou seul contre l'ordinateur. "
                        "Quatre circuits. Un jeu gratuit, sans publicité ni inscription.",
     },
+    # LE BILLARD (27/12/2026, Christophe : « Mets le billard sur le site ») : le dixième, à deux appareils ou seul, Android seulement.
+    {
+        'contenu': 'billard.html',
+        'sortie': 'billard.html',
+        'jeu': 'billard',
+        'titre': "Le Billard — un billard gratuit à deux tablettes, sur Android, offert par VerdierCAM",
+        'description': "Deux tablettes ou téléphones Android posés tête contre tête, et c'est une table de billard. À deux sur le même Wi-Fi, "
+                       "ou seul contre l'ordinateur. Un jeu gratuit, sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -327,6 +336,7 @@ NOMS_JEUX = {
     'catapultes': 'Duel de catapultes',
     'miroirs': 'Laser et miroirs',
     'karts': 'Duel de karts',
+    'billard': 'Le Billard',
 }
 
 
@@ -597,7 +607,7 @@ def publier_captures() -> dict:
     return servies
 
 
-# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles, Le Palet et Duel de catapultes (25/12/2026), Laser et miroirs (26/12/2026), Duel de karts (27/12/2026). Une page « <clé>.html » chacun, publiée si
+# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles, Le Palet et Duel de catapultes (25/12/2026), Laser et miroirs (26/12/2026), Duel de karts et Le Billard (27/12/2026). Une page « <clé>.html » chacun, publiée si
 # editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
 # « systemes » : ceux pour lesquels il est donné, quand ce ne sont pas les trois (les jeux à deux appareils : Android seulement).
 JEUX = {
@@ -645,6 +655,11 @@ JEUX = {
         'nom': 'Duel de karts', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_KARTS ([\d.]+)\)', 'paquet': 'DuelDeKarts',
         'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'karts', 'images': ('jeu', 'plage', 'neige', 'nuit'),
         'carte': ((0, 0, 1920, 822), "· Duel de karts", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/karts"),
+    },
+    'billard': {
+        'nom': 'Le Billard', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_BILLARD ([\d.]+)\)', 'paquet': 'LeBillard',
+        'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'billard', 'images': ('jeu', 'seul'),
+        'carte': ((0, 0, 1920, 822), "· Le Billard", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/billard"),
     },
 }
 

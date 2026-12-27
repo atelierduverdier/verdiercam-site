@@ -1,0 +1,98 @@
+<!-- LE BILLARD (27/12/2026, Christophe : « Mets le billard sur le site ») : le dixième jeu offert, à deux appareils ou seul, pour Android
+     seulement. Publiée seulement si editeur.json dit « billard_publie » (generer.py, JEUX). Chaque affirmation vient du projet du jeu
+     (~/Projets/logiciels/jeux-atelier : billard/monde.h pour les règles et l'ordinateur, billard/visee.h et billard/jeu.cpp pour la visée,
+     commun/liaison.cpp pour la liaison) ; version, paquet et captures y sont lus. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu à deux · Android · gratuit</span>
+      <h1>Le Billard</h1>
+      <p class="accroche">
+        Deux tablettes posées tête contre tête, et c'est une table de billard. Les billes passent d'un écran à l'autre.
+        Offert par l'auteur de VerdierCAM. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.billard_android}}" download>Télécharger pour Android</a>
+    </div>
+    <p class="pp-version">Version {{verdiercam.billard}} · Téléphones et tablettes Android 8 ou plus récents, 64 bits
+      ({{verdiercam.billard_android_poids}})</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/billard-jeu.webp" width="1920" height="822" fetchpriority="high"
+             alt="Deux tablettes posées tête contre tête forment une seule table de billard : à droite on vise, et la bille orange partira sur l'écran de gauche">
+      </div>
+      <figcaption>Une seule table sur deux écrans. À droite on vise, et la bille orange partira chez l'autre.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>Sept billes chacun, puis la noire</b> : quand on en rentre une, on rejoue. La noire trop tôt, c'est perdu.</li>
+        <li><b>Une faute</b>, et l'autre pose la blanche où il veut : blanche tombée, ou mauvaise bille touchée en premier.</li>
+        <li><b>Chacun son tour</b> : on vise tranquillement, pas besoin d'être rapide.</li>
+        <li><b>Seul aussi</b> : contre l'ordinateur, facile, moyen ou fort.</li>
+        <li><b>Entre vous</b> : les deux appareils se parlent par le Wi-Fi de la maison, rien ne part sur Internet.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="viser" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Viser au doigt, au plus fin</h2>
+      <p>Glissez le doigt sur la table pour tourner la queue : lentement, elle tourne tout doucement. Une molette règle encore plus fin,
+        et une loupe montre l'endroit du choc. Une ligne dit où partira la bille.</p>
+      <p>Pour tirer, descendez la réglette de droite, puis lâchez. Plus vous descendez, plus ça part fort.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/billard-seul.webp" width="1920" height="1200" loading="lazy"
+             alt="À gauche, la ligne de visée envoie une bille orange vers la poche du milieu, avec le choc en grand dans une loupe ; à droite, une grosse bille blanche où l'on choisit le point à frapper">
+      </div>
+      <figcaption>À gauche, la loupe. À droite, l'effet : on choisit où taper la blanche pour qu'elle suive, revienne ou dévie.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="deux" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Jouer à deux</h2>
+      <p>Installez le jeu sur les deux appareils, reliés au même Wi-Fi. Posez-les à plat, le haut de l'un contre le haut de l'autre, et
+        touchez tous les deux <b>Jouer à deux</b> : ils se trouvent tout seuls. Une tablette peut jouer contre un téléphone.</p>
+      <p>Pas de place pour les poser tête contre tête ? Un bouton montre la table entière sur chaque écran.</p>
+    </div>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Installer le jeu</h2>
+      <p>Depuis le téléphone ou la tablette, touchez <b>Télécharger pour Android</b>, puis ouvrez le fichier <b>.apk</b> téléchargé.
+        Le jeu ne vient pas du Play Store : Android demande d'autoriser l'installation depuis votre navigateur, et peut afficher
+        un avertissement. Le jeu a accès au réseau, pour relier les deux appareils. Pas de version pour iPhone ni iPad.</p>
+      <h3>Les deux appareils ne se trouvent pas ?</h3>
+      <p>Vérifiez qu'ils sont sur le même Wi-Fi, avec la même version du jeu. Évitez le Wi-Fi « invité » de la box, qui empêche souvent les
+        appareils de se parler. Sinon, l'un des deux peut partager sa connexion, et l'autre s'y connecte.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Il s'appuie sur Dear ImGui, SDL et la police Noto Sans ; leurs licences sont livrées avec lui.</p>
+      <p>{{AUTRES_JEUX}} Un souci,
+        une idée ? <a href="mailto:contact@verdiercam.fr?subject=Le%20Billard">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
+        <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>
