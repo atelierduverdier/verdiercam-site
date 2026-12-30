@@ -221,6 +221,16 @@ PAGES = [
         'description': "Deux tablettes ou téléphones Android posés tête contre tête, et c'est une table de billard. À deux sur le même Wi-Fi, "
                        "ou seul contre l'ordinateur. Un jeu gratuit, sans publicité ni inscription.",
     },
+    # ABYSSE 9 (30/12/2026, Christophe : « met le jeux sur le site verdiercam.fr dans la liste », « met aussi la version html ») : le onzième,
+    # Windows et Linux, et jouable dans le navigateur (abysse9-jouer.html, copié du projet du jeu par publier_jeu).
+    {
+        'contenu': 'abysse9.html',
+        'sortie': 'abysse9.html',
+        'jeu': 'abysse9',
+        'titre': "Abysse 9 — un jeu de tir gratuit à l'ancienne, offert par VerdierCAM",
+        'description': "Un château englouti, douze niveaux, sept armes et des monstres. À jouer tout de suite dans le navigateur, ou à télécharger "
+                       "pour Windows et Linux. Gratuit, sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -337,13 +347,15 @@ NOMS_JEUX = {
     'miroirs': 'Laser et miroirs',
     'karts': 'Duel de karts',
     'billard': 'Le Billard',
+    'abysse9': 'Abysse 9',
 }
 
 
 def groupes_jeux(publies) -> list:
     """Les jeux publiés, en deux groupes : à deux appareils (Android seulement), puis les autres."""
     a_deux = [c for c in publies if JEUX[c].get('systemes') == ('android',)]
-    return [(t, g) for t, g in (('À deux, sur Android', a_deux), ('Sur ordinateur et Android', [c for c in publies if c not in a_deux])) if g]
+    pc = [c for c in publies if JEUX[c].get('systemes') == ('windows', 'linux')]
+    return [(t, g) for t, g in (('À deux, sur Android', a_deux), ('Sur ordinateur et Android', [c for c in publies if c not in a_deux + pc]), ('Sur ordinateur', pc)) if g]
 
 
 def menu_jeux(publies, ici: str, racine: str) -> str:
@@ -607,9 +619,10 @@ def publier_captures() -> dict:
     return servies
 
 
-# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles, Le Palet et Duel de catapultes (25/12/2026), Laser et miroirs (26/12/2026), Duel de karts et Le Billard (27/12/2026). Une page « <clé>.html » chacun, publiée si
+# LES JEUX OFFERTS : les échecs (23/12/2026), Les Brides et Recto Verso (24/12/2026), Le lutin s'évade, Duel de bulles, Le Palet et Duel de catapultes (25/12/2026), Laser et miroirs (26/12/2026), Duel de karts et Le Billard (27/12/2026), Abysse 9 (30/12/2026). Une page « <clé>.html » chacun, publiée si
 # editeur.json dit « <clé>_publie » ; version, paquets (dist/) et captures sont lus dans le projet du jeu.
 # « systemes » : ceux pour lesquels il est donné, quand ce ne sont pas les trois (les jeux à deux appareils : Android seulement).
+# « navigateur » : le jeu en une seule page, dans son projet, servi sous « <clé>-jouer.html ».
 JEUX = {
     'echecs': {
         'nom': "jeu d'échecs", 'depot': chemins.ECHECS, 'version': r'^project\(echecs VERSION ([\d.]+)', 'paquet': 'Echecs',
@@ -661,6 +674,12 @@ JEUX = {
         'systemes': ('android',), 'captures': chemins.JEUX_ATELIER / 'captures' / 'billard', 'images': ('jeu', 'seul'),
         'carte': ((0, 0, 1920, 822), "· Le Billard", "Jeu gratuit à deux, pour Android  ·  verdiercam.fr/billard"),
     },
+    'abysse9': {
+        'nom': 'Abysse 9', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_ABYSSE9 ([\d.]+)\)', 'paquet': 'Abysse9',
+        'systemes': ('windows', 'linux'), 'navigateur': 'abysse9/abysse9.html',
+        'captures': chemins.JEUX_ATELIER / 'captures' / 'abysse9', 'images': ('jeu', 'nuit', 'foudre'),
+        'carte': ((0, 110, 1280, 658), "· Abysse 9", "Jeu de tir gratuit, navigateur, Windows, Linux  ·  verdiercam.fr/abysse9"),
+    },
 }
 
 
@@ -682,7 +701,8 @@ def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
                f'{cle}_android': f"{jeu['paquet']}-{v}-android.apk"}
     paquets = {c: nom for c, nom in paquets.items() if c.rsplit('_', 1)[1] in jeu.get('systemes', ('windows', 'linux', 'android'))}
     manquants = [f for f in [jeu['depot'] / 'dist' / p for p in paquets.values()]
-                 + [jeu['captures'] / f'{i}.png' for i in jeu['images']] if not f.is_file()]
+                 + [jeu['captures'] / f'{i}.png' for i in jeu['images']]
+                 + [jeu['depot'] / n for n in [jeu.get('navigateur')] if n] if not f.is_file()]
     if manquants:
         sys.exit(f"generer : {jeu['nom']} — fichiers absents (README.md, « Les jeux offerts ») :\n  "
                  + '\n  '.join(map(str, manquants)))
@@ -692,6 +712,10 @@ def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
         shutil.copyfile(jeu['depot'] / 'dist' / nom, dest / nom)
         faits[c] = nom
         faits[c + '_poids'] = f'{(dest / nom).stat().st_size / 1e6:.1f}'.replace('.', ',') + ' Mo'
+    if jeu.get('navigateur'):
+        page = PUBLIC / f'{cle}-jouer.html'
+        shutil.copyfile(jeu['depot'] / jeu['navigateur'], page)
+        faits[f'{cle}_navigateur_poids'] = f'{page.stat().st_size / 1e6:.1f}'.replace('.', ',') + ' Mo'
     for src in jeu['images']:
         tampon = io.BytesIO()
         Image.open(jeu['captures'] / f'{src}.png').convert('RGB').save(tampon, 'WEBP', quality=90, method=6)
