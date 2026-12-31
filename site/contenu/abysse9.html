@@ -1,8 +1,8 @@
 <!-- ABYSSE 9 (30/12/2026, Christophe : « met le jeux sur le site verdiercam.fr dans la liste », « met aussi la version html du jeux sur le
      site ») : le onzième jeu offert, Windows, Linux, et jouable dans le navigateur (abysse9-jouer.html). Publiée seulement si editeur.json
      dit « abysse9_publie » (generer.py, JEUX). Chaque affirmation vient du projet du jeu (~/Projets/logiciels/jeux-atelier/abysse9 :
-     LISEZMOI.md, abysse9.s, donnees.s) ; version, paquets et captures y sont lus. Au 31/12/2026 (1.2) : joué sous Linux ; lancé sur un
-     Raspberry Pi 5 ; images comparées point par point sur un vrai Windows 11, le Pi et le navigateur (la 1.1 y avait été jouée). -->
+     LISEZMOI.md, abysse9.s, donnees.s) ; version, paquets et captures y sont lus. Au 31/12/2026 (1.3) : joué sous Linux ; lancé sur un
+     Raspberry Pi 5 et sous Wine ; images comparées point par point avec le Pi, Wine et le navigateur (la 1.1 a été jouée sur un vrai Windows 11). -->
 
 <div class="heros papier pp-heros">
   <div class="cadre">
@@ -137,11 +137,13 @@
       <h2>Les touches</h2>
       <ul class="coches">
         <li><b>Z Q S D ou les flèches</b> : se déplacer. La souris tourne, le clic gauche tire.</li>
-        <li><b>Espace</b> : sauter. <b>Maj</b> : courir.</li>
+        <li><b>Espace</b> : sauter. <b>Verr. Maj ou Maj</b> : courir.</li>
         <li><b>E ou clic droit</b> : ouvrir une porte.</li>
         <li><b>1 à 7 ou la molette</b> : changer d'arme.</li>
         <li><b>Tab</b> : la carte. <b>F11</b> : plein écran. <b>Échap</b> : pause.</li>
       </ul>
+      <p>Une touche tombe mal sous vos doigts ? Tout se change dans <b>Réglages</b>, puis <b>Touches</b> : cliquez sur la ligne, appuyez sur la
+        touche que vous préférez.</p>
       <p>Le bouton <b>Réglages</b>, au menu et en pause, règle la vitesse de la souris, la musique, les bruits et la luminosité. On peut aussi
         inverser la souris, courir tout le temps, ou couper le balancement de la vue s'il vous donne mal au cœur.</p>
     </div>
@@ -162,7 +164,7 @@
       <p>Ouvrez l'archive, puis double-cliquez sur le fichier <b>Abysse9</b>. Il n'a besoin de rien d'autre.</p>
       <h3>Raspberry Pi 5</h3>
       <p>Même geste que sous Linux, avec Raspberry Pi OS en 64 bits. Le jeu y est traduit pour le processeur du Pi : comptez environ
-        35 images par seconde.</p>
+        30 images par seconde.</p>
     </div>
   </div>
 </section>
