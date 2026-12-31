@@ -1,8 +1,8 @@
 <!-- ABYSSE 9 (30/12/2026, Christophe : « met le jeux sur le site verdiercam.fr dans la liste », « met aussi la version html du jeux sur le
      site ») : le onzième jeu offert, Windows, Linux, et jouable dans le navigateur (abysse9-jouer.html). Publiée seulement si editeur.json
      dit « abysse9_publie » (generer.py, JEUX). Chaque affirmation vient du projet du jeu (~/Projets/logiciels/jeux-atelier/abysse9 :
-     LISEZMOI.md, abysse9.s, donnees.s) ; version, paquets et captures y sont lus. Au 31/12/2026 (1.1) : joué sous Linux et sur un vrai
-     Windows 11, dans un navigateur sous Linux, et lancé sur un Raspberry Pi 5 (son pas encore écouté). -->
+     LISEZMOI.md, abysse9.s, donnees.s) ; version, paquets et captures y sont lus. Au 31/12/2026 (1.2) : joué sous Linux ; lancé sur un
+     Raspberry Pi 5 ; images comparées point par point sur un vrai Windows 11, le Pi et le navigateur (la 1.1 y avait été jouée). -->
 
 <div class="heros papier pp-heros">
   <div class="cadre">
@@ -43,8 +43,9 @@
         <li><b>Huit types d'ennemis et un chef</b> : plus ils sont méchants, plus ils sont durs à abattre.</li>
         <li><b>Quatre forces</b>, de facile à abyssal.</li>
         <li><b>Des chemins secrets</b> à chaque niveau, derrière un mur qui n'en est pas un. Regardez bien, et écoutez.</li>
+        <li><b>Douze trésors</b>, un par niveau, chacun derrière un passage secret. Trouvez-les tous : la fin n'est pas la même.</li>
         <li><b>Neuf soldats</b> sont descendus avant vous. Aucun n'est remonté. Retrouvez leurs plaques : elles ouvrent une dernière porte.</li>
-        <li><b>Chez vous</b> : le jeu n'envoie rien. Vos armes et vos secrets trouvés sont gardés sur votre ordinateur.</li>
+        <li><b>Chez vous</b> : le jeu n'envoie rien. Vos armes, vos secrets et vos trésors trouvés sont gardés sur votre ordinateur.</li>
       </ul>
     </div>
   </div>
@@ -65,7 +66,23 @@
   </div>
 </section>
 
-<section id="armes" class="pp-etape">
+<section id="bidons" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Ne restez pas près des bidons</h2>
+      <p>Un bidon d'essence emporte tout ce qui se trouve autour. Les monstres, si vous tirez au bon moment. Vous, si c'est l'un d'eux qui
+        le touche.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/abysse9-bidon.webp" width="1280" height="800" loading="lazy"
+             alt="Dans les celliers, un bidon d'essence explose : une énorme boule de feu avale un cyborg, un démon au bras-canon est juste à côté">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="armes" class="pp-etape teinte">
   <div class="cadre">
     <div class="texte apparait installer echecs-page">
       <h2>Sept armes à trouver</h2>
@@ -81,12 +98,27 @@
   </div>
 </section>
 
+<section id="chateau" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Un vrai château</h2>
+      <p>Des vitraux, des lustres, des armures, des tables encore mises. Regardez autour de vous, quand on vous en laisse le temps.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/abysse9-vitraux.webp" width="1280" height="800" loading="lazy"
+             alt="Trois vitraux sur un mur de pierre : un arbre aux fruits d'or entre deux dagues couronnées ; un squelette est assis dans le coin">
+      </div>
+    </figure>
+  </div>
+</section>
+
 <section id="assembleur" class="pp-etape teinte">
   <div class="cadre">
     <div class="texte apparait installer echecs-page">
       <h2>Écrit en assembleur</h2>
       <p>Le jeu est écrit dans la langue du processeur, instruction par instruction. C'est pour ça qu'il est si petit : images, sons,
-        musique et niveaux compris, il se télécharge en 3 Mo environ. Sous Windows et Linux, c'est un seul fichier, qui parle directement
+        musique et niveaux compris, il se télécharge en 5 Mo environ. Sous Windows et Linux, c'est un seul fichier, qui parle directement
         au système.</p>
     </div>
     <figure class="capture apparait echecs-suite">
@@ -130,7 +162,7 @@
       <p>Ouvrez l'archive, puis double-cliquez sur le fichier <b>Abysse9</b>. Il n'a besoin de rien d'autre.</p>
       <h3>Raspberry Pi 5</h3>
       <p>Même geste que sous Linux, avec Raspberry Pi OS en 64 bits. Le jeu y est traduit pour le processeur du Pi : comptez environ
-        40 images par seconde.</p>
+        35 images par seconde.</p>
     </div>
   </div>
 </section>
