@@ -1,8 +1,8 @@
 <!-- ABYSSE 9 (30/12/2026, Christophe : « met le jeux sur le site verdiercam.fr dans la liste », « met aussi la version html du jeux sur le
      site ») : le onzième jeu offert, Windows, Linux, et jouable dans le navigateur (abysse9-jouer.html). Publiée seulement si editeur.json
      dit « abysse9_publie » (generer.py, JEUX). Chaque affirmation vient du projet du jeu (~/Projets/logiciels/jeux-atelier/abysse9 :
-     LISEZMOI.md, abysse9.s, donnees.s) ; version, paquets et captures y sont lus. Au 30/12/2026 : essayé sous Linux et dans un navigateur
-     sous Linux, sous Windows seulement par Wine. -->
+     LISEZMOI.md, abysse9.s, donnees.s) ; version, paquets et captures y sont lus. Au 31/12/2026 (1.1) : joué sous Linux et sur un vrai
+     Windows 11, dans un navigateur sous Linux, et lancé sur un Raspberry Pi 5 (son pas encore écouté). -->
 
 <div class="heros papier pp-heros">
   <div class="cadre">
@@ -18,9 +18,11 @@
       <a class="bouton bouton-plein" href="{{RACINE}}abysse9-jouer.html" target="_blank" rel="noopener">Jouer tout de suite</a>
       <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.abysse9_windows}}" download>Télécharger pour Windows</a>
       <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.abysse9_linux}}" download>Pour Linux</a>
+      <a class="bouton bouton-plein" href="{{RACINE}}telechargements/{{verdiercam.abysse9_raspberry}}" download>Pour Raspberry Pi 5</a>
     </div>
     <p class="pp-version">Version {{verdiercam.abysse9}} · Dans le navigateur, sur un ordinateur ({{verdiercam.abysse9_navigateur_poids}}) ·
-      Windows 10 et 11, 64 bits ({{verdiercam.abysse9_windows_poids}}) · Linux, PC 64 bits ({{verdiercam.abysse9_linux_poids}}).
+      Windows 10 et 11, 64 bits ({{verdiercam.abysse9_windows_poids}}) · Linux, PC 64 bits ({{verdiercam.abysse9_linux_poids}}) ·
+      Raspberry Pi 5 ({{verdiercam.abysse9_raspberry_poids}}).
       Il faut un clavier et une souris. Du sang et des monstres : pas pour les jeunes enfants.</p>
   </div>
 </div>
@@ -36,17 +38,34 @@
     </figure>
     <div class="texte apparait installer echecs-page">
       <ul class="coches">
-        <li><b>Douze niveaux</b> : pont-levis, cachots, chapelle, remparts, donjon, et la salle du trône tout au bout.</li>
-        <li><b>Sept types d'ennemis et un chef</b> : plus ils sont méchants, plus ils sont durs à abattre.</li>
+        <li><b>Douze niveaux</b> : pont-levis, cachots, chapelle, remparts, donjon, et la salle du trône tout au bout.
+          Finissez un niveau pour ouvrir le suivant.</li>
+        <li><b>Huit types d'ennemis et un chef</b> : plus ils sont méchants, plus ils sont durs à abattre.</li>
         <li><b>Quatre forces</b>, de facile à abyssal.</li>
-        <li><b>Des passages secrets</b> : regardez bien les murs, et écoutez.</li>
+        <li><b>Des chemins secrets</b> à chaque niveau, derrière un mur qui n'en est pas un. Regardez bien, et écoutez.</li>
+        <li><b>Neuf soldats</b> sont descendus avant vous. Aucun n'est remonté. Retrouvez leurs plaques : elles ouvrent une dernière porte.</li>
         <li><b>Chez vous</b> : le jeu n'envoie rien. Vos armes et vos secrets trouvés sont gardés sur votre ordinateur.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="armes" class="pp-etape teinte">
+<section id="bete" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Et une bête qui charge</h2>
+      <p>À partir du quatrième niveau, une bête à quatre pattes bondit et mord. Écartez-vous quand elle s'élance : une fois en l'air, elle ne tourne plus.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="{{RACINE}}captures/abysse9-bete.webp" width="1280" height="800" loading="lazy"
+             alt="Dans une salle à piliers, une bête rouge à cornes et à épaulières bondit, gueule ouverte et griffes en avant">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="armes" class="pp-etape">
   <div class="cadre">
     <div class="texte apparait installer echecs-page">
       <h2>Sept armes à trouver</h2>
@@ -62,12 +81,13 @@
   </div>
 </section>
 
-<section id="assembleur" class="pp-etape">
+<section id="assembleur" class="pp-etape teinte">
   <div class="cadre">
     <div class="texte apparait installer echecs-page">
       <h2>Écrit en assembleur</h2>
       <p>Le jeu est écrit dans la langue du processeur, instruction par instruction. C'est pour ça qu'il est si petit : images, sons,
-        musique et niveaux compris, il tient en 4 Mo environ.</p>
+        musique et niveaux compris, il se télécharge en 3 Mo environ. Sous Windows et Linux, c'est un seul fichier, qui parle directement
+        au système.</p>
     </div>
     <figure class="capture apparait echecs-suite">
       <div class="fenetre">
@@ -79,7 +99,7 @@
   </div>
 </section>
 
-<section id="touches" class="pp-etape teinte">
+<section id="touches" class="pp-etape">
   <div class="cadre">
     <div class="texte apparait installer echecs-page">
       <h2>Les touches</h2>
@@ -90,11 +110,13 @@
         <li><b>1 à 7 ou la molette</b> : changer d'arme.</li>
         <li><b>Tab</b> : la carte. <b>F11</b> : plein écran. <b>Échap</b> : pause.</li>
       </ul>
+      <p>Le bouton <b>Réglages</b>, au menu et en pause, règle la vitesse de la souris, la musique, les bruits et la luminosité. On peut aussi
+        inverser la souris, courir tout le temps, ou couper le balancement de la vue s'il vous donne mal au cœur.</p>
     </div>
   </div>
 </section>
 
-<section id="installer" class="pp-etape">
+<section id="installer" class="pp-etape teinte">
   <div class="cadre">
     <div class="texte apparait installer echecs-page">
       <h2>Lancer le jeu</h2>
@@ -105,17 +127,20 @@
       <p>Clic droit sur le fichier <b>.zip</b>, « Extraire tout », puis double-clic sur <b>Abysse9.exe</b>. Si Windows affiche « Windows a protégé
         votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même » : le programme n'est pas signé.</p>
       <h3>Linux</h3>
-      <p>Ouvrez l'archive, puis double-cliquez sur le fichier <b>.AppImage</b>. Il contient tout ce qu'il lui faut.</p>
+      <p>Ouvrez l'archive, puis double-cliquez sur le fichier <b>Abysse9</b>. Il n'a besoin de rien d'autre.</p>
+      <h3>Raspberry Pi 5</h3>
+      <p>Même geste que sous Linux, avec Raspberry Pi OS en 64 bits. Le jeu y est traduit pour le processeur du Pi : comptez environ
+        40 images par seconde.</p>
     </div>
   </div>
 </section>
 
-<section id="partager" class="pp-etape teinte">
+<section id="partager" class="pp-etape">
   <div class="cadre">
     <div class="texte apparait installer echecs-page">
       <h2>Gratuit, et à partager</h2>
       <p>Donnez-le à qui vous voulez. Les personnages ont été dessinés avec l'aide d'une IA. Les tirs viennent de la
-        « Free Firearm Sound Library », libre de droits. Les versions Windows et Linux s'appuient sur SDL, dont la licence est livrée avec elles.</p>
+        « Free Firearm Sound Library », libre de droits. La version Raspberry Pi se sert de SDL, déjà présente dans le système.</p>
       <p>{{AUTRES_JEUX}} Un souci,
         une idée ? <a href="mailto:contact@verdiercam.fr?subject=Abysse%209">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
         <a href="{{RACINE}}">ce que je fais le reste du temps</a>.</p>

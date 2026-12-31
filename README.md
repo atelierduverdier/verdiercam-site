@@ -109,7 +109,7 @@ Le jour où on le donne :
 
 `echecs.html` (**verdiercam.fr/echecs**), `brides.html` (**verdiercam.fr/brides**),
 `rectoverso.html` (**verdiercam.fr/rectoverso**), `lutin.html` (**verdiercam.fr/lutin**),
-`bulles.html` (**verdiercam.fr/bulles**), `palet.html` (**verdiercam.fr/palet**), `catapultes.html` (**verdiercam.fr/catapultes**), `miroirs.html` (**verdiercam.fr/miroirs**), `karts.html` (**verdiercam.fr/karts**) et `billard.html` (**verdiercam.fr/billard**, tous six Android seulement : `systemes` dans `JEUX`), et `abysse9.html` (**verdiercam.fr/abysse9**, Windows, Linux et navigateur : `navigateur` dans `JEUX`, servi sous **verdiercam.fr/abysse9-jouer**) offrent les jeux faits pour les abonnés.
+`bulles.html` (**verdiercam.fr/bulles**), `palet.html` (**verdiercam.fr/palet**), `catapultes.html` (**verdiercam.fr/catapultes**), `miroirs.html` (**verdiercam.fr/miroirs**), `karts.html` (**verdiercam.fr/karts**) et `billard.html` (**verdiercam.fr/billard**, tous six Android seulement : `systemes` dans `JEUX`), et `abysse9.html` (**verdiercam.fr/abysse9**, Windows, Linux, Raspberry Pi et navigateur : `navigateur` dans `JEUX`, servi sous **verdiercam.fr/abysse9-jouer**) offrent les jeux faits pour les abonnés.
 Projets à part : `~/Projets/logiciels/echecs` et `~/Projets/logiciels/jeux-atelier`. La génération (`JEUX` dans `generer.py`) y
 lit la version (`CMakeLists.txt`), les paquets (`dist/`), servis d'ici sous `/telechargements/`, et les captures
 (`captures/`). Chaque page a sa propre vignette de partage.
@@ -125,7 +125,7 @@ Nouvelle version d'un jeu, dans son projet : `paquets/construire-windows.sh`, `p
 `paquets/construire-android.sh` (suivis de `brides`, `othello`, `lutin`, `bulles`, `palet`, `catapultes`, `laser`, `karts` ou `billard` dans jeux-atelier), `tests/capturer-site.sh` ou
 `tests/capturer-site-brides.sh` ou `tests/capturer-site-othello.sh` ou `tests/capturer-site-lutin.sh` ou `tests/capturer-site-bulles.sh` ou `tests/capturer-site-palet.sh` ou `tests/capturer-site-catapultes.sh` ou `tests/capturer-site-laser.sh` ou `tests/capturer-site-karts.sh` ou `tests/capturer-site-billard.sh`, puis `python3 site/publier.py` ici.
 
-Abysse 9 a ses propres scripts, dans jeux-atelier : `abysse9/pc/construire-windows.sh`, `abysse9/pc/construire-linux.sh` et `abysse9/web/construire.sh`.
+Abysse 9 a ses propres scripts, dans jeux-atelier : `abysse9/pc/construire-windows.sh`, `abysse9/pc/construire-linux.sh`, `abysse9/pi/construire.sh` (compile sur le Raspberry Pi, allumé) et `abysse9/web/construire.sh`.
 
 ## Le domaine
 

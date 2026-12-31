@@ -354,7 +354,7 @@ NOMS_JEUX = {
 def groupes_jeux(publies) -> list:
     """Les jeux publiés, en deux groupes : à deux appareils (Android seulement), puis les autres."""
     a_deux = [c for c in publies if JEUX[c].get('systemes') == ('android',)]
-    pc = [c for c in publies if JEUX[c].get('systemes') == ('windows', 'linux')]
+    pc = [c for c in publies if JEUX[c].get('systemes', ())[:2] == ('windows', 'linux') and 'android' not in JEUX[c]['systemes']]
     return [(t, g) for t, g in (('À deux, sur Android', a_deux), ('Sur ordinateur et Android', [c for c in publies if c not in a_deux + pc]), ('Sur ordinateur', pc)) if g]
 
 
@@ -676,8 +676,8 @@ JEUX = {
     },
     'abysse9': {
         'nom': 'Abysse 9', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_ABYSSE9 ([\d.]+)\)', 'paquet': 'Abysse9',
-        'systemes': ('windows', 'linux'), 'navigateur': 'abysse9/abysse9.html',
-        'captures': chemins.JEUX_ATELIER / 'captures' / 'abysse9', 'images': ('jeu', 'nuit', 'foudre'),
+        'systemes': ('windows', 'linux', 'raspberry'), 'navigateur': 'abysse9/abysse9.html',
+        'captures': chemins.JEUX_ATELIER / 'captures' / 'abysse9', 'images': ('jeu', 'nuit', 'foudre', 'bete'),
         'carte': ((0, 110, 1280, 658), "· Abysse 9", "Jeu de tir gratuit, navigateur, Windows, Linux  ·  verdiercam.fr/abysse9"),
     },
 }
@@ -698,7 +698,7 @@ def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
         sys.exit(f"generer : pas de version pour {jeu['nom']} dans {cmake}")
     v = faits[cle] = m.group(1)
     paquets = {f'{cle}_windows': f"{jeu['paquet']}-{v}-windows-x64.zip", f'{cle}_linux': f"{jeu['paquet']}-{v}-linux-x86_64.tar.gz",
-               f'{cle}_android': f"{jeu['paquet']}-{v}-android.apk"}
+               f'{cle}_android': f"{jeu['paquet']}-{v}-android.apk", f'{cle}_raspberry': f"{jeu['paquet']}-{v}-raspberry-arm64.tar.gz"}
     paquets = {c: nom for c, nom in paquets.items() if c.rsplit('_', 1)[1] in jeu.get('systemes', ('windows', 'linux', 'android'))}
     manquants = [f for f in [jeu['depot'] / 'dist' / p for p in paquets.values()]
                  + [jeu['captures'] / f'{i}.png' for i in jeu['images']]
