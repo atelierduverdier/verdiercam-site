@@ -677,6 +677,7 @@ JEUX = {
     'abysse9': {
         'nom': 'Abysse 9', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_ABYSSE9 ([\d.]+)\)', 'paquet': 'Abysse9',
         'systemes': ('windows', 'linux', 'raspberry'), 'navigateur': 'abysse9/abysse9.html',
+        'versions': {'raspberry': '1.4'},   # 1.5 : le Pi était éteint ; une fois pi/construire.sh passé, retirer cette ligne et la mention de la page
         'captures': chemins.JEUX_ATELIER / 'captures' / 'abysse9', 'images': ('jeu', 'nuit', 'foudre', 'bete', 'bidon', 'vitraux'),
         'carte': ((0, 110, 1280, 658), "· Abysse 9", "Jeu de tir gratuit, navigateur, Windows, Linux  ·  verdiercam.fr/abysse9"),
     },
@@ -699,6 +700,10 @@ def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
     v = faits[cle] = m.group(1)
     paquets = {f'{cle}_windows': f"{jeu['paquet']}-{v}-windows-x64.zip", f'{cle}_linux': f"{jeu['paquet']}-{v}-linux-x86_64.tar.gz",
                f'{cle}_android': f"{jeu['paquet']}-{v}-android.apk", f'{cle}_raspberry': f"{jeu['paquet']}-{v}-raspberry-arm64.tar.gz"}
+    # Un système resté à une version d'avant (« versions » dans JEUX) : son paquet garde son vrai numéro, et la page le dit.
+    for s, avant in jeu.get('versions', {}).items():
+        paquets[f'{cle}_{s}'] = paquets[f'{cle}_{s}'].replace(f'-{v}-', f'-{avant}-')
+        faits[f'{cle}_{s}_version'] = avant
     paquets = {c: nom for c, nom in paquets.items() if c.rsplit('_', 1)[1] in jeu.get('systemes', ('windows', 'linux', 'android'))}
     manquants = [f for f in [jeu['depot'] / 'dist' / p for p in paquets.values()]
                  + [jeu['captures'] / f'{i}.png' for i in jeu['images']]
