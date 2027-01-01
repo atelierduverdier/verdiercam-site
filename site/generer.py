@@ -677,7 +677,6 @@ JEUX = {
     'abysse9': {
         'nom': 'Abysse 9', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_ABYSSE9 ([\d.]+)\)', 'paquet': 'Abysse9',
         'systemes': ('windows', 'linux', 'raspberry'), 'navigateur': 'abysse9/abysse9.html',
-        'versions': {'raspberry': '1.4'},   # 1.5 : le Pi était éteint ; une fois pi/construire.sh passé, retirer cette ligne et la mention de la page
         'captures': chemins.JEUX_ATELIER / 'captures' / 'abysse9', 'images': ('jeu', 'nuit', 'foudre', 'bete', 'bidon', 'vitraux'),
         'carte': ((0, 110, 1280, 658), "· Abysse 9", "Jeu de tir gratuit, navigateur, Windows, Linux  ·  verdiercam.fr/abysse9"),
     },
