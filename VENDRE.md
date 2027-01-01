@@ -27,8 +27,11 @@ reste un.
    plateforme européenne RLL a fermé le 20 juillet 2025 : n'y renvoyer nulle part.
 3. **Remplir `site/editeur.json`** : nom tel qu'au répertoire SIRENE, adresse, téléphone, SIRET.
 4. Les prix sont décidés (Christophe, 05/11/2026) : **59 € du 1er au 31 décembre 2026, 79 € à partir de
-   janvier 2027**, renouvellement 29 € par an. Le 1er janvier, changer le prix à la main : le site
-   (`site/contenu/index.html`, `acheter.html`) et le produit Stripe. Le nombre d'ordinateurs est décidé : aucune limite pour une même personne (Christophe,
+   janvier 2027**, renouvellement 29 € par an. Passé à 79 € le 01/01/2027. **Un lien Stripe garde le
+   tarif de sa création** (« par défaut » n'y change rien) : il faut le dupliquer, remplacer le produit copié par le
+   vrai, et la copie PERD le texte de la case, à remettre par l'API (ci-dessous). Puis `lien_paiement`, le site
+   (`site/contenu/index.html`, `acheter.html`), le `plink_…` et le prix dans le Comptoir, et l'ancien lien désactivé
+   en dernier. Le nombre d'ordinateurs est décidé : aucune limite pour une même personne (Christophe,
    03/11/2026 : « il n'y a pas de limite »).
 5. ~~**Régler la page de paiement**~~ — fait le 15/10/2026 (ci-dessous) ; son adresse de production va
    dans `lien_paiement`.
@@ -84,7 +87,7 @@ feu vert de Christophe. Ce qui demande une clé privée (licences, versions), c'
 7. Vérifier en ligne : Acheter, Conditions de vente et Licence répondent ; les trois boutons de la page Installer
    téléchargent ; `version.json` dit 1.2.4 ; un paiement va jusqu'au bout (puis remboursé), et son courriel arrive.
 
-Le 1er janvier 2027 : le prix passe à 79 € (point 4).
+Le 1er janvier 2027 : le prix est passé à 79 €, avec un nouveau lien de paiement (point 4).
 
 ## La page de paiement : là où se garde la preuve
 
@@ -100,7 +103,7 @@ production :
 - sur le lien, **« Exiger le consentement du client à vos Conditions d'utilisation »** : case
   obligatoire ; Stripe garde `consent.terms_of_service: accepted` dans chaque `checkout.session.completed` ;
 - le **texte de cette case** remplacé (`custom_text.terms_of_service_acceptance`, par l'API — le
-  Dashboard ne le propose pas ; Stripe Shell ne marche qu'en test, la copie en production l'a gardé) :
+  Dashboard ne le propose pas ; Stripe Shell ne marche qu'en test, la copie en production l'a gardé, mais « Dupliquer » le perd) :
   « J'accepte les conditions générales de vente et la licence d'utilisation. Je demande à recevoir
   VerdierCAM immédiatement et je renonce expressément à mon droit de rétractation dès la fourniture du
   lien de téléchargement et de la clé (art. L221-28 13° du code de la consommation). »
