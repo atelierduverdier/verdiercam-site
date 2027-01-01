@@ -231,6 +231,16 @@ PAGES = [
         'description': "Un château englouti, douze niveaux, sept armes et des monstres. À jouer tout de suite dans le navigateur, ou à télécharger "
                        "pour Windows et Linux. Gratuit, sans publicité ni inscription.",
     },
+    # TOUS LES JEUX (01/01/2027, Christophe : « Crée la page ») : verdiercam.fr/jeux, Abysse 9 en grand et les autres en dessous.
+    # Un sous-domaine a été écarté : les jeux sont là pour amener du monde à VerdierCAM.
+    {
+        'contenu': 'jeux.html',
+        'sortie': 'jeux.html',
+        'jeux': True,
+        'titre': "Les jeux gratuits de l'atelier, offerts par VerdierCAM",
+        'description': "Abysse 9, un jeu de tir à l'ancienne à jouer dans le navigateur, et aussi échecs, karts, billard, jeux de réflexion : "
+                       "des jeux gratuits pour ordinateur et Android. Sans publicité ni inscription.",
+    },
     # Les pages légales. Celles marquées « vente » ne partent en ligne que si
     # editeur.json dit « vente_ouverte » : publier des conditions de vente et un
     # bouton d'achat pour un logiciel qu'on ne vend pas encore serait trompeur.
@@ -358,10 +368,53 @@ def groupes_jeux(publies) -> list:
     return [(t, g) for t, g in (('À deux, sur Android', a_deux), ('Sur ordinateur et Android', [c for c in publies if c not in a_deux + pc]), ('Sur ordinateur', pc)) if g]
 
 
+# La phrase de chaque jeu sur la page /jeux. Un jeu publié sans la sienne arrête la génération.
+RESUMES_JEUX = {
+    'echecs': "Huit niveaux, du débutant au professionnel. Vos erreurs sont expliquées.",
+    'brides': "Avancez votre fraise, ou bridez le chemin de l'autre. Une minute pour apprendre les règles.",
+    'rectoverso': "Coincez les pions de l'autre : ils se retournent et changent de camp.",
+    'lutin': "Un petit lutin court sur une planche pendant que la fraiseuse l'usine. En 3D.",
+    'bulles': "Éclatez vos bulles pour en envoyer chez l'autre. Le premier qui déborde a perdu.",
+    'palet': "Deux tablettes tête contre tête, et le palet passe d'un écran à l'autre.",
+    'catapultes': "Un château sur chaque écran. Le boulet sort de l'un et retombe sur l'autre.",
+    'miroirs': "Tournez les miroirs, amenez la lumière dans les lanternes. Quarante niveaux, seul ou à deux.",
+    'karts': "Une course entre lutins, chacun sur son écran. Des tremplins, et des bananes.",
+    'billard': "Une seule table sur deux tablettes. Les billes passent d'un écran à l'autre.",
+}
+
+
+def cartes_jeux_page(publies) -> str:
+    """Les cases de la page /jeux, groupées comme le menu du pied ; Abysse 9 a sa grande place en haut de la page."""
+    notes = {'À deux, sur Android': "Deux téléphones ou deux tablettes, le même Wi-Fi, et c'est parti. Ils se jouent aussi seul.",
+             'Sur ordinateur et Android': "Pour Windows, Linux, et les téléphones et tablettes Android."}
+    o = []
+    for k, (titre, cles) in enumerate(sorted(groupes_jeux([c for c in publies if c != 'abysse9']), key=lambda g: g[0] == 'À deux, sur Android')):
+        sans = [c for c in cles if c not in RESUMES_JEUX]
+        if sans:
+            sys.exit(f"generer : pas de phrase pour {', '.join(sans)} dans RESUMES_JEUX (page des jeux)")
+        cases = ''.join(f'''
+      <a class="carte-jeu" href="{{{{RACINE}}}}{c}.html">
+        <img src="{{{{RACINE}}}}captures/{c}-jeu.webp" alt="" loading="lazy">
+        <b>{html.escape(NOMS_JEUX[c])}</b>
+        <span>{html.escape(RESUMES_JEUX[c], quote=False)}</span>
+      </a>''' for c in cles)
+        o.append(f'''<section class="pp-etape{' teinte' if k % 2 == 0 else ''}">
+  <div class="cadre">
+    <h2>{titre}</h2>
+    <p class="jeux-note">{notes.get(titre, '')}</p>
+    <div class="galerie-jeux{' a-deux' if titre.startswith('À deux') else ''}">{cases}
+    </div>
+  </div>
+</section>''')
+    return '\n\n'.join(o)
+
+
 def menu_jeux(publies, ici: str, racine: str) -> str:
     if not publies:
         return ''
     o = '<details class="pied-jeux">\n        <summary>Jeux gratuits</summary>\n        <div class="pied-jeux-liste">'
+    if 'abysse9' in publies:
+        o += f'\n          <a href="{racine}jeux.html"' + (' aria-current="page"' if ici == 'tous' else '') + '>Tous les jeux, en images</a>'
     for titre, cles in groupes_jeux(publies):
         o += f'\n          <p>{titre}</p>' + ''.join(
             f'\n          <a href="{racine}{c}.html"' + (' aria-current="page"' if c == ici else '') + f'>{html.escape(NOMS_JEUX[c])}</a>' for c in cles)
@@ -375,7 +428,8 @@ def autres_jeux(publies, ici: str, racine: str) -> str:
         noms = [f'<a href="{racine}{c}.html">{html.escape(NOMS_JEUX[c])}</a>' for c in cles if c != ici]
         if noms:
             phrases.append(f"{titre[0].lower() + titre[1:]} : " + (', '.join(noms[:-1]) + ' et ' if len(noms) > 1 else '') + noms[-1])
-    return 'Il y a d’autres jeux gratuits. ' + ' '.join(p[0].upper() + p[1:] + '.' for p in phrases) if phrases else ''
+    tous = f'Il y a <a href="{racine}jeux.html">d’autres jeux gratuits</a>. ' if 'abysse9' in publies else 'Il y a d’autres jeux gratuits. '
+    return tous + ' '.join(p[0].upper() + p[1:] + '.' for p in phrases) if phrases else ''
 
 
 # Seulement quand la vente est ouverte.
@@ -1380,6 +1434,8 @@ def main() -> None:
     faits['monteur'] = m.group(1)
     editeur = lire_editeur()
     cartes_jeux = {cle: publier_jeu(cle, captures, faits) for cle in JEUX if jeu_publie(cle, editeur)}
+    carte_tous = carte_partage(JEUX['abysse9']['captures'] / 'jeu.png', JEUX['abysse9']['carte'][0], "· Les jeux gratuits",
+                               "Sans publicité ni inscription  ·  verdiercam.fr/jeux", 'jeux') if 'abysse9' in cartes_jeux else carte
     gabarit = (GABARITS / 'page.html').read_text(encoding='utf-8')
     oiseau = oiseau_en_ligne()
     trace = trace_en_ligne(faits['version'])
@@ -1418,6 +1474,8 @@ def main() -> None:
             continue
         if page.get('jeu') and page['jeu'] not in cartes_jeux:
             continue
+        if page.get('jeux') and 'abysse9' not in cartes_jeux:
+            continue
         # Seule la page d'accueil vit à la racine : les autres (404, Premiers
         # pas) partent toujours de « / », où que le site les serve.
         racine = '' if page['sortie'] == 'index.html' else '/'
@@ -1432,6 +1490,8 @@ def main() -> None:
             a_remplir.append(page['sortie'])
         corps = injecter_verdiercam(corps, faits, page['contenu'])
         corps = corps.replace('{{OISEAU}}', oiseau).replace('{{TRACE}}', trace)
+        if page.get('jeux'):
+            corps = corps.replace('{{CARTES_JEUX}}', cartes_jeux_page(cartes_jeux)).replace('{{DON}}', DON.replace('Le jeu vous a plu', 'Un jeu vous a plu'))
         corps = empreinter(corps, captures, page['contenu'], racine)
         corps = corps.replace('{{RACINE}}', racine).replace('{{DON}}', DON).replace('{{AUTRES_JEUX}}', autres_jeux(cartes_jeux, page.get('jeu'), racine))
         url = f"https://{DOMAINE}/" + ('' if page['sortie'] == 'index.html' else page['sortie'])
@@ -1443,8 +1503,8 @@ def main() -> None:
             'DESCRIPTION': injecter_verdiercam(page['description'], faits, page['contenu']),
             'URL': url, 'RACINE': racine, 'FAVICON': favicon, 'CSS': css_servi,
             'JS': js_servi, 'POLICE_TEXTE': polices['POLICE_TEXTE'], 'POLICE_TITRE': polices['POLICE_TITRE'],
-            'CARTE': f"https://{DOMAINE}/{cartes_jeux.get(page.get('jeu'), carte)}", 'NAV': nav, 'RESEAUX': reseaux, 'LIENS': liens,
-            'MENU_JEUX': menu_jeux(cartes_jeux, page.get('jeu'), racine),
+            'CARTE': f"https://{DOMAINE}/{carte_tous if page.get('jeux') else cartes_jeux.get(page.get('jeu'), carte)}", 'NAV': nav, 'RESEAUX': reseaux, 'LIENS': liens,
+            'MENU_JEUX': menu_jeux(cartes_jeux, 'tous' if page.get('jeux') else page.get('jeu'), racine),
             'ANNEE': ANNEE, 'PREFIXE_COMPTEUR': PREFIXE_COMPTEUR, 'CORPS': corps,
         }, page['contenu'])
         # Sur la page du jeu, le bouton « Télécharger » de la barre donne le jeu, pas VerdierCAM.

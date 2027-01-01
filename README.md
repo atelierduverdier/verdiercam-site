@@ -118,6 +118,7 @@ La page, les paquets et le lien en pied de page ne partent en ligne que si `site
 `"brides_publie": true`, `"rectoverso_publie": true`, `"lutin_publie": true`, `"bulles_publie": true`, `"palet_publie": true`, `"catapultes_publie": true`, `"miroirs_publie": true`, `"karts_publie": true`, `"billard_publie": true` ou `"abysse9_publie": true`. Pour les voir sans les publier : `VCAM_APERCU_ECHECS=1` (ou `_BRIDES`, `_RECTOVERSO`, `_LUTIN`, `_BULLES`, `_PALET`, `_CATAPULTES`, `_MIROIRS`, `_KARTS`, `_BILLARD`, `_ABYSSE9`) devant
 `python3 site/generer.py` (`publier.py` refuse ces variables). Les autres jeux de l'atelier ne sont pas publiés.
 
+`jeux.html` (**verdiercam.fr/jeux**) les montre tous, Abysse 9 en grand ; un nouveau jeu y demande sa phrase dans `RESUMES_JEUX`.
 Les jeux publiés se rangent tout seuls dans le menu « Jeux gratuits » du pied de page (`NOMS_JEUX` et `menu_jeux` dans `generer.py`),
 et la phrase `{{AUTRES_JEUX}}` de chaque page de jeu cite les autres.
 

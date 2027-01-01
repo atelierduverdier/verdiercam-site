@@ -1,0 +1,54 @@
+<!-- LES JEUX GRATUITS (01/01/2027, Christophe : « Crée la page »), verdiercam.fr/jeux : Abysse 9 en grand, puis tous les autres. Les cases
+     sortent de generer.py (cartes_jeux_page, RESUMES_JEUX) : un jeu publié s'y range tout seul, il lui faut seulement sa phrase. -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeux · gratuits</span>
+      <h1>Les jeux de l'atelier</h1>
+      <p class="accroche">
+        Un château plein de monstres, un échiquier, des karts, un billard sur deux tablettes… Je les ai faits pour le plaisir, et je vous
+        les offre. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+  </div>
+</div>
+
+<section id="abysse9" class="pp-etape">
+  <div class="cadre jeu-vedette">
+    <a class="jeu-vedette-affiche apparait" href="{{RACINE}}abysse9.html">
+      <img src="{{RACINE}}captures/abysse9-affiche.webp" width="894" height="1120" fetchpriority="high"
+           alt="L'affiche d'Abysse 9 : sous les voûtes du château, le héros de dos, fusil à la main, face à une troupe de monstres et de soldats ; un chat roux regarde la scène du haut d'une colonne">
+    </a>
+    <div class="jeu-vedette-texte apparait">
+      <span class="surtitre">Le dernier arrivé</span>
+      <h2>Abysse 9</h2>
+      <p>Un château englouti, des monstres dans tous les couloirs, et vous. Un jeu de tir comme dans les années 90 : douze niveaux, sept
+        armes, des passages secrets, et un chat qui en sait plus qu'il ne le dit.</p>
+      <p>Il se joue dans le navigateur, sans rien installer, avec un clavier et une souris. Il existe aussi pour Windows, Linux et
+        Raspberry Pi 5. Du sang et des monstres : pas pour les jeunes enfants.</p>
+      <div class="actions">
+        <a class="bouton bouton-plein" href="{{RACINE}}abysse9-jouer.html" target="_blank" rel="noopener">Jouer tout de suite</a>
+        <a class="bouton bouton-clair" href="{{RACINE}}abysse9.html">Voir et télécharger</a>
+      </div>
+      <a class="jeu-vedette-vue" href="{{RACINE}}abysse9.html">
+        <img src="{{RACINE}}captures/abysse9-jeu.webp" width="1280" height="800" loading="lazy"
+             alt="Dans la cour du château, sous la lune, une boule volante à gueule de feu, un démon au bras-canon et un cyborg qui tire font face au joueur">
+      </a>
+    </div>
+  </div>
+</section>
+
+{{CARTES_JEUX}}
+
+<section id="don" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Et le reste du temps ?</h2>
+      <p>J'écris <b>VerdierCAM</b>, un logiciel qui dessine des pièces et les fait usiner par une défonceuse CNC. Si vous avez une CNC, ou si vous y
+        pensez, venez voir.</p>
+      <p><a class="bouton bouton-clair" href="{{RACINE}}">Découvrir VerdierCAM</a></p>
+      {{DON}}
+    </div>
+  </div>
+</section>
