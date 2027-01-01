@@ -677,10 +677,16 @@ JEUX = {
     'abysse9': {
         'nom': 'Abysse 9', 'depot': chemins.JEUX_ATELIER, 'version': r'^set\(VERSION_ABYSSE9 ([\d.]+)\)', 'paquet': 'Abysse9',
         'systemes': ('windows', 'linux', 'raspberry'), 'navigateur': 'abysse9/abysse9.html',
-        'captures': chemins.JEUX_ATELIER / 'captures' / 'abysse9', 'images': ('jeu', 'nuit', 'foudre', 'bete', 'bidon', 'vitraux'),
+        'captures': chemins.JEUX_ATELIER / 'captures' / 'abysse9', 'images': ('jeu', 'nuit', 'foudre', 'bete', 'bidon', 'vitraux', 'affiche'),
         'carte': ((0, 110, 1280, 658), "· Abysse 9", "Jeu de tir gratuit, navigateur, Windows, Linux  ·  verdiercam.fr/abysse9"),
     },
 }
+
+
+# LE DON (01/01/2027, Christophe : « j'ai un lien pour faire un don […] tu peux les rajouter sur tous les jeux ») : la page Ko-fi de
+# l'atelier, la même que dans Chutier. Un seul endroit ; {{DON}} dans les pages de jeux.
+DON = ('<p>Le jeu vous a plu ? Vous pouvez m\'offrir un café. Rien d\'obligatoire : il reste gratuit.</p>\n'
+       '      <p><a class="bouton bouton-plein" href="https://ko-fi.com/atelierduverdier" target="_blank" rel="noopener">☕ Faire un don sur Ko-fi</a></p>')
 
 
 def jeu_publie(cle: str, editeur: dict) -> bool:
@@ -1427,7 +1433,7 @@ def main() -> None:
         corps = injecter_verdiercam(corps, faits, page['contenu'])
         corps = corps.replace('{{OISEAU}}', oiseau).replace('{{TRACE}}', trace)
         corps = empreinter(corps, captures, page['contenu'], racine)
-        corps = corps.replace('{{RACINE}}', racine).replace('{{AUTRES_JEUX}}', autres_jeux(cartes_jeux, page.get('jeu'), racine))
+        corps = corps.replace('{{RACINE}}', racine).replace('{{DON}}', DON).replace('{{AUTRES_JEUX}}', autres_jeux(cartes_jeux, page.get('jeu'), racine))
         url = f"https://{DOMAINE}/" + ('' if page['sortie'] == 'index.html' else page['sortie'])
         nav = '\n      '.join(f'<a href="{racine}{h}">{html.escape(t)}</a>' for h, t in menu)
         liens = '\n      '.join(f'<a href="{h.replace("{{RACINE}}", racine)}">{html.escape(t)}</a>'

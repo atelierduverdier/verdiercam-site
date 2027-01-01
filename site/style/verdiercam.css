@@ -756,6 +756,7 @@ section.legal { padding-top: 24px; border-top: 0; }
 
 /* Les jeux offerts (echecs.html, brides.html, rectoverso.html, lutin.html, bulles.html, palet.html, catapultes.html, miroirs.html, karts.html, billard.html, abysse9.html) : la capture suit le texte, ou le texte la capture. */
 .echecs-suite { margin-top: 32px; }
+figure.capture.affiche-jeu { max-width: 560px; margin: 0 auto; }
 #jeu .texte { margin-top: 8px; }
 .echecs-page h2 { margin-bottom: 16px; }
 .echecs-page h3 { margin: 26px 0 8px; }
