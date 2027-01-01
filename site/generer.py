@@ -54,6 +54,8 @@ ANNEE = '2026'
 # n'enregistre PAS le nom d'hôte : sans préfixe, le « / » d'ici et celui du
 # portail tomberaient dans le même seau.
 PREFIXE_COMPTEUR = '/verdiercam'
+COMPTEUR = ("<script>window.goatcounter = { path: function (p) { return '" + PREFIXE_COMPTEUR + "' + p } };</script>\n"
+            '<script data-goatcounter="https://atelierduverdier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n')
 
 PAGES = [
     {
@@ -747,6 +749,19 @@ def jeu_publie(cle: str, editeur: dict) -> bool:
     return bool(editeur.get(f'{cle}_publie')) or os.environ.get(f'VCAM_APERCU_{cle.upper()}') == '1'
 
 
+def compter_telechargements(texte: str, cle: str, nom: str) -> str:
+    """Chaque lien de paquet d'une page de jeu devient un évènement GoatCounter, sans numéro de version : le total d'un
+    jeu se poursuit d'une version à l'autre. Un paquet dont le système est inconnu arrête la génération."""
+    def marquer(m):
+        s = next((t for bout, t in (('-windows-', 'Windows'), ('-linux-', 'Linux'), ('-raspberry-', 'Raspberry Pi'),
+                                    ('-android', 'Android')) if bout in m.group(1)), None)
+        if not s:
+            sys.exit(f"generer : {nom} — système inconnu pour compter {m.group(1)}")
+        return (f'{m.group(0)} data-goatcounter-click="verdiercam/telechargement/{cle}/{s.split()[0].lower()}"'
+                f' data-goatcounter-title="{html.escape(f"Téléchargement {nom}, {s}")}"')
+    return re.sub(r'href="[^"]*/telechargements/([^"]+)"', marquer, texte)
+
+
 def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
     """Les captures et les paquets d'un jeu offert (JEUX) ; rend sa vignette de partage. Les paquets sont servis d'ici
     (11 Mo pour le plus gros), sous /telechargements/. Un paquet ou une capture qui manque arrête la génération."""
@@ -778,7 +793,11 @@ def publier_jeu(cle: str, captures: dict, faits: dict) -> str:
         faits[c + '_poids'] = f'{(dest / nom).stat().st_size / 1e6:.1f}'.replace('.', ',') + ' Mo'
     if jeu.get('navigateur'):
         page = PUBLIC / f'{cle}-jouer.html'
-        shutil.copyfile(jeu['depot'] / jeu['navigateur'], page)
+        # La copie en ligne compte ses ouvertures ; celle du dépôt du jeu, qui marche sans internet, n'appelle personne.
+        texte = (jeu['depot'] / jeu['navigateur']).read_text(encoding='utf-8')
+        if texte.count('</body>') != 1:
+            sys.exit(f"generer : {jeu['nom']} — la page du navigateur n'a plus une seule fin </body>, où mettre le compteur")
+        page.write_text(texte.replace('</body>', COMPTEUR + '</body>'), encoding='utf-8')
         faits[f'{cle}_navigateur_poids'] = f'{page.stat().st_size / 1e6:.1f}'.replace('.', ',') + ' Mo'
     for src in jeu['images']:
         tampon = io.BytesIO()
@@ -1280,9 +1299,7 @@ def publier_mode_emploi(favicon: str, plan: str) -> None:
         # Le bandeau des autres langues, sous la barre du manuel (qui reste collée en haut quand on descend).
         ('</header>\n<div class="voile" id="voile"></div>',
          '</header>\n' + bandeau_autre_langue() + '\n<div class="voile" id="voile"></div>'),
-        ('</body>', "<script>window.goatcounter = { path: function (p) { return '" + PREFIXE_COMPTEUR + "' + p } };</script>\n"
-                    '<script data-goatcounter="https://atelierduverdier.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
-                    '</body>'),
+        ('</body>', COMPTEUR + '</body>'),
     ]
     for avant, apres in ajouts:
         if texte.count(avant) != 1:
@@ -1513,6 +1530,7 @@ def main() -> None:
             if vente and texte.count(avant) != 1:
                 sys.exit(f"generer : {page['sortie']} — le bouton « Télécharger » de la barre n'est plus celui de gabarits/page.html")
             texte = texte.replace(avant, '<a class="bouton bouton-plein petit" href="#telecharger">')
+            texte = compter_telechargements(texte, page['jeu'], JEUX[page['jeu']]['nom'])
         (PUBLIC / page['sortie']).write_text(texte, encoding='utf-8')
         print(f"  {page['sortie']:<14} {len(texte.encode()):>7} o")
 

@@ -132,4 +132,6 @@ Abysse 9 a ses propres scripts, dans jeux-atelier : `abysse9/pc/construire-windo
 
 `verdiercam.fr` et `verdiercam.com`, pris chez OVH le 06/10/2026. Le `CNAME` est écrit
 dans `site/public/` à chaque génération. La fréquentation remonte au GoatCounter de
-l'atelier, préfixée `/verdiercam`.
+l'atelier, préfixée `/verdiercam`. Les téléchargements des jeux y sont des évènements,
+`verdiercam/telechargement/JEU/SYSTEME` (`compter_telechargements`, dans `generer.py`), et
+Abysse 9 joué dans le navigateur une page, `/verdiercam/abysse9-jouer.html`.
