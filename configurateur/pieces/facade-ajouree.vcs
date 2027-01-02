@@ -1,0 +1,62 @@
+// FAÇADE AJOURÉE — un panneau percé de trous en quinconce qui grossissent le long d'une vague : une porte de meuble, un
+// cache-radiateur, un paravent, une applique.
+// thème : Décoration et cadeaux
+//
+// LES TROUS : en quinconce, tous les `pas` mm (chaque trou a ses six voisins à la même distance) ; Ø `d_loin` loin de la
+// vague, Ø `d_vague` dessus, d'une retombée douce sur `portee`. Le pas ne change pas : ce sont les trous qui grossissent.
+// La vague : une sinusoïde d'`amplitude`, `ondes` fois sur la largeur. Chaque trou prend son Ø à son centre. Entre deux
+// trous voisins sur la vague il reste `pas` − `d_vague` de bois : sous le `pont`, la pièce refuse et dit le Ø qui passe.
+// Une bande pleine de `cadre` mm tient le tour.
+//
+// L'USINAGE : les trous en Contour intérieur, fraise droite Ø3, sans onglets ; puis le panneau en Contour extérieur,
+// onglets. MDF ou contreplaqué de 6 mm : 3 mm de pont y tiennent ; en bois massif, en travers du fil, prévoir plus.
+
+largeur   = 400;   // largeur du panneau (mm)
+hauteur   = 300;   // hauteur du panneau (mm)
+epaisseur = 6;     // épaisseur (mm)
+pas       = 12;    // d'un trou à ses voisins (mm)
+d_loin    = 4;     // Ø des trous loin de la vague (mm) — plus que la fraise (Ø3)
+d_vague   = 9;     // Ø des trous sur la vague (mm)
+portee    = 80;    // à cette distance de la vague, les trous sont au Ø loin (mm)
+amplitude = 50;    // de la ligne du milieu à la crête de la vague (mm)
+ondes     = 1;     // ondes sur la largeur
+pont      = 3;     // bois minimal entre deux trous (mm)
+cadre     = 15;    // bande pleine tout autour (mm)
+rognure   = 5;     // du bord du brut au panneau (mm)
+
+si (pas - d_vague < pont)
+    refuser(str("Deux trous voisins sur la vague ne laisseraient que ", pas - d_vague, " mm de bois, sous les ", pont,
+                " mm du pont : Ø ", pas - pont, " au plus sur la vague, ou un pas plus long."));
+si (d_loin <= 3.2 || d_vague <= 3.2)
+    refuser("Des trous de Ø 3,2 ou moins : la fraise Ø3 ne les détoure pas. Ø loin et Ø sur la vague plus grands.");
+si (cadre < pont)
+    refuser(str("Le cadre (", cadre, " mm) est plus mince que le pont : au moins ", pont, " mm."));
+
+planche([largeur + 2 * rognure, hauteur + 2 * rognure, epaisseur]);
+o = [rognure, rognure];
+p = rect(o, [largeur, hauteur]);
+nommer(#p, "panneau");
+
+fonction vague(x) = hauteur / 2 + amplitude * sin(360 * ondes * x / largeur);
+fonction douce(t) = t < 1 ? 0.5 * (1 + cos(180 * t)) : 0;
+h = pas * sqrt(3) / 2;                                   // d'un rang au suivant
+nj = floor(hauteur / 2 / h) + 1;
+ni = floor(largeur / 2 / pas) + 1;
+pour (j = [-nj : nj])
+    pour (i = [-ni : ni]) {
+        x = largeur / 2 + i * pas + (j % 2 != 0 ? pas / 2 : 0);
+        y = hauteur / 2 + j * h;
+        d = d_loin + (d_vague - d_loin) * douce(abs(y - vague(x)) / portee);
+        si (x - d / 2 >= cadre && x + d / 2 <= largeur - cadre && y - d / 2 >= cadre && y + d / 2 <= hauteur - cadre) {
+            q = cercle(o + [x, y], d / 2);
+            nommer(#q, "trou");
+        }
+    }
+echo(str("Façade ", largeur, " × ", hauteur, " : trous de Ø ", d_loin, " à Ø ", d_vague, ", au moins ", pas - d_vague,
+         " mm de bois entre deux."));
+
+// ── L'USINAGE, déclaré ──
+usinage("contour", "trou", outil = "Fraise droite Ø3", cote = "interieur", onglets = 0, profondeur = epaisseur, passe = 1.5,
+        nom = "Trous");
+usinage("contour", "panneau", outil = "Fraise droite Ø6", cote = "exterieur", profondeur = epaisseur, passe = 2,
+        onglets = 4, onglet_long = 6, onglet_haut = 1.5, nom = "Panneau");

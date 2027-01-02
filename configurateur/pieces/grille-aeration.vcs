@@ -1,0 +1,58 @@
+// GRILLE D'AÉRATION — un disque percé d'anneaux de trous, plus gros au centre qu'au bord : la grille d'un ventilateur,
+// d'un haut-parleur, d'une bouche d'aération, d'un boîtier.
+// thème : Électronique et boîtiers
+//
+// LES TROUS : un au centre, puis des anneaux tous les `pas` mm ; sur chacun, autant de trous que le pas en loge. Ø
+// `d_centre` au milieu, Ø `d_bord` vers la couronne pleine, d'une retombée douce. Le pas ne change pas : ce sont les trous
+// qui rapetissent vers le bord. Entre le trou du centre et le premier anneau il reste `pas` − `d_centre` de bois : sous
+// le `pont`, la pièce refuse et dit le Ø qui passe. Une couronne pleine de `bord` mm tient le tour (les vis s'y posent).
+//
+// L'USINAGE : les trous en Contour intérieur, fraise droite Ø3, sans onglets ; puis le disque en Contour extérieur,
+// onglets. Contreplaqué ou MDF de 4 à 6 mm.
+
+diametre  = 160;   // Ø de la grille (mm)
+epaisseur = 6;     // épaisseur (mm)
+pas       = 10;    // d'un anneau au suivant, et d'un trou au voisin (mm)
+d_centre  = 7;     // Ø des trous au centre (mm)
+d_bord    = 4;     // Ø des trous près de la couronne (mm) — plus que la fraise (Ø3)
+pont      = 3;     // bois minimal entre deux trous (mm)
+bord      = 12;    // couronne pleine (mm)
+rognure   = 5;     // du bord du brut à la grille (mm)
+
+si (pas - d_centre < pont)
+    refuser(str("Le trou du centre et le premier anneau ne laisseraient que ", pas - d_centre, " mm de bois, sous les ", pont,
+                " mm du pont : Ø ", pas - pont, " au plus au centre, ou un pas plus long."));
+si (d_bord <= 3.2 || d_centre <= 3.2)
+    refuser("Des trous de Ø 3,2 ou moins : la fraise Ø3 ne les détoure pas. Ø au centre et Ø au bord plus grands.");
+si (bord < pont)
+    refuser(str("La couronne (", bord, " mm) est plus mince que le pont : au moins ", pont, " mm."));
+
+R = diametre / 2;
+c = [rognure + R, rognure + R];
+planche([diametre + 2 * rognure, diametre + 2 * rognure, epaisseur]);
+g = cercle(c, R);
+nommer(#g, "grille");
+
+fonction douce(t) = t < 1 ? 0.5 * (1 + cos(180 * t)) : 0;
+fonction d_a(r) = d_bord + (d_centre - d_bord) * douce(r / (R - bord));
+q0 = cercle(c, d_centre / 2);
+nommer(#q0, "trou");
+nk = floor((R - bord) / pas);
+pour (k = [1 : max(nk, 1)]) {
+    rk = k * pas;
+    n = floor(2 * PI * k);                               // le pas en loge autant sur l'anneau
+    d = d_a(rk);
+    si (rk + d / 2 <= R - bord)
+        pour (i = [0 : n - 1]) {
+            a = 360 * i / n + 90 + 180 / n * (k % 2);    // un anneau sur deux tourné d'un demi-trou
+            q = cercle(c + rk * [cos(a), sin(a)], d / 2);
+            nommer(#q, "trou");
+        }
+}
+echo(str("Grille Ø", diametre, " : trous de Ø ", d_centre, " au centre à Ø ", d_bord, " au bord."));
+
+// ── L'USINAGE, déclaré ──
+usinage("contour", "trou", outil = "Fraise droite Ø3", cote = "interieur", onglets = 0, profondeur = epaisseur, passe = 1.5,
+        nom = "Trous");
+usinage("contour", "grille", outil = "Fraise droite Ø6", cote = "exterieur", profondeur = epaisseur, passe = 2,
+        onglets = 4, onglet_long = 6, onglet_haut = 1.5, nom = "Grille");

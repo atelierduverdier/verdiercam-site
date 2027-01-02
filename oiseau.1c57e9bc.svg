@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- LE LOGO SEUL, sans fond : a poser sur ce qu'on veut.
+     Le verdier au trait dessine par Christophe le 17/12/2026 (remplace celui d'apres
+     logo-VerdierCAM.jpeg). Ses traits sont repris sur la ligne mediane de son image, sans
+     retouche : un chemin par trait (le site en fait les passes d'une fraise), la fleche
+     pleine a part. Orange #ff8000, celui de son dessin. -->
+<g transform="translate(-5.00,-3.44) scale(0.25976)">
+<g fill="none" stroke="#ff8000" stroke-width="31.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 611.4 360.3 C 458.1 278.4 291.1 231.3 117.7 186.6 C 162.7 282.4 217.0 374.7 289.0 450.0 C 325.2 485.6 364.3 515.7 407.3 534.6 C 483.8 568.8 617.1 589.5 650.5 486.3 C 657.8 463.2 657.3 435.4 647.5 411.2 C 640.8 392.8 628.3 378.1 613.9 364.9 Z"/>
+  <path d="M 610.6 362.8 C 631.3 293.8 690.2 173.2 788.5 204.8 C 806.3 213.0 819.8 228.5 834.7 244.0 C 845.5 244.7 856.5 246.8 866.3 251.5 C 883.0 258.5 897.4 270.1 906.3 277.6 C 883.3 289.7 855.0 302.4 822.8 302.6 C 822.6 468.3 813.6 647.0 605.8 667.5"/>
+  <path d="M 471.9 556.9 C 393.1 654.4 309.9 747.3 237.2 824.3 C 320.0 801.5 368.1 779.6 456.9 693.3"/>
+</g>
+<path d="M 502.0 674.5 L 600.0 624.0 L 603.0 716.0 Z" fill="#ff8000"/>
+</g>
+</svg>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Abysse 9 — un jeu de tir gratuit à l'ancienne, offert par VerdierCAM</title>
+<meta name="description" content="Un château englouti, douze niveaux, sept armes et des monstres. À jouer tout de suite dans le navigateur, ou à télécharger pour Windows et Linux. Gratuit, sans publicité ni inscription.">
+<link rel="canonical" href="https://verdiercam.fr/abysse9.html">
+<link rel="icon" type="image/svg+xml" href="/oiseau.1c57e9bc.svg">
+<link rel="preload" href="/polices/IBMPlexSans-Regular.06cf99ce.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/IBMPlexSansCondensed-SemiBold.acc95e7b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style/verdiercam.66bf7100.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VerdierCAM">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Abysse 9 — un jeu de tir gratuit à l'ancienne, offert par VerdierCAM">
+<meta property="og:description" content="Un château englouti, douze niveaux, sept armes et des monstres. À jouer tout de suite dans le navigateur, ou à télécharger pour Windows et Linux. Gratuit, sans publicité ni inscription.">
+<meta property="og:url" content="https://verdiercam.fr/abysse9.html">
+<meta property="og:image" content="https://verdiercam.fr/partage/abysse9.aa08641c.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VerdierCAM">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="barre">
+  <div class="cadre large barre-dedans">
+    <a class="marque" href="/" aria-label="VerdierCAM, accueil">
+      <img src="/oiseau.1c57e9bc.svg" alt="" width="30" height="30">
+      <span>Verdier<b>CAM</b></span>
+    </a>
+    <nav class="menu" id="menu-sections" aria-label="Sections">
+      <a href="/mode-emploi/">Mode d’emploi</a>
+      <a href="/pieces.html">Pièces</a>
+      <a href="/configurateur/">Configurateur</a>
+      <a href="/nouveautes.html">Nouveautés</a>
+      <a href="/#sortie">Acheter</a>
+    </nav>
+    <div class="reseaux">
+      <a class="instagram" href="https://www.instagram.com/atelierduverdier/" aria-label="VerdierCAM sur Instagram" title="Instagram" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" class="plein"/></svg></a>
+      <a class="facebook" href="https://www.facebook.com/verdiercam" aria-label="VerdierCAM sur Facebook" title="Facebook" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.2H7.9v3h2.6V21"/></svg></a>
+      <a class="youtube" href="https://www.youtube.com/@VerdierCAM" aria-label="VerdierCAM sur YouTube" title="YouTube" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" class="plein"/></svg></a>
+    </div>
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-sections">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg><span>Menu</span>
+    </button>
+    
+    <a class="bouton bouton-plein petit" href="#telecharger">Télécharger</a>
+  </div>
+</header>
+
+<!-- LE BANDEAU DES AUTRES LANGUES (02/12/2026, Christophe : « les Allemands qui ne connaissent pas le français […] vont
+     tomber sur ma page française, ils ne vont rien capter »). Caché d'office ; le script (verdiercam.js) montre la
+     phrase de la PREMIÈRE langue du navigateur, anglais ou allemand. Un visiteur français ne voit rien de plus. -->
+<div class="autre-langue" hidden>
+  <p lang="en" hidden><b>VerdierCAM is also in English.</b> This website is in French, but the software itself runs in
+    English, German or French. <a href="/installer.html#telecharger">Download&nbsp;→</a></p>
+  <p lang="de" hidden><b>VerdierCAM gibt es auch auf Deutsch.</b> Diese Website ist auf Französisch, die Software selbst
+    läuft aber auf Deutsch, Englisch oder Französisch. <a href="/installer.html#telecharger">Herunterladen&nbsp;→</a></p>
+</div>
+
+<main id="contenu">
+<!-- ABYSSE 9 (30/12/2026, Christophe : « met le jeux sur le site verdiercam.fr dans la liste », « met aussi la version html du jeux sur le
+     site ») : le onzième jeu offert, Windows, Linux, et jouable dans le navigateur (abysse9-jouer.html). Publiée seulement si editeur.json
+     dit « abysse9_publie » (generer.py, JEUX). Chaque affirmation vient du projet du jeu (~/Projets/logiciels/jeux-atelier/abysse9 :
+     LISEZMOI.md, abysse9.s, donnees.s) ; version, paquets et captures y sont lus. Au 31/12/2026 (1.4) : joué sous Linux ; lancé sur un
+     Raspberry Pi 5 et sous Wine ; images comparées point par point avec le Pi, Wine et le navigateur (la 1.1 a été jouée sur un vrai Windows 11). -->
+
+<div class="heros papier pp-heros">
+  <div class="cadre">
+    <div class="pp-intro apparait">
+      <span class="surtitre">Jeu de tir à l'ancienne · gratuit</span>
+      <h1>Abysse 9</h1>
+      <p class="accroche">
+        Un château englouti, des monstres dans tous les couloirs, et vous. Un jeu de tir comme dans les années 90, avec ses gros pixels.
+        Offert par l'auteur de VerdierCAM. Pas de publicité, pas d'inscription.
+      </p>
+    </div>
+    <div class="actions pp-telecharger" id="telecharger">
+      <a class="bouton bouton-plein" href="/abysse9-jouer.html" target="_blank" rel="noopener">Jouer tout de suite</a>
+      <a class="bouton bouton-plein" href="/telechargements/Abysse9-1.11-windows-x64.zip" data-goatcounter-click="verdiercam/telechargement/abysse9/windows" data-goatcounter-title="Téléchargement Abysse 9, Windows" download>Télécharger pour Windows</a>
+      <a class="bouton bouton-plein" href="/telechargements/Abysse9-1.11-linux-x86_64.tar.gz" data-goatcounter-click="verdiercam/telechargement/abysse9/linux" data-goatcounter-title="Téléchargement Abysse 9, Linux" download>Pour Linux</a>
+      <a class="bouton bouton-plein" href="/telechargements/Abysse9-1.11-raspberry-arm64.tar.gz" data-goatcounter-click="verdiercam/telechargement/abysse9/raspberry" data-goatcounter-title="Téléchargement Abysse 9, Raspberry Pi" download>Pour Raspberry Pi 5</a>
+    </div>
+    <p class="pp-version">Version 1.11 · Dans le navigateur, sur un ordinateur (6,1 Mo) ·
+      Windows 10 et 11, 64 bits (4,3 Mo) · Linux, PC 64 bits (4,2 Mo) ·
+      Raspberry Pi 5 (4,3 Mo).
+      Il faut un clavier et une souris. Du sang et des monstres : pas pour les jeunes enfants.</p>
+  </div>
+</div>
+
+<section id="jeu" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture apparait">
+      <div class="fenetre">
+        <img src="/captures/abysse9-jeu.33f14042.webp" width="1280" height="800" fetchpriority="high"
+             alt="Dans la cour du château, sous la lune, un cyborg, un démon au bras-canon et une boule volante à gueule de feu avancent vers le joueur, qui tient un fusil à pompe">
+      </div>
+      <figcaption>La cour du château. Personne n'est venu pour discuter.</figcaption>
+    </figure>
+    <div class="texte apparait installer echecs-page">
+      <ul class="coches">
+        <li><b>Douze niveaux</b> : pont-levis, cachots, chapelle, remparts, donjon, et la salle du trône tout au bout.
+          Finissez un niveau pour ouvrir le suivant.</li>
+        <li><b>Huit types d'ennemis et un chef</b> : plus ils sont méchants, plus ils sont durs à abattre.</li>
+        <li><b>Quatre forces</b>, de facile à abyssal.</li>
+        <li><b>Sept langues</b>, au choix dans le menu : français, anglais, allemand, espagnol, italien, portugais et russe.</li>
+        <li><b>Des chemins secrets</b> à chaque niveau, derrière un mur qui n'en est pas un. Regardez bien, et écoutez.</li>
+        <li><b>Douze trésors</b>, un par niveau, chacun derrière un passage secret. Trouvez-les tous : la fin n'est pas la même.</li>
+        <li><b>Neuf soldats</b> sont descendus avant vous. Aucun n'est remonté. Retrouvez leurs plaques : elles ouvrent une dernière porte.</li>
+        <li><b>Une arme en douze morceaux</b>, un par niveau. Aucun bruit ne les trahit, la carte non plus. Cherchez la patte de chat.</li>
+        <li><b>Des catacombes</b> et des salles presque noires, à parcourir à la lueur des torches.</li>
+        <li><b>Chez vous</b> : le jeu n'envoie rien. Vos armes, vos secrets et vos trésors trouvés sont gardés sur votre ordinateur.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="affiche" class="pp-etape">
+  <div class="cadre">
+    <figure class="capture affiche-jeu apparait">
+      <div class="fenetre">
+        <img src="/captures/abysse9-affiche.5ea42322.webp" width="894" height="1120" loading="lazy"
+             alt="L'affiche du jeu : sous les voûtes du château, le héros de dos, fusil à la main, face à une troupe de monstres et de soldats ; un chat roux regarde la scène du haut d'une colonne">
+      </div>
+      <figcaption>L'affiche. Le chat, lui, n'est pas inquiet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="bete" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Et une bête qui charge</h2>
+      <p>À partir du quatrième niveau, une bête à quatre pattes bondit et mord. Écartez-vous quand elle s'élance : une fois en l'air, elle ne tourne plus.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="/captures/abysse9-bete.a8bfc4fe.webp" width="1280" height="800" loading="lazy"
+             alt="Dans une salle à piliers, une bête rouge à cornes et à épaulières bondit, gueule ouverte et griffes en avant">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="bidons" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Ne restez pas près des bidons</h2>
+      <p>Un bidon d'essence emporte tout ce qui se trouve autour. Les monstres, si vous tirez au bon moment. Vous, si c'est l'un d'eux qui
+        le touche.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="/captures/abysse9-bidon.8061268e.webp" width="1280" height="800" loading="lazy"
+             alt="Dans les celliers, un bidon d'essence explose : une énorme boule de feu avale un cyborg, un démon au bras-canon est juste à côté">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="armes" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Sept armes à trouver</h2>
+      <p>Fusil à pompe, mitrailleuse, lance-grenades, arbalète lourde… Elles se découvrent en route, et une arme trouvée est à vous
+        pour de bon. La dernière, le canon à foudre, saute d'un monstre à l'autre.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="/captures/abysse9-foudre.c8655855.webp" width="1280" height="800" loading="lazy"
+             alt="Le canon à foudre lance des éclairs bleus sur un monstre, au bout d'un couloir de pierre">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="chateau" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Un vrai château</h2>
+      <p>Des vitraux, des lustres, des armures, des tables encore mises. Regardez autour de vous, quand on vous en laisse le temps.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="/captures/abysse9-vitraux.ac434ce8.webp" width="1280" height="800" loading="lazy"
+             alt="Trois vitraux sur un mur de pierre : un arbre aux fruits d'or entre deux dagues couronnées ; un squelette est assis dans le coin">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="assembleur" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Écrit en assembleur</h2>
+      <p>Le jeu est écrit dans la langue du processeur, instruction par instruction. C'est pour ça qu'il est si petit : images, sons,
+        musique et niveaux compris, il se télécharge en un peu plus de 4 Mo. Sous Windows et Linux, c'est un seul fichier, qui parle directement
+        au système.</p>
+    </div>
+    <figure class="capture apparait echecs-suite">
+      <div class="fenetre">
+        <img src="/captures/abysse9-nuit.01988715.webp" width="1280" height="800" loading="lazy"
+             alt="La nuit sur les remparts, à la lueur d'une torche : la boule volante, un démon au bras-canon et un cyborg qui tire">
+      </div>
+      <figcaption>Les remparts, la nuit.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="touches" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Les touches</h2>
+      <ul class="coches">
+        <li><b>Z Q S D ou les flèches</b> : se déplacer. La souris tourne, le clic gauche tire.</li>
+        <li><b>Espace</b> : sauter. <b>Verr. Maj ou Maj</b> : courir.</li>
+        <li><b>E ou clic droit</b> : ouvrir une porte.</li>
+        <li><b>1 à 7 ou la molette</b> : changer d'arme.</li>
+        <li><b>Tab</b> : la carte. <b>F11</b> : plein écran. <b>Échap</b> : pause.</li>
+      </ul>
+      <p>Une touche tombe mal sous vos doigts ? Tout se change dans <b>Réglages</b>, puis <b>Touches</b> : cliquez sur la ligne, appuyez sur la
+        touche que vous préférez.</p>
+      <p>Le bouton <b>Réglages</b>, au menu et en pause, règle la vitesse de la souris, la musique, les bruits et la luminosité. On peut aussi
+        inverser la souris, courir tout le temps, ou couper le balancement de la vue s'il vous donne mal au cœur.</p>
+    </div>
+  </div>
+</section>
+
+<section id="installer" class="pp-etape teinte">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Lancer le jeu</h2>
+      <h3>Dans le navigateur</h3>
+      <p>Rien à installer : cliquez sur <b>Jouer tout de suite</b>. Le jeu tient dans une seule page, que vous pouvez aussi
+        <a href="/abysse9-jouer.html" download="abysse9.html">enregistrer</a> pour jouer sans Internet.</p>
+      <h3>Windows</h3>
+      <p>Clic droit sur le fichier <b>.zip</b>, « Extraire tout », puis double-clic sur <b>Abysse9.exe</b>. Si Windows affiche « Windows a protégé
+        votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même » : le programme n'est pas signé.</p>
+      <h3>Linux</h3>
+      <p>Ouvrez l'archive, puis double-cliquez sur le fichier <b>Abysse9</b>. Il n'a besoin de rien d'autre.</p>
+      <h3>Raspberry Pi 5</h3>
+      <p>Même geste que sous Linux, avec Raspberry Pi OS en 64 bits. Le jeu y est traduit pour le processeur du Pi : comptez environ
+        30 images par seconde.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partager" class="pp-etape">
+  <div class="cadre">
+    <div class="texte apparait installer echecs-page">
+      <h2>Gratuit, et à partager</h2>
+      <p>Donnez-le à qui vous voulez. Les personnages ont été dessinés avec l'aide d'une IA. Les tirs viennent de la
+        « Free Firearm Sound Library », les chaînes des portes de bart et de qubodup : des sons libres de droits. La version Raspberry Pi se sert de SDL, déjà présente dans le système.</p>
+      <p>Le jeu vous a plu ? Vous pouvez m'offrir un café. Rien d'obligatoire : il reste gratuit.</p>
+      <p><a class="bouton bouton-plein" href="https://ko-fi.com/atelierduverdier" target="_blank" rel="noopener">☕ Faire un don sur Ko-fi</a></p>
+      <p>Il y a <a href="/jeux.html">d’autres jeux gratuits</a>. À deux, sur Android : <a href="/bulles.html">Duel de bulles</a>, <a href="/palet.html">Le Palet</a>, <a href="/catapultes.html">Duel de catapultes</a>, <a href="/miroirs.html">Laser et miroirs</a>, <a href="/karts.html">Duel de karts</a> et <a href="/billard.html">Le Billard</a>. Sur ordinateur et Android : <a href="/echecs.html">Les échecs</a>, <a href="/brides.html">Les Brides</a>, <a href="/rectoverso.html">Recto Verso</a> et <a href="/lutin.html">Le lutin s’évade</a>. Un souci,
+        une idée ? <a href="mailto:contact@verdiercam.fr?subject=Abysse%209">Écrivez-moi</a>. Et si vous avez une CNC, venez voir
+        <a href="/">ce que je fais le reste du temps</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <!-- La lettre d'information (Christophe, 04/12/2026 : « un endroit pour recevoir la newsletter »). Un courriel tout
+       écrit, à envoyer : le Comptoir inscrit ce sujet aux Abonnés (« lettre d'information », comme « abonnement »)
+       et chaque lettre porte son lien de désinscription. Le site reste sans formulaire ni service extérieur. -->
+  <div class="cadre">
+    <div class="lettre" id="lettre">
+      <div class="lettre-texte">
+        <span class="lettre-repere">Lettre d'information</span>
+        <p class="lettre-titre">Les nouvelles versions et les nouveautés de VerdierCAM, par courriel.</p>
+        <p>Le bouton ouvre votre messagerie avec un courriel déjà écrit : il n'y a qu'à l'envoyer. Votre adresse ne sert
+          qu'à ça, et le lien « Se désinscrire » est au bas de chaque lettre.</p>
+      </div>
+      <div class="lettre-action">
+        <a class="bouton bouton-plein petit"
+           href="mailto:contact@verdiercam.fr?subject=Recevoir%20la%20lettre%20d'information%20de%20VerdierCAM&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20la%20lettre%20d'information%20de%20VerdierCAM.%0A">Recevoir
+          la lettre</a>
+        <p>Sans messagerie sur cet ordinateur ? Écrivez « Abonnement » à
+          <a href="mailto:contact@verdiercam.fr?subject=Abonnement">contact@verdiercam.fr</a>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cadre pied-dedans">
+    <div class="pied-marque">
+      <a class="marque" href="/">
+        <img src="/oiseau.1c57e9bc.svg" alt="" width="26" height="26">
+        <span>Verdier<b>CAM</b></span>
+      </a>
+      <p>CAO/FAO pour défonceuse CNC, écrite à
+        l'<a href="https://atelierduverdier.fr">Atelier du Verdier</a>.<br>
+        © 2026 Atelier du Verdier.</p>
+    </div>
+    <nav class="pied-liens" aria-label="Liens">
+      <a href="mailto:contact@verdiercam.fr">contact@verdiercam.fr</a>
+      <a href="https://www.youtube.com/@VerdierCAM">YouTube</a>
+      <a href="/premiers-pas.html">Premiers pas</a>
+      <a href="/installer.html">Installer</a>
+      <a href="/#questions">Questions</a>
+      <a href="/nouveautes.html">Nouveautés</a>
+      <a href="/parcours.html">D’où vient VerdierCAM</a>
+      <a href="https://atelierduverdier.fr">Atelier du Verdier</a>
+      <a href="/mentions-legales.html">Mentions légales</a>
+      <a href="/confidentialite.html">Confidentialité</a>
+      <a href="/conditions-utilisation.html">Conditions d’utilisation</a>
+      <a href="/monteur.html">Le Monteur, gratuit</a>
+      <a href="/cgv.html">Conditions de vente</a>
+      <a href="/licence.html">Licence</a>
+      <details class="pied-jeux">
+        <summary>Jeux gratuits</summary>
+        <div class="pied-jeux-liste">
+          <a href="/jeux.html">Tous les jeux, en images</a>
+          <p>À deux, sur Android</p>
+          <a href="/bulles.html">Duel de bulles</a>
+          <a href="/palet.html">Le Palet</a>
+          <a href="/catapultes.html">Duel de catapultes</a>
+          <a href="/miroirs.html">Laser et miroirs</a>
+          <a href="/karts.html">Duel de karts</a>
+          <a href="/billard.html">Le Billard</a>
+          <p>Sur ordinateur et Android</p>
+          <a href="/echecs.html">Les échecs</a>
+          <a href="/brides.html">Les Brides</a>
+          <a href="/rectoverso.html">Recto Verso</a>
+          <a href="/lutin.html">Le lutin s’évade</a>
+          <p>Sur ordinateur</p>
+          <a href="/abysse9.html" aria-current="page">Abysse 9</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</footer>
+
+<div class="visionneuse" hidden role="dialog" aria-modal="true" aria-label="Capture agrandie">
+  <img alt="">
+  <button type="button" aria-label="Fermer">×</button>
+</div>
+
+<script src="/style/verdiercam.0fc1c813.js" defer></script>
+<script>
+  window.goatcounter = { path: function (p) { return '/verdiercam' + p } };
+</script>
+<script data-goatcounter="https://atelierduverdier.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
